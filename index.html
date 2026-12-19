@@ -1,0 +1,1575 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ورشة الفكرة — من مجال لفكرة أداة تبيعها</title>
+<meta name="description" content="أداة عربية: اكتب المجال، اختار مشكلة، حوّلها لفكرة أداة، احسب سعرها وربحها، واكتب سكريبت فيديو وحاسبة إعلان.">
+<meta name="theme-color" content="#4f46e5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ورشة الفكرة">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#141a2e; --ink-2:#4a5578; --muted:#7c86a8;
+  --bg:#f3f5ff; --card:#ffffff; --line:#e3e7f7;
+  --violet:#5b46e5; --violet-2:#8b5cf6;
+  --rose:#e5356f; --amber:#f59e0b; --emerald:#0ea36b;
+  --sky:#0d94d2; --fuchsia:#c026a6; --teal:#0f9f95;
+  --radius:18px; --shadow:0 10px 30px rgba(28,33,66,.10);
+  --shadow-sm:0 3px 10px rgba(28,33,66,.07);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Cairo',Tahoma,'Segoe UI',sans-serif;
+  background:
+    radial-gradient(1200px 500px at 100% -10%, #e5e0ff 0%, rgba(229,224,255,0) 60%),
+    radial-gradient(900px 400px at -10% 0%, #d8f5f0 0%, rgba(216,245,240,0) 55%),
+    var(--bg);
+  color:var(--ink); -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(96px + env(safe-area-inset-bottom));
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px;position:relative;z-index:1}
+a{color:var(--violet)}
+button{font-family:inherit}
+
+/* ===== header ===== */
+.top{
+  background:linear-gradient(135deg,#5b46e5 0%,#7c4ddb 45%,#c026a6 100%);
+  color:#fff; padding:18px 0 16px;
+  border-radius:0 0 26px 26px;
+  box-shadow:0 12px 30px rgba(91,70,229,.28);
+  position:relative; overflow:hidden;
+}
+.top:after{
+  pointer-events:none;
+  content:""; position:absolute; inset:auto -40px -70px -40px; height:150px;
+  background:radial-gradient(circle at 30% 0%, rgba(255,255,255,.22), rgba(255,255,255,0) 60%);
+}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{
+  width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;
+  background:rgba(255,255,255,.18); font-size:22px; border:1px solid rgba(255,255,255,.35);
+  backdrop-filter:blur(6px)
+}
+.brand h1{font-size:20px;margin:0;font-weight:800;letter-spacing:0}
+.brand p{margin:2px 0 0;font-size:12.5px;opacity:.9}
+.save-pill{
+  margin-inline-start:auto; font-size:11px; background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.3); padding:6px 10px; border-radius:999px; white-space:nowrap
+}
+/* progress */
+.bar{height:7px;border-radius:999px;background:rgba(255,255,255,.22);margin-top:14px;overflow:hidden}
+.bar > i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#ffd166,#4ade80);transition:width .35s ease}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto; display:flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.28);
+  padding:7px 11px; border-radius:999px; font-size:12px; cursor:pointer; white-space:nowrap;
+  transition:.2s
+}
+.chip b{font-weight:700}
+.chip .num{
+  width:18px;height:18px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.25); font-size:11px
+}
+.chip.on{background:#fff;color:var(--violet);border-color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.16)}
+.chip.on .num{background:var(--violet);color:#fff}
+.chip.done .num{background:#4ade80;color:#063d22}
+
+/* ===== cards / sections ===== */
+main{padding-top:16px}
+.step{display:none;animation:in .3s ease}
+.step.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  box-shadow:var(--shadow-sm); padding:16px; margin-bottom:14px
+}
+.card.accent{border-top:5px solid var(--violet)}
+.h{display:flex;align-items:center;gap:10px;margin:0 0 6px}
+.h .badge{
+  width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff;
+  font-size:15px;font-weight:700;background:var(--violet);flex:0 0 auto
+}
+.h h2{font-size:17px;margin:0;font-weight:800}
+.sub{color:var(--ink-2);font-size:13.5px;line-height:1.7;margin:6px 0 0}
+.note{
+  display:flex;gap:9px;align-items:flex-start;font-size:12.5px;line-height:1.7;
+  background:#fff8e6;border:1px solid #f7e2ae;color:#7a5200;border-radius:14px;padding:10px 12px;margin-top:12px
+}
+.note:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.75;flex:0 0 auto;margin-top:8px}
+.note.blue{background:#eef4ff;border-color:#cfe0ff;color:#1b4a9c}
+label.f{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
+label.f span{font-weight:400;color:var(--muted);font-size:12px}
+input[type=text],input[type=number],select,textarea{
+  width:100%; font-family:inherit; font-size:16px; color:var(--ink);
+  background:#fbfcff; border:1.5px solid var(--line); border-radius:14px;
+  padding:12px 14px; outline:none; transition:.18s
+}
+input:focus,select:focus,textarea:focus{border-color:var(--violet);background:#fff;box-shadow:0 0 0 4px rgba(91,70,229,.10)}
+textarea{min-height:110px;line-height:1.8;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row > *{flex:1 1 150px;min-width:0}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pill{
+  border:1.5px solid var(--line); background:#fbfcff; color:var(--ink-2);
+  padding:10px 14px; border-radius:999px; font-size:13.5px; cursor:pointer; transition:.18s
+}
+.pill.on{background:var(--violet);border-color:var(--violet);color:#fff;box-shadow:0 6px 16px rgba(91,70,229,.25)}
+.btn{
+  border:0;border-radius:14px;padding:13px 18px;font-size:15px;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;gap:8px;justify-content:center;transition:.18s
+}
+.btn.primary{background:linear-gradient(135deg,#5b46e5,#8b5cf6);color:#fff;box-shadow:0 10px 22px rgba(91,70,229,.30)}
+.btn.primary:active{transform:translateY(1px)}
+.btn.ghost{background:#f1f3fd;color:var(--violet);border:1.5px solid #dfe3fa}
+.btn.mini{padding:8px 12px;font-size:12.5px;border-radius:11px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:8px 10px;font-size:13.5px;margin-top:8px}
+.kv .k{color:var(--ink-2)}
+.kv .v{font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:620px){.grid2{grid-template-columns:1fr 1fr 1fr}}
+
+/* problem cards */
+.prob{
+  border:1.5px solid var(--line); border-radius:16px; padding:13px 14px; margin-top:10px;
+  background:#fff; cursor:pointer; transition:.18s; position:relative
+}
+.prob:hover{border-color:#c9c4f5}
+.prob.on{border-color:var(--rose);background:#fff5f8;box-shadow:0 8px 20px rgba(229,53,111,.12)}
+.prob .t{font-weight:700;font-size:14px;line-height:1.6;display:flex;gap:8px;align-items:flex-start}
+.prob .t .tick{
+  width:22px;height:22px;border-radius:7px;border:1.5px solid var(--line);flex:0 0 auto;
+  display:grid;place-items:center;font-size:12px;color:transparent;background:#fff
+}
+.prob.on .t .tick{background:var(--rose);border-color:var(--rose);color:#fff}
+.prob .w{font-size:12.5px;color:var(--ink-2);line-height:1.7;margin:6px 0 0 30px}
+.prob .money{font-size:12.5px;font-weight:700;color:#8a3d00;background:#fff4e5;border:1px solid #ffd9a8;border-radius:10px;padding:7px 9px;margin:8px 0 0 30px}
+.prob .money span{font-weight:400;color:#a07a45;font-size:11px}
+.idea .why{font-size:12.5px;color:#0b6b4f;background:#e8fbf3;border:1px solid #c5f0e0;border-radius:10px;padding:8px 10px;margin-top:10px;line-height:1.7}
+h3.ph{margin:0 0 8px;font-size:15px}
+ol.steps{font-size:13.5px;line-height:2;padding-inline-start:20px;margin:0}
+ol.steps b{color:var(--violet)}
+select#fieldSelect{margin-top:10px}
+.prob .q{font-size:12px;color:#0b6b4f;background:#e8fbf3;border:1px solid #c5f0e0;border-radius:10px;padding:7px 9px;margin:8px 0 0 30px}
+.sev{display:inline-flex;gap:3px;margin-inline-start:6px;vertical-align:middle}
+.sev i{width:5px;height:12px;border-radius:2px;background:#e6e8f3;display:inline-block}
+.sev i.f{background:var(--amber)}
+
+/* idea cards */
+.idea{border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-top:10px;background:#fff}
+.idea.on{border-color:var(--emerald);background:#f2fdf8;box-shadow:0 8px 20px rgba(14,163,107,.12)}
+.idea .top2{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.idea .top2 .btn{flex:0 0 auto;white-space:nowrap}
+.tag{font-size:11.5px;background:#eef1ff;color:#4a3fd0;border-radius:999px;padding:4px 9px;font-weight:700}
+.tag.g{background:#e8fbf3;color:#0b7a54}
+.tag.o{background:#fff3e0;color:#a35a00}
+
+/* results */
+.result{
+  background:linear-gradient(135deg,#f7f5ff,#eefcfa); border:1px solid var(--line);
+  border-radius:16px; padding:14px; margin-top:12px
+}
+.big{font-size:26px;font-weight:800;letter-spacing:0}
+.metric{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.metric .l{font-size:11.5px;color:var(--muted);font-weight:700}
+.metric .v{font-size:19px;font-weight:800;margin-top:3px}
+.metric .v small{font-size:11px;font-weight:600;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+#listTable th,#listTable td{white-space:nowrap;font-size:12px;padding:9px 6px}
+#listTable td:nth-child(2){white-space:normal;min-width:110px}
+@media(max-width:560px){#listTable .c-extra{display:none}}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
+th{color:var(--muted);font-size:11.5px;font-weight:700}
+td.num{font-weight:700}
+
+/* sticky nav */
+.nav{
+  position:fixed; inset:auto 0 0 0; z-index:30;
+  background:rgba(255,255,255,.92); backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+}
+.nav .inner{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.nav .lbl{font-size:12px;color:var(--muted);flex:1;line-height:1.4}
+.nav .lbl b{display:block;color:var(--ink);font-size:13.5px}
+.nav .btn{flex:0 0 auto}
+.toast{
+  position:fixed; inset:auto 0 92px 0; z-index:40; display:flex; justify-content:center;
+  pointer-events:none; opacity:0; transition:.25s
+}
+.toast.show{opacity:1}
+.toast span{background:#141a2e;color:#fff;font-size:13px;padding:10px 16px;border-radius:999px;box-shadow:var(--shadow)}
+
+/* print */
+@media print{
+  body{background:#fff;padding:0}
+  .top,.nav,.chips,.bar,.btns,.no-print,.toast{display:none!important}
+  .step{display:none!important}
+  .step.on{display:block!important}
+  .card{box-shadow:none;border:1px solid #ddd;page-break-inside:avoid}
+  .step.on .card:not(.printable){display:none!important}
+  main{padding:0}
+  .print-head{display:block!important}
+}
+.print-head{display:none;padding:0 0 10px;border-bottom:2px solid #5b46e5;margin-bottom:12px}
+.print-head h1{margin:0;font-size:20px}
+.print-head p{margin:4px 0 0;font-size:12px;color:#666}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.4.3.6.8.6 1.3V16h6v-.9c0-.5.2-1 .6-1.3A6 6 0 0 0 12 3Z"/></svg></div>
+      <div>
+        <h1>ورشة الفكرة</h1>
+        <p>مشكلة → حل → قايمة عملاء → خطة ودراسة جدوى</p>
+      </div>
+      <div class="save-pill" id="savePill">بيتحفظ تلقائيًا</div>
+    </div>
+    <div class="bar"><i id="barFill"></i></div>
+    <div class="chips" id="chips"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="print-head">
+    <h1>خطة الفكرة ودراسة الجدوى</h1>
+    <p id="printMeta"></p>
+  </div>
+
+  <!-- ============ 1: المشاكل ============ -->
+  <section class="step on" data-step="1">
+    <div class="card accent">
+      <div class="h"><div class="badge">١</div><h2>المشاكل</h2></div>
+      <p class="sub">اكتب المجال والسوق، وطلّع ١٠ مشاكل حقيقية بيقع فيها أصحاب المجال ده، وكل واحدة معاها أثرها بالفلوس وسؤال تحقّق تسأله لصاحب شغل حقيقي.</p>
+      <label class="f" for="fieldInput">المجال <span>— كلمتين يكفّوا</span></label>
+      <input type="text" id="fieldInput" placeholder="مثال: عيادات أسنان" autocomplete="off">
+      <div class="pills" id="fieldExamples"></div>
+      <select id="fieldSelect"></select>
+      <label class="f">السوق والعملة</label>
+      <div class="pills" id="marketPills"></div>
+      <p class="sub" id="marketHint"></p>
+      <div class="btns">
+        <button class="btn primary" id="btnProblems">طلّع ١٠ مشاكل لهذا المجال ←</button>
+      </div>
+    </div>
+
+    <div class="card" id="probCard" style="display:none">
+      <div class="h"><div class="badge" style="background:var(--rose)">١</div><h2>المشاكل والأثر بالفلوس</h2></div>
+      <p class="sub" id="probSub"></p>
+      <div class="note"><div><b>دي فرضيات تتحقق بالكلام مع أصحاب المجال، مش دراسة سوق.</b> الأرقام تقديرية للترتيب فقط. كل مشكلة معاها سؤال تسأله لـ ٥ أصحاب شغل حقيقيين: لو ٣ أكدوا، المشكلة حقيقية وتستاهل تشتغل عليها.</div></div>
+      <div id="probList"></div>
+      <div class="btns">
+        <button class="btn ghost" id="btnRegenProblems">طلّع المشاكل تاني</button>
+        <button class="btn primary" id="btnToIdeas">الحل ←</button>
+      </div>
+      <p class="sub" id="probCount"></p>
+    </div>
+  </section>
+
+  <!-- ============ 2: الحل ============ -->
+  <section class="step" data-step="2">
+    <div class="card accent" style="border-top-color:var(--amber)">
+      <div class="h"><div class="badge" style="background:var(--amber)">٢</div><h2>الحل</h2></div>
+      <p class="sub">لكل مشكلة اخترتها: الحل اللي العميل بيدفع فيه فلوس فعلًا + شكل التسليم + ليه بيدفع. عدّل الاسم لو حابب، واختار <b>حل واحد</b> تكمّل بيه.</p>
+      <div id="ideaList"></div>
+      <div class="btns">
+        <button class="btn primary" id="btnToBuild">الحصر ←</button>
+      </div>
+      <p class="sub" id="ideaCount"></p>
+    </div>
+  </section>
+
+  <!-- ============ 3: الحصر ============ -->
+  <section class="step" data-step="3">
+    <div class="card accent" style="border-top-color:var(--sky)">
+      <div class="h"><div class="badge" style="background:var(--sky)">٣</div><h2>الحصر: قايمة العملاء المحتملين</h2></div>
+      <p class="sub" id="listSub">هات قايمة كل اللي عندهم المشكلة دي في منطقة معيّنة (مثال: كل عيادات الأسنان في مدينة نصر). انسخ القايمة من Google Maps أو من أي مصدر، والصقها هنا — الأداة تنظّفها، تشيل المكرر، وتطلعها جدول جاهز للاستخدام.</p>
+      <label class="f">الصق القايمة <span>— كل صف عميل واحد: الاسم، التليفون، المنطقة، أي تفاصيل (فاصلة أو Tab أو |)</span></label>
+      <textarea id="listInput" placeholder="عيادة د. أحمد — 01001234567 — مدينة نصر — تقييم 4.5&#10;عيادة النور، 01112223344، مدينة نصر"></textarea>
+      <div class="btns">
+        <button class="btn primary" id="btnParse">حلّل القايمة</button>
+        <button class="btn ghost" id="btnUpload">ارفع ملف CSV</button>
+        <button class="btn ghost" id="btnSample">قايمة تجريبية</button>
+        <button class="btn ghost" id="btnClearList" style="color:#b42318">امسح القايمة</button>
+      </div>
+      <input type="file" id="csvFile" accept=".csv,text/csv,text/plain" style="display:none">
+      <div class="note blue" style="margin-top:14px"><div><b>مفيش API مدفوع ولا مفاتيح.</b> الطريقة المجانية: ابحث في Google Maps عن «{المجال} في {المنطقة}»، افتح النتايج واحدة واحدة، وانسخ الاسم والتليفون والعنوان في صف. ولو عندك ملف من أي مكان، ارفعه CSV.</div></div>
+    </div>
+
+    <div class="card" id="listCard" style="display:none">
+      <div class="h"><div class="badge" style="background:var(--teal)">✓</div><h2>القايمة بعد التنضيف</h2></div>
+      <div class="grid2" id="listStats"></div>
+      <div class="row" style="margin-top:12px">
+        <input type="text" id="listSearch" placeholder="ابحث باسم أو تليفون أو منطقة">
+        <select id="listFilter">
+          <option value="all">كل الصفوف</option>
+          <option value="ok">جاهز للتواصل</option>
+          <option value="check">اتأكد من الرقم</option>
+          <option value="nophone">بدون تليفون</option>
+          <option value="dup">مكرر</option>
+        </select>
+      </div>
+      <div style="overflow-x:auto"><table id="listTable"></table></div>
+      <div class="btns">
+        <button class="btn ghost" id="btnExportCsv">نزّل القايمة CSV</button>
+        <button class="btn primary" id="btnToPlan">الخطة ودراسة الجدوى ←</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4: الخطة ============ -->
+  <section class="step" data-step="4">
+    <div class="card accent" style="border-top-color:var(--emerald)">
+      <div class="h"><div class="badge" style="background:var(--emerald)">٤</div><h2>الخطة ودراسة الجدوى</h2></div>
+      <p class="sub">التسعير والتكاليف والأرباح محسوبة على القايمة اللي في خطوة ٣. غيّر أي رقم تشوفه مش واقعي، والحساب كله بيتحدث.</p>
+      <div id="buildForm"></div>
+      <div id="buildOut"></div>
+    </div>
+    <div class="card" id="adCard" style="display:none">
+      <div class="h"><div class="badge" style="background:var(--fuchsia)">+</div><h2>لو هتجيب عملاء بإعلان (اختياري)</h2></div>
+      <p class="sub">القايمة مش كفاية؟ الحاسبة دي تقدّر تكلفة العميل من إعلان وتقارنها بربحك منه. محاكاة تقديرية مش أرقام مضمونة.</p>
+      <div id="adsForm"></div>
+      <div id="adsOut"></div>
+    </div>
+    <div class="card printable">
+      <div class="h"><div class="badge" style="background:var(--ink)">✓</div><h2>الخطة الكاملة</h2></div>
+      <p class="sub">كل حاجة في صفحة واحدة: اطبعها PDF أو انسخها وابدأ تنفيذ.</p>
+      <div class="btns no-print">
+        <button class="btn primary" id="btnPrint">طباعة / حفظ PDF</button>
+        <button class="btn ghost" id="btnCopyPlan">انسخ الخطة</button>
+        <button class="btn ghost" id="btnBackup">نسخة احتياطية</button>
+        <button class="btn ghost" id="btnRestore">استرجاع نسخة</button>
+        <button class="btn ghost" id="btnReset" style="color:#b42318">ابدأ من جديد</button>
+      </div>
+      <input type="file" id="restoreFile" accept="application/json" style="display:none">
+      <div id="planOut"></div>
+    </div>
+  </section>
+</main>
+
+<div class="nav">
+  <div class="inner">
+    <div class="lbl"><b id="navTitle">المشاكل</b><span id="navHint"></span></div>
+    <button class="btn ghost" id="btnPrev">السابق</button>
+    <button class="btn primary" id="btnNext">التالي ←</button>
+  </div>
+</div>
+<div class="toast" id="toast"><span id="toastMsg"></span></div>
+<script>
+/* ================= بيانات الأداة ================= */
+const MARKETS={
+  eg:{name:'مصر',cur:'ج.م',hour:200,fixed:300,band:{1:[1500,3500],2:[3500,7000],3:[800,2500]}},
+  sa:{name:'السعودية',cur:'ر.س',hour:120,fixed:120,band:{1:[500,1500],2:[1200,3000],3:[500,1500]}},
+  ae:{name:'الإمارات',cur:'د.إ',hour:150,fixed:150,band:{1:[600,1800],2:[1500,3500],3:[600,1800]}},
+  us:{name:'دولار',cur:'$',hour:40,fixed:30,band:{1:[150,450],2:[350,900],3:[200,600]}}
+};
+
+/* h = ساعات البناء، c = ساعات المتابعة شهريًا، tier = فئة القيمة، rec = إيراد متكرر */
+const ARCH={
+  priceSheet:{n:'دليل أسعار وخدمات',d:'ملف أو صفحة فيها الخدمات والأسعار + رسائل رد جاهزة على واتساب',h:6,c:1,tier:1,rec:false},
+  quickReply:{n:'ردود جاهزة على الأسئلة المتكررة',d:'ملف رسائل مصنّفة + اختصارات جاهزة على واتساب',h:4,c:0.5,tier:1,rec:false},
+  reminder:{n:'تذكير مواعيد تلقائي',d:'رسالة تذكير قبل الموعد + قايمة مواعيد اليوم',h:6,c:1.5,tier:3,rec:true},
+  recall:{n:'حملة رجوع العملاء القدامى',d:'قايمة عملاء + رسائل جاهزة + جدول متابعة شهري',h:4,c:1,tier:3,rec:true},
+  reviews:{n:'تجميع تقييمات وردود',d:'لينك تقييم + قوالب رد + تقرير شهري بالتقييمات',h:5,c:1,tier:2,rec:true},
+  analytics:{n:'لوحة أرقام بسيطة',d:'شيت أو لوحة بتلخّص المبيعات والمصادر + قراءة شهرية',h:9,c:2,tier:2,rec:true},
+  inventory:{n:'لوحة مخزون ومتابعة',d:'لوحة بالأصناف والمقاسات + تنبيه الناقص والقرب من الخلاص',h:10,c:2,tier:2,rec:true},
+  costCalc:{n:'حاسبة تكلفة وعرض سعر',d:'حاسبة جاهزة + قالب عرض سعر مكتوب',h:6,c:1,tier:1,rec:false},
+  monthlyReport:{n:'تقرير شهري للعميل',d:'تقرير مُنسّق كل شهر من بياناته',h:4,c:2,tier:3,rec:true},
+  contentTpl:{n:'قوالب محتوى وجدول نشر',d:'بنك أفكار + قوالب بوستات + جدول نشر شهري',h:5,c:1.5,tier:3,rec:true},
+  presence:{n:'حضور على الخريطة والبحث',d:'ضبط ملف الخريطة + صفحة تعريفية + قوالب رد على التقييمات',h:3,c:0.5,tier:1,rec:false},
+  docs:{n:'تنظيم ملفات ومستندات',d:'هيكل مجلدات + أرشيف + تسمية موحدة + قايمة ناقص',h:4,c:1,tier:1,rec:false},
+  offerPage:{n:'صفحة عرض أو باقة',d:'صفحة باقة واضحة + سكريبت عرض على العميل',h:4,c:1,tier:1,rec:false},
+  policyPage:{n:'صفحة سياسات وشروط',d:'صفحة سياسات مرتجعات/ضمان + رسائل توضيح جاهزة',h:3,c:0.5,tier:1,rec:false},
+  scheduling:{n:'لوحة مواعيد وتوزيع',d:'لوحة مواعيد + تنبيه الازدحام + رسائل تأكيد',h:8,c:2,tier:3,rec:true},
+  tracking:{n:'صفحة تتبع الطلب',d:'صفحة تتبع + رسائل حالة جاهزة للعميل',h:8,c:2,tier:2,rec:true},
+  deadlines:{n:'تقويم التزامات ومواعيد',d:'تقويم مواعيد ضريبية/قانونية + تنبيهات قبل الموعد',h:4,c:1,tier:3,rec:true},
+  upsell:{n:'عروض إضافية وكومبو',d:'قايمة عروض + سكريبت بيع إضافي للكاشير',h:3,c:0.5,tier:1,rec:false},
+  progressReport:{n:'تقرير تقدم للعميل',d:'تقرير تقدم مُصوّر كل شهر (قبل/بعد + ملاحظات)',h:5,c:1,tier:3,rec:true},
+  enrollment:{n:'لوحة تسجيل ومتابعة',d:'فورم تسجيل + لوحة متابعة الطلبات',h:7,c:1.5,tier:2,rec:true},
+  paymentsTrack:{n:'متابعة دفعات وأقساط',d:'لوحة أقساط + تذكير دفع + كشف حساب',h:6,c:1.5,tier:3,rec:true},
+  attribution:{n:'معرفة مصدر كل عميل',d:'سؤال «عرفتنا منين» + تقرير شهري بالمصادر',h:4,c:1,tier:3,rec:true},
+  certGen:{n:'شهادات ونتائج تلقائية',d:'قالب شهادة + مولّد بالاسم',h:5,c:1,tier:1,rec:false},
+  complaints:{n:'لوحة شكاوى ومتابعة',d:'نموذج شكوى + لوحة حالة + ردود جاهزة',h:7,c:1.5,tier:3,rec:true},
+  menuPage:{n:'مينيو وصفحة طلب',d:'مينيو محدّث + لينك طلب + رسائل أسعار',h:5,c:1,tier:1,rec:false},
+  listings:{n:'لوحة وحدات وعروض متاحة',d:'لوحة بالوحدات والحالة والسعر + رسائل جاهزة',h:8,c:1.5,tier:2,rec:true},
+  attendance:{n:'متابعة حضور واشتراكات',d:'لوحة حضور + تنبيه الاشتراك اللي قرب يخلص',h:8,c:1.5,tier:3,rec:true},
+  crm:{n:'لوحة متابعة عملاء',d:'لوحة بسيطة: العميل، مرحلة البيع، آخر تواصل، الخطوة الجاية',h:9,c:2,tier:3,rec:true},
+  orderTrack:{n:'لوحة متابعة رسايل وطلبات',d:'شيت لكل طلب وحالته + ردود جاهزة',h:7,c:1.5,tier:3,rec:true}
+};
+/* ================= مكتبة المجالات ================= */
+const FIELDS=[
+{k:['اسنان','أسنان','dental','طبيب اسنان'],name:'عيادات الأسنان',p:[
+ {t:'مواعيد بتتلغي في آخر لحظة والكرسي بيفضل فاضي',w:'الكرسي الفاضي خسارة مباشرة: ساعة الطبيب والمساعد مدفوعة ومفيش إيراد.',s:4,q:'كام موعد بيتلغي في الأسبوع؟',a:'reminder'},
+ {t:'المريض بيسأل عن سعر الحشو والتقويم على واتساب والسكرتيرة مش بتلحق',w:'رد متأخر = المريض بيسأل عيادة تانية، وحالة بعشرات الآلاف بتتضيع.',s:5,q:'مين بيرد على واتساب؟ وكام رسالة بتفضل من غير رد؟',a:'priceSheet'},
+ {t:'مفيش متابعة بعد الجلسة فالمريض بيسيب العلاج في النص',w:'علاج ناقص = إيراد ضايع + المريض بيرجع بضرر أكبر وثقة أقل.',s:4,q:'بتعرف إزاي مين لسه عنده جلسات ناقصة؟',a:'crm'},
+ {t:'مرضى التقويم والزرع محتاجين متابعة صور وتقدم كل شهر',w:'المتابعة اليدوية بتاخد وقت السكرتيرة وبتتنسى، والمريض بيحس إنه متروك.',s:3,q:'بتتابع تقدم الحالات دي إزاي؟',a:'progressReport'},
+ {t:'المرضى الجدد بيجوا من كلام الناس ومفيش تقييمات متجمعة على الإنترنت',w:'اللي بيدور على دكتور أسنان بيختار صاحب أعلى تقييمات، مش أحسن دكتور.',s:4,q:'كام تقييم عندك على جوجل ومين بيرد عليها؟',a:'reviews'},
+ {t:'مش عارف أنهي خدمة بتجيب فلوس فعلًا وأنهي خدمة بتاخد وقت على الفاضي',w:'وقت العيادة محدود، ولو بيصرف على خدمة هامشها ضعيف بتخسر الفرق كل شهر.',s:3,q:'لو بصيت على آخر ١٠٠ حالة تعرف تجمعهم حسب نوع الخدمة؟',a:'analytics'},
+ {t:'المواعيد على دفتر والتزاحم في أوقات معينة',w:'تزاحم = استعجال وشغل أقل جودة، وفترات فاضية مش بتتباع.',s:3,q:'إمتى أوقات الذروة وإمتى العيادة فاضية؟',a:'scheduling'},
+ {t:'مفيش تذكير للمريض إنه محتاج تنظيف أو متابعة كل ٦ شهور',w:'قاعدة المرضى الحاليين أرخص بكتير من مريض جديد، وسايبها ماشية لوحدها.',s:3,q:'بتعمل إيه عشان المريض يرجع بعد ٦ شهور؟',a:'recall'},
+ {t:'الأسعار بتتقال بالكلام ومفيش عرض مكتوب فبيحصل خلاف بعد الشغل',w:'الخلاف على السعر بيوّر السمعة، والعرض المكتوب بيرفع نسبة الموافقة.',s:3,q:'بتسلّم عرض سعر مكتوب قبل بدء العلاج؟',a:'costCalc'},
+ {t:'عيادات تانية ظاهرة على الخريطة والبحث وهو مش',w:'٩٠٪ من اللي بيدور على دكتور بيفتح الخريطة، ولو مش موجود فيها مش موجود.',s:4,q:'لو كتبت «أسنان + منطقتك» على جوجل بتظهر فين؟',a:'presence'}
+]},
+{k:['ملابس','محل ملابس','clothes','fashion','بوتيك'],name:'محلات الملابس',p:[
+ {t:'مش عارف المخزون بالظبط والمقاسات الناقصة بتضيع بيع',w:'العميل بيسأل عن مقاس، ترد «مش متأكد»، يروح لحد تاني.',s:5,q:'بتعرف لحظة بلحظة إيه اللي خلص من المخزن؟',a:'inventory'},
+ {t:'رسايل واتساب كتير ومحدش لاحق يرد على «المقاس موجود؟»',w:'كل رد متأخر ساعة = عميل اشترى من مكان تاني، خصوصًا في المواسم.',s:5,q:'كام رسالة بتفضل من غير رد آخر اليوم؟',a:'quickReply'},
+ {t:'البيع على واتساب بيتوه بين مئات الرسايل',w:'طلب مدفوع بيتنسى أو يتشحن غلط، والعميل بيطلب استرجاع.',s:4,q:'بتتابع الطلبات إزاي: شيت، دفتر، ولا دماغك؟',a:'orderTrack'},
+ {t:'مش عارف المقاسات والألوان الأكثر طلبًا فبتشتري غلط',w:'رأس المال بيتحبس في مقاسات مش بتتباع، والمقاس السريع بيخلص.',s:4,q:'آخر مرة حسبت أعلى ٥ مقاسات مبيعًا إمتى؟',a:'analytics'},
+ {t:'العميل بيسأل السعر ويسيب المحادثة لما يلاقي أرخص',w:'مفيش قيمة ظاهرة غير السعر، فالمقارنة بتبقى على السعر لوحده.',s:3,q:'بتقول للعميل ليه يشتري منك إنت؟',a:'priceSheet'},
+ {t:'العروض الموسمية بتتعمل متأخرة وبعشوائية',w:'الموسم بيعدي وأنت لسه بتجهز، والعرض الضعيف بيقلل هامشك.',s:3,q:'مين بيخطط لعروض رمضان والعيد وامتى؟',a:'contentTpl'},
+ {t:'المرتجعات بتعمل مشاكل لأن سياسة الاسترجاع مش واضحة',w:'الخلاف على المرتجع بياخد وقت وبيزعل عميل كان ممكن يرجع.',s:3,q:'سياسة الاسترجاع مكتوبة فين؟',a:'policyPage'},
+ {t:'العملاء القدامى مش بيرجعوا والمحل بيدور على عملاء جداد على طول',w:'تكلفة جلب عميل جديد أعلى بكتير من إرجاع عميل قديم.',s:4,q:'بتتواصل مع عميل اشترى قبل كده إمتى؟',a:'recall'},
+ {t:'مفيش تقييمات ولا صور من العملاء على الإنترنت',w:'المحل اللي ملوش أثر على الإنترنت بيبان جديد ومش موثوق.',s:3,q:'عندك كام تقييم على الخريطة؟',a:'reviews'},
+ {t:'تصوير المنتجات والكتالوج بيتعمل كل مرة من الصفر',w:'كل مجموعة جديدة بتاخد يومين تصوير وكتابة، والبوستات بتطلع متأخرة.',s:3,q:'مين بيكتب ويصوّر المنتجات وخد كام ساعة؟',a:'contentTpl'}
+]},
+{k:['مطعم','كافيه','كافي','restaurant','cafe','اكل'],name:'مطاعم وكافيهات',p:[
+ {t:'المينيو مش محدّث والأسعار اتغيرت والعميل بيسأل كل يوم',w:'سعر غلط على المينيو = خلاف عند الكاشير وسمعة مش دقيقة.',s:4,q:'آخر مرة حدّثت المينيو إمتى؟',a:'menuPage'},
+ {t:'طلبات واتساب بتتوه بين رسايل الحجز والاستفسار',w:'طلب ضايع = أكل مرتجع وعميل زعلان.',s:5,q:'كام طلب في الأسبوع بيتوه أو يتأخر؟',a:'orderTrack'},
+ {t:'أوقات الذروة بتتكدس والطلبات بتتأخر',w:'وقت الانتظار الطويل بيقلل الطلبات الإضافية ويخلي التقييم ينزل.',s:4,q:'متوسط وقت التجهيز في الذروة كام دقيقة؟',a:'scheduling'},
+ {t:'أصناف كتير على المينيو مش بتتباع وبتاكل تكلفة',w:'كل صنف بياخد مخزون وتحضير ومساحة، ولو مش بيتباع بيخسّرك.',s:4,q:'تعرف أعلى ١٠ وأقل ١٠ صنف مبيعًا؟',a:'analytics'},
+ {t:'مفيش عروض أو كومبو بتزود قيمة الفاتورة',w:'العميل اللي جاي أصلًا ممكن يدفع ٢٥٪ أكتر لو العرض واضح.',s:3,q:'متوسط الفاتورة عندك كام؟',a:'upsell'},
+ {t:'تقييمات جوجل بتتنزل ومحدش بيرد عليها',w:'التقييم السلبي من غير رد بيقنع ١٠ عملاء جداد يغيّروا رأيهم.',s:4,q:'مين بيرد على التقييمات؟',a:'reviews'},
+ {t:'الناس في المنطقة مش عارفة المطعم موجود',w:'المنافسة محلية، ولو مش ظاهر على الخريطة بتخسر الطلب القريب.',s:3,q:'لو حد في الشارع اللي وراك كتب «مطعم قريب» بتظهر؟',a:'presence'},
+ {t:'حجوزات بتتلغي في آخر لحظة والترابيزة بتفضل فاضية',w:'الترابيزة الفاضية في ليلة مزدحمة خسارة مباشرة.',s:3,q:'كام حجز بيتلغي في الأسبوع؟',a:'reminder'},
+ {t:'تكلفة الطبق مش محسوبة بالظبط',w:'بتسعّر بالإحساس، وممكن تكون بتخسر على أصناف بتتباع كتير.',s:5,q:'تعرف تكلفة الطبق الأشهر عندك بالجنيه؟',a:'costCalc'},
+ {t:'محتوى السوشيال بيتعمل وقت الفراغ وبيتأجل',w:'غياب المحتوى بيخلي المطعم يبان مقفول أو ضعيف.',s:3,q:'بتنشر كام مرة في الأسبوع؟',a:'contentTpl'}
+]},
+{k:['عقار','عقارات','شقق','real estate','عقاري'],name:'مكاتب العقارات',p:[
+ {t:'الوحدات المتاحة مش منظّمة والمكتب بيسأل بعضه',w:'كل استفسار بياخد رحلة بحث، ووحدة اتباعت ممكن تتقال لعميل تاني.',s:5,q:'الوحدات المتاحة متسجلة فين؟',a:'listings'},
+ {t:'العميل بيسأل عن نفس الوحدة ٣ مرات وبيتكرر نفس الكلام',w:'وقت ضايع على تكرار = وقت مش بيتباع فيه.',s:3,q:'مين بيرد على الاستفسارات؟',a:'quickReply'},
+ {t:'المتابعة بعد المعاينة بتنسى والعميل بيبرد',w:'المعاينة من غير متابعة في ٢٤ ساعة = عميل رايح لمنافس.',s:5,q:'بتتابع مين شاف ومين لسه؟',a:'crm'},
+ {t:'مش عارف أي إعلان أو قناة جابت العميل',w:'بتصرف على إعلانات من غير ما تعرف أنهي واحدة بتجيب مشترين جادين.',s:4,q:'بتسأل العميل «عرفتنا منين»؟',a:'attribution'},
+ {t:'محتوى الوحدات ضعيف: صور قديمة ووصف ناقص',w:'الوصف الناقص بيجيب زيارات غير جدية وبيضيع وقت المعاينات.',s:3,q:'مين بيكتب وصف الوحدة؟',a:'contentTpl'},
+ {t:'أسعار المنطقة مش معروفة للمكتب بدقة',w:'تسعير غلط = وحدة قاعدة شهور أو بيع بأقل من قيمتها.',s:4,q:'بتعرف متوسط سعر المتر في كل منطقة بتشتغل فيها؟',a:'monthlyReport'},
+ {t:'طلبات الإيجار بتتكرر ومفيش أرشيف للعميل',w:'نفس العميل بيسأل كل ٦ شهور من الأول، والمكتب بيبدأ من الصفر.',s:3,q:'بيانات العملاء محفوظة فين؟',a:'crm'},
+ {t:'مفيش تقييمات أو سمعة موثقة للمكتب',w:'سوق العقار قايم على الثقة، والسمعة الضعيفة بتخلي العميل يروح لوسيط معروف.',s:3,q:'عندك كام تقييم على الإنترنت؟',a:'reviews'},
+ {t:'مواعيد المعاينة بتتلغى أو تتأجل',w:'المعاينة الملغية = وقت ومجهود ضايع في الطريق.',s:3,q:'كام معاينة بتتلغي في الأسبوع؟',a:'reminder'},
+ {t:'العقود والمستندات بتتوه بين واتساب والإيميل',w:'مستند ضايع في صفقة = تأخير وتوتر وثقة أقل.',s:4,q:'العقود بتتحفظ فين؟',a:'docs'}
+]},
+{k:['صالون','باربر','حلاق','salon','barber','كوافير'],name:'صالونات وباربر',p:[
+ {t:'المواعيد بتتزاحم والكاشير مش عارف مين جاي ومين لأ',w:'التزاحم بيخلي العميل يستنى ويغيّر المكان المرة الجاية.',s:4,q:'المواعيد بتتسجل فين؟',a:'scheduling'},
+ {t:'إلغاء في آخر لحظة = كرسي فاضي ومصروف مدفوع',w:'ساعة فاضية في الصالون خسارة مباشرة مش بتعوّض.',s:5,q:'كام موعد بيتلغي في الأسبوع؟',a:'reminder'},
+ {t:'العملاء بيسألوا عن الأسعار والخدمات ومفيش حاجة مكتوبة',w:'الرد العشوائي بيخلق توقعات مختلفة وخلاف على السعر.',s:3,q:'عندك قايمة أسعار مكتوبة؟',a:'priceSheet'},
+ {t:'مفيش تذكير للعميل الدوري (قص كل ٣ أسابيع)',w:'العميل بينسى، والكرسي بيقعد فاضي في يوم كان ممكن يتملي.',s:4,q:'بتنادي العميل تاني إمتى؟',a:'recall'},
+ {t:'الباقات والمنتجات مش معروضة بشكل واضح',w:'الباقة بترفع قيمة الزيارة، ولو مش معروضة محدش بيشتريها.',s:3,q:'متوسط فاتورة الزيارة كام؟',a:'offerPage'},
+ {t:'مفيش تقييمات على الخريطة والمنافس اللي جنبك عنده ٢٠٠',w:'في الشارع نفسه، التقييم هو اللي بيحدد مين هيدخل.',s:4,q:'كام تقييم عندك؟',a:'reviews'},
+ {t:'المحل مش ظاهر على الخريطة والبحث المحلي',w:'العميل بيدور على «باربر قريب» ومش بيلاقيك.',s:3,q:'بتظهر لما تدور على «حلاق + منطقتك»؟',a:'presence'},
+ {t:'مش عارف أنهي خدمة بتجيب أعلى ربح',w:'وقت الصالون محدود، ولو مليان بخدمات ضعيفة الهامش بتخسر.',s:3,q:'أنهي خدمة أعلى ربح في الساعة؟',a:'analytics'},
+ {t:'الحجز على واتساب بيتوه وسط رسايل كتير',w:'رسالة حجز مدفونة = عميل جاي ومفيش مكان ليه.',s:4,q:'كام رسالة حجز مش بتتسجل؟',a:'orderTrack'},
+ {t:'محتوى قبل/بعد مش منظم ومش بيتنشر بانتظام',w:'صور قبل/بعد أقوى إعلان للصالون، وبتتاخد وبتقعد على الموبايل.',s:3,q:'بتنشر قبل/بعد كام مرة في الشهر؟',a:'contentTpl'}
+]}
+,{k:['صيدلية','صيدليات','pharmacy','دواء'],name:'الصيدليات',p:[
+ {t:'أسئلة الأدوية والبدائل بتتكرر كل يوم',w:'الصيدلي بيقضي نص اليوم في نفس الأسئلة، والعميل بيستنى.',s:4,q:'أكتر ١٠ أسئلة بتتكرر عندك إيه؟',a:'quickReply'},
+ {t:'الطلبات على واتساب بتتوه (وصفة، توصيل، حجز)',w:'طلب ضايع = عميل بيروح صيدلية تانية ومش بيرجع.',s:5,q:'مين بيقرأ رسايل واتساب؟',a:'orderTrack'},
+ {t:'المخزون والصلاحية مش متتابعين وأصناف بتخلص من غير ما حد ياخد باله',w:'صنف ناقص = بيع ضايع، وصنف منتهي = فلوس مرمية.',s:5,q:'بتعرف إمتى الصنف قرب يخلص؟',a:'inventory'},
+ {t:'مرضى الأمراض المزمنة بينسوا يجددوا الدواء',w:'العميل المزمن إيراد متكرر شهري، ولو نسي بيروح مكان تاني.',s:4,q:'بتنادي مرضى الضغط والسكر إمتى؟',a:'recall'},
+ {t:'ساعات العمل والموقع والخدمات مش محدثة على الإنترنت',w:'عميل بيدور «صيدلية ٢٤ ساعة» بيلاقي معلومة قديمة ويروح غيرك.',s:3,q:'معلومات الصيدلية على جوجل محدثة؟',a:'presence'},
+ {t:'مفيش تقييم ولا ثقة على الإنترنت',w:'الصيدلية بتشترى بالثقة، والتقييم بيدعمها.',s:3,q:'كام تقييم عندك؟',a:'reviews'},
+ {t:'العروض الشهرية بتتعمل من غير خطة',w:'العرض العشوائي بيقلل هامشك ومبيجيبش عملاء جداد.',s:3,q:'بتخطط للعروض إمتى؟',a:'offerPage'},
+ {t:'مش عارف الأصناف الأكثر بيعًا والأكثر ربحًا',w:'رأس المال بيتحبس في أصناف بطيئة، والأصناف السريعة بتخلص.',s:4,q:'تعرف أعلى ٢٠ صنف ربحًا؟',a:'analytics'},
+ {t:'التأمين والأسعار بتعمل لبس عند الكاشير',w:'لبس السعر قدام العميل بيضر الثقة.',s:3,q:'الأسعار وتغطية التأمين مكتوبة للكاشير؟',a:'priceSheet'},
+ {t:'توصيل الطلبات مش منظم',w:'التوصيل بيجيب إيراد إضافي، ولو فوضوي بيجيب شكاوى.',s:3,q:'بتوصل كام طلب في اليوم؟',a:'orderTrack'}
+]},
+{k:['مركز تعليمي','تعليم','كورس','كورسات','مدرسة','education','training'],name:'المراكز التعليمية والكورسات',p:[
+ {t:'الاستفسارات عن المواعيد والأسعار بتتكرر كل يوم',w:'وقت الإدارة بيضيع في نفس الردود، والعميل بيسأل مركز تاني.',s:4,q:'أكتر ١٠ أسئلة بتتكرر؟',a:'priceSheet'},
+ {t:'التسجيل على واتساب بيتوه',w:'طالب جاهز بيسجل، ورسالته بتضيع وسط الرسايل.',s:5,q:'التسجيلات بتتسجل فين؟',a:'enrollment'},
+ {t:'الطلاب بينسوا المواعيد والغياب بيكتر',w:'غياب = شكوى ولي أمر + إيراد حصص ضايع.',s:4,q:'مين بيكلم ولي الأمر لو غاب؟',a:'reminder'},
+ {t:'مفيش متابعة لتقدم الطالب بشكل مكتوب',w:'ولي الأمر بيدفع ومش شايف نتيجة، فبيوقف التجديد.',s:4,q:'بتقول لولي الأمر إيه عن تقدم ابنه؟',a:'progressReport'},
+ {t:'مفيش تقييمات من أولياء الأمور',w:'أولياء الأمور بيسألوا بعض، والتقييم المكتوب بيحسم.',s:3,q:'كام تقييم عندك؟',a:'reviews'},
+ {t:'الدفع والتقسيط محتاج تنظيم',w:'قسط متأخر مش متتابع = فلوس بتتوه.',s:4,q:'بتتابع الأقساط إزاي؟',a:'paymentsTrack'},
+ {t:'المحتوى التسويقي ضعيف قبل بداية الترم',w:'قبل بداية الترم هو وقت القرار، ولو مش ظاهر بتخسر التسجيل.',s:4,q:'بتنشر إمتى قبل الترم؟',a:'contentTpl'},
+ {t:'مش عارف الطلاب بيجوا منين',w:'بتصرف على إعلانات ومش عارف أنهي قناة بتجيب طلاب فعلًا.',s:3,q:'بتسأل «عرفتنا منين»؟',a:'attribution'},
+ {t:'غياب المدرس أو تغيير الجدول بيعمل فوضى',w:'الحصة الملغية من غير إبلاغ = شكاوى وطلاب زعلانين.',s:3,q:'الجدول بيتغير إزاي؟',a:'scheduling'},
+ {t:'الشهادات والنتائج بتتعمل يدوي كل دورة',w:'ساعات كتابة أسماء وأرقام وأخطاء في الشهادات.',s:2,q:'بتعمل الشهادات إزاي؟',a:'certGen'}
+]},
+{k:['محاسبة','محاسب','accounting','مكتب محاسب'],name:'مكاتب المحاسبة',p:[
+ {t:'العملاء بيبعتوا المستندات مبعثرة على واتساب وإيميل',w:'تجميع المستندات بياخد أيام، وتأخير الإقرار بيطلع غرامات.',s:5,q:'المستندات بتتجمع إزاي؟',a:'docs'},
+ {t:'متابعة المواعيد الضريبية والقانونية',w:'موعد فايت = غرامة على العميل وعلى سمعتك.',s:5,q:'بتتابع المواعيد إزاي؟',a:'deadlines'},
+ {t:'الأسعار بتتحسب بالورقة والقلم وبتختلف من عميل لعميل',w:'تسعير عشوائي = شغل كتير بربح قليل وخلاف على الفاتورة.',s:4,q:'بتسعّر إزاي؟',a:'costCalc'},
+ {t:'تقارير شهرية للعميل بتاخد وقت كبير',w:'ساعات بتتكرر كل شهر لنفس الشغل.',s:4,q:'التقرير الشهري بياخد كام ساعة؟',a:'monthlyReport'},
+ {t:'مفيش متابعة للمستحقات والدفعات المتأخرة',w:'فلوس مكسبها موجودة ومش بتتحصل.',s:5,q:'بتتابع المتأخرات إزاي؟',a:'crm'},
+ {t:'العميل الجديد مش عارف الباقات والخدمات',w:'بدون باقات واضحة، العميل بيقارن بالسعر بس.',s:3,q:'عندك باقات مكتوبة؟',a:'offerPage'},
+ {t:'مفيش تقييمات ولا سمعة موثقة للمكتب',w:'المحاسبة شغل ثقة، والسمعة بتجيب العميل.',s:3,q:'كام تقييم عندك؟',a:'reviews'},
+ {t:'الملفات حساسة ومش منظمة ولا مؤمّنة',w:'ملف عميل ضايع = مشكلة قانونية وسمعة.',s:4,q:'الملفات محفوظة فين؟',a:'docs'},
+ {t:'المنافس أرخص وبياخد العميل',w:'المقارنة على السعر لوحده خسارة، لازم قيمة واضحة.',s:3,q:'إيه اللي بتميز بيه عن الأرخص؟',a:'priceSheet'},
+ {t:'مش عارف ربحية كل عميل',w:'عميل بياخد وقت كبير وسعر قليل بياكل ربح المكتب.',s:4,q:'تعرف ربحية كل عميل؟',a:'analytics'}
+]},
+{k:['شحن','توصيل','دليفري','delivery','shipping','لوجستيك'],name:'شركات الشحن والتوصيل',p:[
+ {t:'العميل بيسأل «فين الشحنة» عشر مرات في اليوم',w:'نفس السؤال بيتكرر وبياخد وقت خدمة العملاء.',s:5,q:'كام مكالمة «فين الشحنة» في اليوم؟',a:'tracking'},
+ {t:'تأكيد الطلبات بيتوه بين المندوبين',w:'شحنة من غير تأكيد = تأخير وشكوى.',s:4,q:'التأكيدات بتتسجل فين؟',a:'orderTrack'},
+ {t:'تسعير الشحن حسب المسافة بيتحسب بالورقة والقلم',w:'سعر غلط = خسارة في كل شحنة أو عميل زعلان.',s:5,q:'بتسعّر الشحنة إزاي؟',a:'costCalc'},
+ {t:'شكاوى التأخير والتالف مش متتابعة',w:'شكوى من غير متابعة = عميل بيوقف الشغل معاك.',s:4,q:'الشكاوى بتتسجل فين؟',a:'complaints'},
+ {t:'توزيع المندوبين والمناطق مش منظم',w:'مشاوير مكررة ووقت ضايع وبنزين زيادة.',s:4,q:'بتوزّع المناطق إزاي؟',a:'scheduling'},
+ {t:'مفيش تقارير أداء للعميل التجاري',w:'العميل التجاري بيفضل معاك لو شايف أرقام التسليم.',s:3,q:'بتبعت تقرير للعميل التجاري؟',a:'monthlyReport'},
+ {t:'المرتجعات وسياسة التعويض مش واضحة',w:'خلاف على تعويض = وقت وسمعة.',s:3,q:'سياسة التعويض مكتوبة؟',a:'policyPage'},
+ {t:'الشركة مش ظاهرة على الإنترنت',w:'العميل بيدور «شركة شحن في المدينة» ومش بيلاقيك.',s:3,q:'بتظهر في البحث المحلي؟',a:'presence'},
+ {t:'الأسعار مش واضحة للعميل قبل الحجز',w:'العميل بيسأل السعر وبيطول الرد ويسيب.',s:4,q:'عندك قايمة أسعار؟',a:'priceSheet'},
+ {t:'المنافسة على السعر بس',w:'منافس أرخص دايماً موجود، ولو مفيش قيمة زيادة بتخسر.',s:3,q:'إيه اللي بتميز بيه غير السعر؟',a:'priceSheet'}
+]},
+{k:['جيم','جيمنازيوم','فيتنس','gym','fitness','رياضة'],name:'الجيم والفتنس',p:[
+ {t:'الاشتراكات بتخلص ومحدش بيجدد',w:'تجديد عميل قديم أرخص بكتير من جلب عضو جديد.',s:5,q:'كام عضو جدد الشهر اللي فات؟',a:'recall'},
+ {t:'الحضور والغياب مش متابع',w:'العضو اللي بيغيب أسبوعين مش بيرجع، ومحدش بيسأل.',s:4,q:'بتعرف مين غاب؟',a:'attendance'},
+ {t:'الباقات والأسعار مش واضحة',w:'العميل بيسأل السعر ومش بيلاقي إجابة واضحة فيسيب.',s:4,q:'الباقات مكتوبة؟',a:'priceSheet'},
+ {t:'مفيش محتوى تحفيزي منتظم',w:'الجيم بيبيع استمرارية، والمحتوى هو اللي بيفكّرك.',s:3,q:'بتنشر كام مرة في الأسبوع؟',a:'contentTpl'},
+ {t:'مفيش تقييمات ولا نتايج موثقة',w:'الناس بتختار الجيم بالتقييم ونتايج الأعضاء.',s:3,q:'كام تقييم عندك؟',a:'reviews'},
+ {t:'المدربين والمواعيد والكلاسات مش منظمة',w:'كلاس فاضي أو زحمة = أعضاء زعلانين.',s:3,q:'الكلاسات بتتحجز إزاي؟',a:'scheduling'},
+ {t:'البرامج والأنظمة الغذائية بتتبني من الصفر كل مرة',w:'ساعات شغل متكررة كان ممكن تبقى قوالب.',s:3,q:'عندك برامج جاهزة؟',a:'contentTpl'},
+ {t:'مش عارف أوقات الذروة وأوقات الفاضي',w:'عرض في الوقت الفاضي بيزود الاستخدام من غير تكلفة.',s:3,q:'إمتى الجيم فاضي؟',a:'analytics'},
+ {t:'الاستفسارات على واتساب كتير ومفيش رد سريع',w:'اللي بيسأل ومحدش بيرد بيروح جيم تاني.',s:4,q:'مين بيرد على واتساب؟',a:'quickReply'},
+ {t:'جيم جديد فتح قريب وخد أعضاء',w:'المنافسة المحلية بتزيد، والظهور على الخريطة بيفرق.',s:3,q:'بتظهر على الخريطة؟',a:'presence'}
+]}
+,{k:['بيطري','بيطرية','vet','عيادة حيوانات','طبيب بيطري'],name:'العيادات البيطرية',p:[
+ {t:'المواعيد بتتزاحم والحالات الطارئة بتقلب الجدول',w:'الحالة الطارئة بتأخر باقي المواعيد والناس بتزعل وتسيب.',s:4,q:'إمتى بتحصل الحالات الطارئة ومين بيتأثر؟',a:'scheduling'},
+ {t:'أصحاب الحيوانات بيسألوا عن الأسعار والتطعيمات على واتساب',w:'رد متأخر = صاحب الحيوان بيروح عيادة تانية.',s:4,q:'كام رسالة سعر في اليوم؟',a:'priceSheet'},
+ {t:'تذكير التطعيمات والزيارات الدورية مش منظم',w:'التطعيم المتأخر خطر على الحيوان وإيراد ضايع للعيادة.',s:4,q:'بتعرف مين جاي له تطعيم الشهر ده؟',a:'recall'},
+ {t:'مفيش ملف واضح لكل حالة (تاريخ، أدوية، وزن)',w:'الدكتور بيسأل نفس الأسئلة كل زيارة، وقرارات علاج بتتكرر غلط.',s:4,q:'تاريخ الحالة محفوظ فين؟',a:'docs'},
+ {t:'مفيش تقييمات على الخريطة',w:'صاحب الحيوان بيدور على أقرب عيادة بأعلى تقييم.',s:3,q:'كام تقييم عندك؟',a:'reviews'},
+ {t:'العميل بيسأل «العيادة شغالة دلوقتي؟» ومفيش رد',w:'سؤال الساعة بيتكرر، والرد البطيء = عميل رايح.',s:3,q:'ساعات العمل مكتوبة فين؟',a:'presence'},
+ {t:'الحالات اللي محتاجة متابعة بعد العلاج بتتنسى',w:'مضاعفات من غير متابعة = شكوى وسمعة.',s:4,q:'بتتابع الحالة بعد ٣ أيام إزاي؟',a:'crm'},
+ {t:'مش عارف أنهي خدمة أو علاج أعلى ربح',w:'وقت العيادة بيتصرف على خدمات هامشها ضعيف.',s:3,q:'تعرف أعلى ٣ خدمات ربحًا؟',a:'analytics'},
+ {t:'العميل بيجي مرة واحدة ومش بيرجع',w:'التطعيم السنوي والفحص الدوري إيراد متكرر ضايع.',s:3,q:'كام عميل رجع في آخر ٦ شهور؟',a:'recall'},
+ {t:'العيادة مش ظاهرة على الخريطة والبحث',w:'كل البحث بيبدأ من الخريطة، ومش موجود فيها.',s:3,q:'لو كتبت «بيطري + منطقتك» بتظهر؟',a:'presence'}
+]},
+{k:['جلدية','تجميل','ليزر','skin','beauty clinic'],name:'عيادات الجلدية والتجميل',p:[
+ {t:'الاستفسار عن جلسات الليزر والفيلر بياخد وقت طويل',w:'كل رد متأخر بيخلي العميلة تسأل مركز تاني وتقارن بالسعر.',s:5,q:'مين بيرد على الاستفسارات وبياخد كام دقيقة؟',a:'quickReply'},
+ {t:'الأسعار والجلسات غير واضحة ومفيش عرض مكتوب',w:'العميلة بتفهم سعر مختلف عن اللي في العيادة، وخلاف بعد الجلسة.',s:4,q:'في قايمة أسعار مكتوبة؟',a:'priceSheet'},
+ {t:'مفيش متابعة بعد الجلسة والنتيجة',w:'المتابعة بتبني الثقة وبتخلي العميلة ترجع وتوصي غيرها.',s:4,q:'بتتابعي بعد الجلسة إمتى؟',a:'progressReport'},
+ {t:'المواعيد بتتلغي والكرسي بيفضل فاضي',w:'جهاز الليزر بيفضل شغال بكفاءة بس الكرسي فاضي.',s:4,q:'كام موعد بيتلغي أسبوعيًا؟',a:'reminder'},
+ {t:'مفيش صور قبل/بعد منظمة بموافقة العميلات',w:'الصور أقوى إعلان، ومبعترة على الموبايل.',s:3,q:'في أرشيف صور منظم؟',a:'contentTpl'},
+ {t:'تقييمات قليلة على الخريطة',w:'مراكز التجميل بتتقارن بالتقييمات قبل السعر.',s:4,q:'كام تقييم عندك؟',a:'reviews'},
+ {t:'العملاء القدامى مش بيتنادوا لعروض أو متابعة',w:'العرض للعميلة القديمة أرخص وأسرع من إعلان جديد.',s:3,q:'بتتواصلي معاهم إمتى؟',a:'recall'},
+ {t:'جلسات الباقات مش متتابعة ومفيش تذكير بالجلسة الجاية',w:'الباقة المتوقفة = فلوس مدفوعة ومفيش نتيجة.',s:4,q:'مين بيتابع جلسات الباقة؟',a:'recall'},
+ {t:'مفيش بيانات عن الخدمة الأعلى ربحًا',w:'الليزر والتقشير والفلر هوامشهم مختلفة تمامًا.',s:3,q:'تعرفي ربح كل خدمة؟',a:'analytics'},
+ {t:'مراكز جديدة فتحت وخدت عملاء',w:'الظهور والسمعة على الإنترنت هو الفرق.',s:3,q:'بتظهري في البحث المحلي؟',a:'presence'}
+]},
+{k:['هندسة','معماري','مكتب هندسي','engineering','architecture'],name:'المكاتب الهندسية والمعمارية',p:[
+ {t:'العميل بيطلب تعديلات لا نهائية ومفيش حدود واضحة',w:'كل تعديل = ساعات مجانية بتاكل ربح المشروع.',s:5,q:'التعديلات مكتوبة بحد أقصى؟',a:'policyPage'},
+ {t:'عرض السعر بيتعمل من الصفر لكل مشروع',w:'ساعات تقدير وتقديم مكررة، وأخطاء في التسعير.',s:4,q:'بتسعّر المشروع إزاي؟',a:'costCalc'},
+ {t:'متابعة مراحل المشروع مع العميل بتاخد مكالمات كتير',w:'العميل مش عارف وصلتوا فين، فبيسأل كل يوم.',s:4,q:'بتحدّث العميل عن التقدم إزاي؟',a:'progressReport'},
+ {t:'الملفات والمخططات بتتبعت مبعثرة على واتساب',w:'نسخ متعددة وإصدارات غلط في التنفيذ.',s:4,q:'آخر نسخة معتمدة بتتحدد إزاي؟',a:'docs'},
+ {t:'مفيش أرشيف للمشاريع السابقة يسهّل العروض الجديدة',w:'كل عرض جديد بيبدأ من الصفر رغم وجود شغل مشابه.',s:3,q:'عندك مكتبة مشاريع سابقة؟',a:'docs'},
+ {t:'مفيش تقييمات ولا بورتفوليو منظم أونلاين',w:'العميل بيختار المكتب اللي شايف شغله.',s:4,q:'شغلك معروض فين؟',a:'presence'},
+ {t:'الاستفسارات بتيجي من كل مكان ومفيش متابعة',w:'استفسار مش متابع = مشروع ضايع.',s:4,q:'بتتابع الاستفسارات إزاي؟',a:'crm'},
+ {t:'مفيش معرفة بأي قناة جابت العميل',w:'بتصرف على معارض وإعلانات ومش عارف أنهي واحدة بتحقق.',s:3,q:'بتسأل العميل عرفك منين؟',a:'attribution'},
+ {t:'المواعيد والزيارات الميدانية بتتعارض',w:'زيارتين في نفس الوقت = تأخير وسمعة.',s:3,q:'الزيارات بتتنسق إزاي؟',a:'scheduling'},
+ {t:'المستحقات ودفعات المراحل مش متتابعة',w:'فلوس مستحقة على العملاء ومش بتتحصل في وقتها.',s:5,q:'بتتابع الدفعات إزاي؟',a:'paymentsTrack'}
+]},
+{k:['مقاولات','تشطيبات','نقاشة','سباكة','contractor'],name:'المقاولات والتشطيبات',p:[
+ {t:'عرض السعر مش دقيق والتكاليف بتزيد في النص',w:'كل بند ناقص في العرض بيتخصم من ربحك آخر المشروع.',s:5,q:'بتسعّر البنود إزاي؟',a:'costCalc'},
+ {t:'مفيش توثيق للتغييرات اللي العميل بيطلبها',w:'تغيير شفهي = خلاف على الفلوس آخر الشغل.',s:5,q:'التغييرات بتتكتب؟',a:'policyPage'},
+ {t:'العمالة والمواد مش متابعة يوم بيوم',w:'سرقة مواد أو وقت ضايع مش بيظهر غير آخر الشهر.',s:4,q:'بتتابع المواد والعمالة إزاي؟',a:'inventory'},
+ {t:'العميل بيسأل كل يوم «هنخلص إمتى»',w:'مكالمات كتير وضغط نفسي ومفيش تقرير تقدم.',s:3,q:'بتحدّث العميل إزاي؟',a:'progressReport'},
+ {t:'دفعات المراحل بتتأخر',w:'شغل مستمر وفلوس مش نازلة = أزمة سيولة.',s:5,q:'بتتابع الدفعات إزاي؟',a:'paymentsTrack'},
+ {t:'مفيش صور وأعمال سابقة معروضة',w:'العميل بيختار من شاف شغله.',s:4,q:'شغلك معروض فين؟',a:'presence'},
+ {t:'مفيش تقييمات من عملاء سابقين',w:'شغل التشطيب قايم على التوصية والتقييم.',s:3,q:'كام تقييم أو توصية موثقة عندك؟',a:'reviews'},
+ {t:'الاستفسارات بتتوه بين واتساب والمكالمات',w:'استفسار مش متابع = مشروع رايح لمنافس.',s:4,q:'بتسجل الاستفسارات فين؟',a:'crm'},
+ {t:'المستندات والرسومات والعقود مبعثرة',w:'نسخة غلط من الرسم = إعادة شغل بتكلفة.',s:3,q:'الرسومات والعقود محفوظة فين؟',a:'docs'},
+ {t:'المشاريع بتبدأ قبل ما المشروع اللي قبلها يقفل',w:'تزاحم عمالة ومواد وأخطاء في التنفيذ.',s:3,q:'كام مشروع مفتوح في نفس الوقت؟',a:'scheduling'}
+]},
+{k:['ورشة سيارات','ميكانيكا','سيارات','car repair','auto'],name:'ورش السيارات والميكانيكا',p:[
+ {t:'العميل بيسأل عن سعر الإصلاح ومحدش عارف يحدد قبل الفحص',w:'العميل بيسيب العربية وياخد رقم تقريبي، وبعدين خلاف على الفاتورة.',s:5,q:'بتحدد السعر إمتى؟',a:'costCalc'},
+ {t:'قطع الغيار مش متتابعة ومفيش مخزون واضح',w:'قطعة ناقصة = العربية واقفة والعميل زعلان.',s:4,q:'بتعرف المخزون منين؟',a:'inventory'},
+ {t:'العربيات اللي في الورشة ومتابعة حالة كل واحدة',w:'عربية بتنسى أو تتأخر والعميل بيتصل كل يوم.',s:5,q:'بتتابع حالة كل عربية إزاي؟',a:'orderTrack'},
+ {t:'العميل بيسأل «خلصت؟» عشر مرات في اليوم',w:'مكالمات بتقطع شغل الميكانيكي.',s:4,q:'مين بيرد على المكالمات؟',a:'tracking'},
+ {t:'مفيش سجل لصيانة العربية السابقة',w:'بتعيد تشخيص من الأول وبتضيع وقت.',s:3,q:'تاريخ العربية محفوظ فين؟',a:'docs'},
+ {t:'الأسعار والخدمات مش معروضة',w:'العميل بيسأل ويقارن بالسعر بس.',s:3,q:'في قايمة أسعار للخدمات الأساسية؟',a:'priceSheet'},
+ {t:'مفيش تقييمات على الخريطة',w:'الناس بتختار الورشة بالتقييم والكلام.',s:3,q:'كام تقييم عندك؟',a:'reviews'},
+ {t:'المواعيد وقطع الغيار والتسليم مش منظمة',w:'عربيات بتتكدس وميعاد تسليم بيتأجل.',s:4,q:'بتنسق المواعيد إزاي؟',a:'scheduling'},
+ {t:'العملاء القدامى مش بيتنادوا للصيانة الدورية',w:'صيانة كل ٥٠٠٠ كم إيراد متكرر ضايع.',s:4,q:'بتنادي العملاء إمتى؟',a:'recall'},
+ {t:'شغل الورشة مش ظاهر على الإنترنت',w:'كل اللي بيدور على ميكانيكي قريب بيلاقي غيرك.',s:3,q:'بتظهر في البحث المحلي؟',a:'presence'}
+]},
+{k:['مغسلة','غسيل سيارات','car wash','تلميع'],name:'مغاسل وتلميع السيارات',p:[
+ {t:'المواعيد بتتزاحم يوم الجمعة والعربيات بتستنى ساعات',w:'الانتظار الطويل بيخلي العميل يرجع في يوم تاني أو يغيّر المكان.',s:4,q:'متوسط الانتظار في الذروة؟',a:'scheduling'},
+ {t:'العميل مش عارف الباقات والأسعار',w:'العميل بيسأل السعر وبيطول الرد ويسيب.',s:4,q:'الباقات مكتوبة؟',a:'priceSheet'},
+ {t:'مفيش تذكير للعميل الدوري (غسيل كل أسبوع)',w:'العميل الدوري هو أساس الإيراد، وبيتنسى.',s:4,q:'بتنادي العملاء إمتى؟',a:'recall'},
+ {t:'مفيش اشتراك أو باقة شهرية',w:'الاشتراك بيثبت الإيراد وبيقلل تكلفة جلب العميل.',s:3,q:'عندك اشتراك شهري؟',a:'offerPage'},
+ {t:'شكاوى الجودة (بقع، خدوش) مش متتابعة',w:'شكوى من غير رد = تقييم سلبي على الخريطة.',s:3,q:'الشكاوى بتتسجل فين؟',a:'complaints'},
+ {t:'مفيش تقييمات على الخريطة',w:'المغسلة بتختار بالتقييم والقرب.',s:3,q:'كام تقييم عندك؟',a:'reviews'},
+ {t:'مفيش بيانات عن أكثر خدمة مربحة',w:'التلميع والغسيل الداخلي هوامشهم مختلفة.',s:3,q:'تعرف ربح كل خدمة؟',a:'analytics'},
+ {t:'المغسلة مش ظاهرة على الخريطة',w:'البحث المحلي هو أول طريق العميل.',s:3,q:'بتظهر في البحث المحلي؟',a:'presence'},
+ {t:'الاستفسارات على واتساب مش منظمة',w:'رسالة حجز مدفونة = عميل رايح.',s:3,q:'مين بيرد على واتساب؟',a:'quickReply'},
+ {t:'محتوى قبل/بعد مش بيتنشر',w:'التلميع بيتشاف بالعين، والصور هي اللي بتبيع.',s:3,q:'بتنشر قبل/بعد كام مرة في الشهر؟',a:'contentTpl'}
+]},
+{k:['موبايلات','صيانة موبايل','mobiles','تليفونات'],name:'محلات الموبايلات والصيانة',p:[
+ {t:'العميل بيسأل عن سعر شاشة أو بطارية ومحدش عارف يحدد',w:'تسعير عشوائي بيخلي العميل يروح لحد تاني أو يزعل بعد الإصلاح.',s:5,q:'بتحدد السعر إمتى؟',a:'costCalc'},
+ {t:'جهاز العميل في الصيانة ومفيش متابعة لحالته',w:'العميل بيتصل كل يوم، وجهاز ممكن يتنسى أو يتوه.',s:5,q:'بتتابع الأجهزة إزاي؟',a:'orderTrack'},
+ {t:'قطع الغيار والمخزون مش متتابع',w:'قطعة ناقصة = إصلاح متأخر أو عميل رايح.',s:4,q:'بتعرف المخزون إزاي؟',a:'inventory'},
+ {t:'مفيش ضمان مكتوب على الإصلاح',w:'خلاف على جهاز رجع بعد أسبوع = سمعة.',s:3,q:'الضمان مكتوب؟',a:'policyPage'},
+ {t:'الأسعار غير معروضة والعميل بيسأل ويقارن',w:'المقارنة بتبقى على السعر لوحده.',s:3,q:'في قايمة أسعار للإصلاحات الشائعة؟',a:'priceSheet'},
+ {t:'مفيش تقييمات على الخريطة',w:'المحل بيتختار بالتقييم والثقة.',s:3,q:'كام تقييم عندك؟',a:'reviews'},
+ {t:'الأجهزة المستعملة والتبديل مش منظمة',w:'بيع وشراء المستعمل فلوس ماشية بدون توثيق.',s:3,q:'بتوثق عمليات المستعمل إزاي؟',a:'docs'},
+ {t:'العميل مش عارف مدة الإصلاح',w:'الوعد الغامض بيخلي العميل يزعل.',s:4,q:'بتقول للعميل مدة الإصلاح؟',a:'tracking'},
+ {t:'مفيش بيانات عن أعلى إصلاح مربح',w:'الشاشات والبطاريات والبرمجة هوامش مختلفة.',s:3,q:'تعرف ربح كل نوع إصلاح؟',a:'analytics'},
+ {t:'المحل مش ظاهر في البحث المحلي',w:'كل اللي بيدور على صيانة قريبة بيلاقي غيرك.',s:3,q:'بتظهر في البحث المحلي؟',a:'presence'}
+]},
+{k:['أثاث','مفروشات','furniture','موبيليا'],name:'محلات الأثاث والمفروشات',p:[
+ {t:'العميل بياخد مقاسات ويسأل عن السعر ويسيب',w:'كل استفسار مش متابع = بيع ضايع لصالح محل تاني.',s:5,q:'بتتابع الاستفسارات إزاي؟',a:'crm'},
+ {t:'التسليم بيتأخر ومفيش متابعة مع المصنع',w:'التأخير بيضرب السمعة وأحيانًا بيرجع الطلب.',s:5,q:'بتتابع الطلبات مع المصنع إزاي؟',a:'orderTrack'},
+ {t:'الكتالوج والصور قديمة أو مش موجودة',w:'العميل بيشتري بالعين، ولو مش شايف مبيشتريش.',s:4,q:'الكتالوج متحدث؟',a:'contentTpl'},
+ {t:'الأسعار بتتغير حسب العميل',w:'لبس في التسعير بيضر الثقة وبيعمل خلاف.',s:3,q:'في قايمة أسعار موحدة؟',a:'priceSheet'},
+ {t:'المرتجعات والعيوب المصنعية مش منظمة',w:'خلاف على عيب = وقت وسمعة.',s:3,q:'سياسة العيوب والاسترجاع مكتوبة؟',a:'policyPage'},
+ {t:'مفيش تقييمات ولا صور من عملاء',w:'المحل بيتقارن بالتقييم والصور.',s:3,q:'كام تقييم عندك؟',a:'reviews'},
+ {t:'العملاء القدامى مش بيتنادوا لقطع جديدة أو عروض',w:'قاعدة العملاء القديمة أرخص بكتير من إعلان جديد.',s:3,q:'بتتواصل معاهم إمتى؟',a:'recall'},
+ {t:'مفيش بيانات عن أكثر موديل بيسأل عنه',w:'شراء غلط = رأس مال محبوس.',s:4,q:'تعرف أعلى ٥ موديلات طلبًا؟',a:'analytics'},
+ {t:'المحل مش ظاهر على الخريطة والبحث',w:'العميل بيدور على «محل أثاث قريب».',s:3,q:'بتظهر في البحث المحلي؟',a:'presence'},
+ {t:'المواعيد للمعاينة في المعرض مش منظمة',w:'عميل جاي ومفيش حد فاضي = فرصة ضايعة.',s:3,q:'بتنسق مواعيد المعاينة إزاي؟',a:'scheduling'}
+]}
+,{k:['سوبر ماركت','بقالة','mini market','grocery','سوبرماركت'],name:'السوبر ماركت والبقالة',p:[
+ {t:'أصناف بتخلص من غير ما حد ياخد باله',w:'العميل بيسأل عن صنف أساسي مش موجود ويروح مكان تاني.',s:5,q:'بتعرف إمتى الصنف قرب يخلص؟',a:'inventory'},
+ {t:'الصلاحية والتالف بياكل الربح',w:'كل صنف منتهي = فلوس مرمية من الهامش الضعيف أصلًا.',s:5,q:'بتتابع الصلاحية إزاي؟',a:'inventory'},
+ {t:'العميل بيسأل عن أسعار وعروض على واتساب',w:'الرد البطيء بيخلي العميل يجيب من مكان تاني.',s:3,q:'مين بيرد على واتساب؟',a:'quickReply'},
+ {t:'مفيش عروض منظمة ولا باقات',w:'العرض العشوائي بيقلل الهامش ومبيجيبش عملاء جداد.',s:3,q:'بتخطط للعروض إمتى؟',a:'offerPage'},
+ {t:'التوصيل للطلبات مش منظم',w:'التوصيل بيجيب إيراد، ولو فوضوي بيجيب شكاوى.',s:4,q:'بتوصل كام طلب في اليوم؟',a:'orderTrack'},
+ {t:'مش عارف أعلى الأصناف ربحًا',w:'رأس المال بيتحبس في أصناف بطيئة.',s:4,q:'تعرف أعلى ٢٠ صنف ربحًا؟',a:'analytics'},
+ {t:'مفيش تقييم ولا ظهور على الخريطة',w:'الناس بتشتري من الأقرب والأعلى تقييم.',s:3,q:'بتظهر في البحث المحلي؟',a:'presence'},
+ {t:'العملاء القدامى مش بيتنادوا',w:'العميل الدوري هو الإيراد الثابت.',s:3,q:'بتتواصل معاهم إمتى؟',a:'recall'},
+ {t:'المواعيد وضغط الكاشير في وقت الذروة',w:'طوابير طويلة = عميل بيسيب السلة ويمشي.',s:3,q:'إمتى الذروة؟',a:'scheduling'},
+ {t:'الشكاوى والتالف مش متتابع',w:'شكوى من غير حل = تقييم سلبي.',s:3,q:'الشكاوى بتتسجل فين؟',a:'complaints'}
+]},
+{k:['مخبز','حلويات','bakery','patisserie','فرن'],name:'المخابز والحلويات',p:[
+ {t:'الطلبات الخاصة (تورته، مناسبات) بتتوه',w:'طلب مناسبة ضايع = خسارة عميل وسمعة في العيلة كلها.',s:5,q:'الطلبات الخاصة بتتسجل فين؟',a:'orderTrack'},
+ {t:'المناسبات والأعياد بتتخطط متأخر',w:'الموسم بيعدي وأنت لسه بتجهز.',s:4,q:'بتخطط للمناسبات إمتى؟',a:'contentTpl'},
+ {t:'الأسعار والمنتجات غير معروضة',w:'العميل بيسأل ويقارن بالسعر لوحده.',s:3,q:'في قايمة أسعار؟',a:'priceSheet'},
+ {t:'الهدر اليومي مش محسوب',w:'كل حاجة مش بتباع آخر اليوم خسارة صافية.',s:5,q:'بتعمل إيه في آخر اليوم؟',a:'analytics'},
+ {t:'الطلبات على واتساب مش منظمة',w:'طلب مدفون = عميل جاي ومفيش حاجة ليه.',s:4,q:'مين بيقرأ واتساب؟',a:'quickReply'},
+ {t:'مفيش تقييمات وصور على الخريطة',w:'الحلويات بتتباع بالعين والتقييم.',s:3,q:'كام تقييم عندك؟',a:'reviews'},
+ {t:'التوصيل والمواعيد مش منظمة',w:'التأخير في المناسبات بيضرب السمعة.',s:4,q:'بتنسق التوصيل إزاي؟',a:'scheduling'},
+ {t:'العملاء القدامى مش بيتنادوا',w:'العميل الدوري هو الأساس.',s:3,q:'بتتواصل معاهم إمتى؟',a:'recall'},
+ {t:'الباقات والعروض غير موجودة',w:'الباقة بترفع قيمة الفاتورة.',s:3,q:'عندك باقات؟',a:'offerPage'},
+ {t:'المخبز مش ظاهر في البحث المحلي',w:'البحث المحلي بيجيب طلبات فورًا.',s:3,q:'بتظهر في البحث؟',a:'presence'}
+]},
+{k:['سياحة','سفر','travel','tour','وكالة سفر'],name:'مكاتب السياحة والسفر',p:[
+ {t:'العميل بيسأل عن برنامج ويقارن ٥ مكاتب',w:'اللي بيرد الأول وبعرض واضح هو اللي بيكسب.',s:5,q:'كام ساعة بتقعدوا تردوا على استفسار؟',a:'quickReply'},
+ {t:'البرامج والأسعار بتتجمّع يدويًا كل مرة',w:'ساعات شغل مكررة لكل استفسار.',s:5,q:'بتجمّع العرض إزاي؟',a:'costCalc'},
+ {t:'متابعة الحجز والتأشيرة والتنبيهات',w:'موعد تأشيرة فايت = رحلة ضايعة وشكوى كبيرة.',s:5,q:'بتتابع مواعيد التأشيرة إزاي؟',a:'deadlines'},
+ {t:'مفيش متابعة بعد الرحلة',w:'العميل الراضي هو أرخص مصدر لعميل جديد.',s:3,q:'بتسأل عن الرحلة بعدها؟',a:'reviews'},
+ {t:'العميل بيسأل عن عروض وموسمية ومفيش محتوى',w:'الموسم بيمشي والعميل مش عارف العروض.',s:3,q:'بتنشر عروض إمتى؟',a:'contentTpl'},
+ {t:'الأسعار متغيرة ومفيش عرض مكتوب',w:'خلاف على السعر بعد الحجز.',s:4,q:'بتسلّم عرض مكتوب؟',a:'policyPage'},
+ {t:'مفيش تقييمات ولا صور رحلات',w:'السفر بيتباع بالثقة والتقييم.',s:3,q:'كام تقييم عندك؟',a:'reviews'},
+ {t:'الملفات والتأشيرات والمستندات مبعثرة',w:'مستند ناقص = تأخير السفر.',s:4,q:'المستندات محفوظة فين؟',a:'docs'},
+ {t:'مفيش معرفة بالقناة اللي بتجيب العملاء',w:'بتصرف على إعلانات من غير بيانات.',s:3,q:'بتسأل العميل عرفكم منين؟',a:'attribution'},
+ {t:'مفيش متابعة للعملاء اللي قالوا «هنشوف»',w:'أغلب الحجوزات بتيجي بعد متابعة.',s:4,q:'بتتابعوا إزاي؟',a:'crm'}
+]},
+{k:['تأمين','insurance','وسيط تأمين'],name:'وسطاء التأمين',p:[
+ {t:'العميل بيسأل عن مقارنة وثائق ومحدش بيرد بسرعة',w:'المقارنة بتاخد وقت والعميل بيروح لوسيط تاني.',s:5,q:'كام وقت بياخد الرد؟',a:'quickReply'},
+ {t:'متابعة أقساط الوثائق والتجديدات',w:'وثيقة بتتجدد من غير متابعة = عمولة ضايعة.',s:5,q:'بتتابع التجديدات إزاي؟',a:'deadlines'},
+ {t:'العميل مش فاهم تغطية الوثيقة',w:'لبس في التغطية = شكوى وقت المطالبة.',s:4,q:'بتشرح التغطية إزاي؟',a:'priceSheet'},
+ {t:'المطالبات ومتابعتها مع الشركة',w:'مطالبة متأخرة = عميل زعلان وسمعة.',s:4,q:'بتتابع المطالبات إزاي؟',a:'complaints'},
+ {t:'مفيش متابعة للعميل بعد إصدار الوثيقة',w:'التجديد أرخص من عميل جديد.',s:4,q:'بتتواصل معاه إمتى؟',a:'recall'},
+ {t:'مفيش باقات أو شرح واضح للخدمات',w:'العميل بيسأل ويقارن بالسعر بس.',s:3,q:'في باقات مكتوبة؟',a:'offerPage'},
+ {t:'مفيش تقييمات ولا سمعة موثقة',w:'التأمين شغل ثقة.',s:3,q:'كام تقييم عندك؟',a:'reviews'},
+ {t:'الملفات والمستندات مبعثرة',w:'مستند مطالبة ناقص = رفض أو تأخير.',s:4,q:'المستندات محفوظة فين؟',a:'docs'},
+ {t:'مفيش بيانات عن أعلى وثيقة ربحًا',w:'بتصرف وقت على وثائق عمولتها ضعيفة.',s:3,q:'تعرف ربح كل نوع وثيقة؟',a:'analytics'},
+ {t:'مفيش معرفة بمصدر العملاء',w:'بتصرف على إعلانات بدون بيانات.',s:3,q:'بتسأل عرفتنا منين؟',a:'attribution'}
+]},
+{k:['توظيف','HR','recruitment','شركة توظيف'],name:'مكاتب التوظيف والـHR',p:[
+ {t:'السير الذاتية بتتكدس ومفيش فرز منظم',w:'وقت ضايع في فرز يدوي ومرشحين كويسين بيتوه.',s:5,q:'بتفرز السير إزاي؟',a:'docs'},
+ {t:'متابعة المرشحين مع الشركات العميلة',w:'مرشح في نص العملية ومحدش عارف وصل فين.',s:5,q:'بتتابع المرشحين إزاي؟',a:'crm'},
+ {t:'الشركات العميلة بتسأل عن مرشحين ومفيش قاعدة جاهزة',w:'كل طلب بيبدأ من الصفر.',s:4,q:'عندك قاعدة مرشحين مصنفة؟',a:'analytics'},
+ {t:'مفيش تقارير للشركة العميلة',w:'العميل بيفضل معاك لو شايف أرقام.',s:3,q:'بتبعت تقرير للشركة؟',a:'monthlyReport'},
+ {t:'المواعيد والمقابلات بتتعارض',w:'مقابلتين في نفس الوقت = فرصة ضايعة.',s:3,q:'بتنسق المقابلات إزاي؟',a:'scheduling'},
+ {t:'مفيش صفحة أو حضور واضح للمكتب',w:'الشركات بتبحث عن مكتب موثوق.',s:3,q:'بتظهر في البحث؟',a:'presence'},
+ {t:'الأسعار والعمولة مش واضحة للعميل',w:'خلاف على العمولة بعد التوظيف.',s:4,q:'العمولة مكتوبة؟',a:'policyPage'},
+ {t:'مفيش متابعة بعد التوظيف',w:'الاستبدال والضمان جزء من الخدمة.',s:3,q:'بتتابع بعد التعيين؟',a:'recall'},
+ {t:'مفيش تقييمات من الشركات أو المرشحين',w:'التوظيف شغل سمعة.',s:3,q:'كام تقييم عندك؟',a:'reviews'},
+ {t:'بيانات المرشحين حساسة ومش مؤمنة',w:'تسريب بيانات = مشكلة قانونية.',s:4,q:'البيانات محفوظة فين؟',a:'docs'}
+]},
+{k:['نظافة','cleaning','شركة تنظيف'],name:'شركات النظافة',p:[
+ {t:'الحجوزات اليومية والفرق بتتعارض',w:'فريقين في نفس المكان وفريق فاضي في وقت تاني.',s:5,q:'بتوزع الفرق إزاي؟',a:'scheduling'},
+ {t:'الأسعار بتتحسب بالورقة والقلم',w:'سعر غلط = خسارة في كل شغلانة.',s:5,q:'بتسعّر إزاي؟',a:'costCalc'},
+ {t:'العميل بيسأل السعر ومحدش بيرد بسرعة',w:'الرد البطيء = العميل بياخد شركة تانية.',s:4,q:'كام وقت للرد؟',a:'quickReply'},
+ {t:'الشكاوى والجودة مش متتابعة',w:'شكوى من غير رد = تقييم سلبي.',s:4,q:'الشكاوى بتتسجل فين؟',a:'complaints'},
+ {t:'مفيش عقود دورية أو باقات',w:'الاشتراك الشهري بيثبت الإيراد.',s:4,q:'عندك باقات دورية؟',a:'offerPage'},
+ {t:'مفيش تقييمات ولا صور شغل',w:'التنظيف بيتباع بالثقة والصور.',s:3,q:'كام تقييم عندك؟',a:'reviews'},
+ {t:'متابعة العمال والمواد',w:'هدر في المواد ووقت ضايع.',s:4,q:'بتتابع المواد إزاي؟',a:'inventory'},
+ {t:'العميل بيسأل «فين الفريق»',w:'مكالمات كتير وتأخير في الرد.',s:3,q:'مين بيرد على المكالمات؟',a:'tracking'},
+ {t:'مفيش ظهور محلي',w:'البحث المحلي أول طريق العميل.',s:3,q:'بتظهر في البحث؟',a:'presence'},
+ {t:'العملاء القدامى مش بيتنادوا',w:'التنظيف الدوري أرخص من جلب عميل جديد.',s:3,q:'بتتواصل معاهم إمتى؟',a:'recall'}
+]},
+{k:['حضانة','nursery','روضة','أطفال'],name:'الحضانات',p:[
+ {t:'أولياء الأمور بيسألوا عن الأسعار والمواعيد والأمان',w:'الرد البطيء بيخليهم يسجلوا في حضانة تانية.',s:4,q:'مين بيرد على الاستفسارات؟',a:'priceSheet'},
+ {t:'التسجيل على واتساب بيتوه',w:'طفل جاهز للتسجيل ورسالته بتضيع.',s:5,q:'التسجيلات بتتسجل فين؟',a:'enrollment'},
+ {t:'حضور وغياب الأطفال مش متابع',w:'ولي الأمر محتاج يعرف، والحضانة محتاجة سجل.',s:4,q:'الحضور بيتسجل إزاي؟',a:'attendance'},
+ {t:'تقارير يومية/أسبوعية لولي الأمر',w:'ولي الأمر بيدفع ومش شايف إيه بيحصل.',s:4,q:'بتبعتوا لولي الأمر إيه؟',a:'progressReport'},
+ {t:'الدفعات والأقساط مش متتابعة',w:'قسط متأخر = أزمة سيولة.',s:4,q:'بتتابعوا الأقساط إزاي؟',a:'paymentsTrack'},
+ {t:'مفيش تقييمات من أولياء الأمور',w:'الأمهات بيسألوا بعض والتقييم بيحسم.',s:3,q:'كام تقييم عندك؟',a:'reviews'},
+ {t:'المحتوى والصور مش منظمة',w:'الحضانة بتتباع بالثقة والصور.',s:3,q:'بتنشر كام مرة في الشهر؟',a:'contentTpl'},
+ {t:'المواعيد والأنشطة مش منظمة',w:'فوضى في الجدول = شكاوى.',s:3,q:'الجدول بيتنظم إزاي؟',a:'scheduling'},
+ {t:'الحضانة مش ظاهرة على الخريطة',w:'البحث المحلي أول طريق ولي الأمر.',s:3,q:'بتظهر في البحث؟',a:'presence'},
+ {t:'مفيش متابعة لأولياء الأمور اللي سألوا ومش سجلوا',w:'المتابعة بتحول السؤال لتسجيل.',s:4,q:'بتتابعوا مين سأل ومش سجل؟',a:'crm'}
+]},
+{k:['فنون','موسيقى','رقص','music','art','مركز فنون'],name:'مراكز الفنون والموسيقى',p:[
+ {t:'الاستفسارات عن المواعيد والأسعار بتتكرر',w:'وقت الإدارة بيضيع في نفس الردود.',s:4,q:'أكتر ١٠ أسئلة؟',a:'priceSheet'},
+ {t:'التسجيل في الكلاسات بيتوه',w:'طالب جاهز ورسالته بتضيع.',s:5,q:'التسجيلات بتتسجل فين؟',a:'enrollment'},
+ {t:'الغياب وإعادة الجلسات مش منظمة',w:'جلسة فايتة = شكوى وإيراد ضايع.',s:4,q:'بتتعاملوا مع الغياب إزاي؟',a:'attendance'},
+ {t:'مفيش عرض لتقدم الطالب',w:'ولي الأمر بيدفع ومش شايف نتيجة.',s:4,q:'بتعرضوا التقدم إزاي؟',a:'progressReport'},
+ {t:'الدفعات والأقساط مش متتابعة',w:'فلوس بتتوه.',s:4,q:'بتتابعوا الأقساط إزاي؟',a:'paymentsTrack'},
+ {t:'مفيش تقييمات ولا فيديوهات أداء',w:'الفنون بتتباع بالعين والسمع.',s:3,q:'كام تقييم وفيديو عندك؟',a:'reviews'},
+ {t:'المحتوى التسويقي مش منظم',w:'قبل بداية الترم هو وقت القرار.',s:3,q:'بتنشروا إمتى؟',a:'contentTpl'},
+ {t:'جدول المدرسين والقاعات بيتعارض',w:'فوضى في الجدول.',s:3,q:'الجدول بيتنظم إزاي؟',a:'scheduling'},
+ {t:'مفيش معرفة بمصدر الطلاب',w:'بتصرفوا على إعلانات بدون بيانات.',s:3,q:'بتسألوا عرفتونا منين؟',a:'attribution'},
+ {t:'مفيش متابعة بعد نهاية الكورس',w:'التجديد أرخص من طالب جديد.',s:3,q:'بتنادوا الطلاب للكورس الجاي؟',a:'recall'}
+]}
+,{k:['نفسي','استشارات نفسية','therapy','عيادة نفسية','كوتش'],name:'الاستشارات النفسية والتطوير',p:[
+ {t:'الاستفسارات الحساسة على واتساب ومحتاجة رد محترم وسريع',w:'الرد المتأخر أو الجاف بيخلي الشخص يتراجع عن الحجز.',s:4,q:'مين بيرد على الاستفسارات؟',a:'quickReply'},
+ {t:'المواعيد بتتلغي والجلسة بتفضل فاضية',w:'الجلسة الملغية خسارة مباشرة وصعبة التعويض.',s:5,q:'كام جلسة بتتلغي في الأسبوع؟',a:'reminder'},
+ {t:'مفيش متابعة بين الجلسات',w:'المتابعة بتحسن النتيجة وبتقلل الانسحاب.',s:4,q:'بتتابع إزاي بين الجلسات؟',a:'crm'},
+ {t:'الخصوصية والملفات مش منظمة',w:'ملفات حساسة مبعثرة = مشكلة كبيرة.',s:4,q:'الملفات محفوظة فين؟',a:'docs'},
+ {t:'الأسعار والباقات غير واضحة',w:'العميل بيسأل السعر ويتردد.',s:3,q:'في قايمة أسعار وباقات؟',a:'priceSheet'},
+ {t:'مفيش تقييمات موثقة (بموافقة العملاء)',w:'الثقة هي كل حاجة في المجال ده.',s:3,q:'عندك تقييمات منشورة؟',a:'reviews'},
+ {t:'محتوى تعريفي بالخدمة قليل',w:'الناس بتبحث وتلاقي ناس تانية.',s:3,q:'بتنشر محتوى إمتى؟',a:'contentTpl'},
+ {t:'جلسات الأونلاين مواعيدها بتتلخبط',w:'لينك أو ميعاد غلط = جلسة ضايعة.',s:3,q:'بتنسق جلسات الأونلاين إزاي؟',a:'scheduling'},
+ {t:'مفيش متابعة للعملاء اللي سألوا ومحجزوش',w:'المتابعة اللطيفة بتحول التردد لحجز.',s:3,q:'بتتابع إزاي؟',a:'crm'},
+ {t:'مفيش ظهور محلي',w:'البحث المحلي أول طريق للعميل.',s:3,q:'بتظهر في البحث؟',a:'presence'}
+]},
+{k:['ترجمة','translation','مترجم'],name:'مكاتب الترجمة',p:[
+ {t:'العميل بيسأل عن سعر الترجمة بالصفحة ومحدش بيرد',w:'الرد البطيء = العميل بيروح لمترجم تاني.',s:5,q:'كام وقت للرد؟',a:'quickReply'},
+ {t:'حجم الشغل وتقدير السعر مش دقيق',w:'سعر أقل من المجهود = شغل بخسارة.',s:5,q:'بتسعّر إزاي؟',a:'costCalc'},
+ {t:'الملفات بتتبعت بصيغ مختلفة والعميل بيعدّل',w:'تنسيق مكسور = إعادة شغل.',s:4,q:'بتستلم الملفات إزاي؟',a:'docs'},
+ {t:'التسليم بيتأخر والعميل بيسأل',w:'تأخير = شكوى وعدم تجديد.',s:4,q:'بتتابع المشاريع إزاي؟',a:'orderTrack'},
+ {t:'مفيش باقات أو عقود واضحة',w:'العميل بيسأل ويقارن بالسعر.',s:3,q:'في باقات مكتوبة؟',a:'offerPage'},
+ {t:'المراجعة والجودة مش موثقة',w:'خطأ في ترجمة رسمية = مشكلة للعميل.',s:4,q:'بتوثق المراجعة إزاي؟',a:'policyPage'},
+ {t:'مفيش تقييمات ولا أعمال سابقة معروضة',w:'الترجمة شغل ثقة وعينة.',s:3,q:'عندك أعمال معروضة؟',a:'presence'},
+ {t:'المترجمين والمواعيد مش منظمة',w:'مشروع لمترجم مشغول = تأخير.',s:3,q:'بتوزع الشغل إزاي؟',a:'scheduling'},
+ {t:'الدفعات والمستحقات مش متتابعة',w:'فلوس على العملاء مش بتتحصل.',s:4,q:'بتتابع الدفعات إزاي؟',a:'paymentsTrack'},
+ {t:'مفيش متابعة لعملاء سابقين',w:'العميل الدوري أرخص من جديد.',s:3,q:'بتتواصل معاهم إمتى؟',a:'recall'}
+]},
+{k:['مطبعة','دعاية','إعلان','printing','printing press'],name:'المطابع وشركات الدعاية',p:[
+ {t:'العميل بيسأل عن سعر طباعة ومحدش عارف يحدد',w:'تسعير عشوائي = خسارة أو عميل زعلان.',s:5,q:'بتسعّر إزاي؟',a:'costCalc'},
+ {t:'ملفات التصميم بتوصل غلط أو ناقصة',w:'إعادة طباعة = خسارة كاملة.',s:5,q:'بتتحقق من الملفات إزاي؟',a:'docs'},
+ {t:'المواعيد والتسليم بيتأخر',w:'تأخير في مناسبة = سمعة.',s:5,q:'بتتابع الطلبات إزاي؟',a:'orderTrack'},
+ {t:'مفيش كتالوج أسعار وخامات',w:'العميل بيسأل ويقارن بالسعر.',s:4,q:'في قايمة أسعار وخامات؟',a:'priceSheet'},
+ {t:'الاستفسارات كتير ومفيش متابعة',w:'استفسار مش متابع = طلب ضايع.',s:4,q:'بتتابع الاستفسارات إزاي؟',a:'crm'},
+ {t:'شكاوى الجودة مش متتابعة',w:'شكوى من غير حل = تقييم سلبي.',s:3,q:'الشكاوى بتتسجل فين؟',a:'complaints'},
+ {t:'مفيش أعمال سابقة معروضة',w:'المطبعة بتتباع بالعين.',s:3,q:'أعمالك معروضة فين؟',a:'presence'},
+ {t:'مفيش تقييمات',w:'الثقة بتبدأ من التقييم.',s:3,q:'كام تقييم عندك؟',a:'reviews'},
+ {t:'المخزون والخامات مش متتابع',w:'خامة ناقصة = طلب متأخر.',s:4,q:'بتتابع الخامات إزاي؟',a:'inventory'},
+ {t:'الدفعات والمستحقات',w:'شغل مسلّم وفلوس مش نازلة.',s:4,q:'بتتابع الدفعات إزاي؟',a:'paymentsTrack'}
+]},
+{k:['ذهب','مجوهرات','gold','jewelry'],name:'محلات الذهب والمجوهرات',p:[
+ {t:'العميل بيسأل عن سعر وسعر المصنعية ومحدش بيرد بسرعة',w:'الرد البطيء = العميل بيروح لمحل تاني.',s:4,q:'مين بيرد على واتساب؟',a:'quickReply'},
+ {t:'الأسعار والمصنعية مش معروضة بوضوح',w:'لبس في السعر = خلاف وسمعة.',s:4,q:'في قايمة مصنعية واضحة؟',a:'priceSheet'},
+ {t:'المخزون والقطع مش متتابع',w:'قطعة مش موجودة والعميل مستعجل.',s:5,q:'بتتابع المخزون إزاي؟',a:'inventory'},
+ {t:'مفيش متابعة للعميل بعد الشراء',w:'المناسبات والهدايا إيراد متكرر.',s:3,q:'بتتواصل معاهم إمتى؟',a:'recall'},
+ {t:'مفيش تقييمات ولا ظهور على الخريطة',w:'الذهب شغل ثقة وسمعة.',s:3,q:'كام تقييم عندك؟',a:'reviews'},
+ {t:'الضمان والاستبدال مش مكتوب',w:'خلاف على الاستبدال = مشكلة.',s:3,q:'سياسة الاستبدال مكتوبة؟',a:'policyPage'},
+ {t:'المواعيد وزيارات العملاء الكبار مش منظمة',w:'عميل مهم بيستنى = فرصة ضايعة.',s:3,q:'بتنسق الزيارات إزاي؟',a:'scheduling'},
+ {t:'مفيش صور وكولكشن معروض',w:'العميل بيشتري بالعين.',s:3,q:'الكولكشن معروض فين؟',a:'contentTpl'},
+ {t:'الفاتورة والسجل مش منظم',w:'سجل غير دقيق = مشاكل محاسبية.',s:4,q:'السجل بيتسجل إزاي؟',a:'docs'},
+ {t:'مفيش بيانات عن القطع الأكثر طلبًا',w:'شراء غلط = رأس مال محبوس.',s:4,q:'تعرف أعلى القطع طلبًا؟',a:'analytics'}
+]},
+{k:['استيراد','تصدير','import','export','تجارة'],name:'شركات الاستيراد والتصدير',p:[
+ {t:'متابعة الشحنات والمستندات مع الموردين',w:'مستند ناقص = شحنة واقفة في الجمارك.',s:5,q:'بتتابع المستندات إزاي؟',a:'docs'},
+ {t:'المواعيد الجمركية والالتزامات',w:'موعد فايت = غرامة وتأخير.',s:5,q:'بتتابع المواعيد إزاي؟',a:'deadlines'},
+ {t:'تسعير الشحنة والتكلفة النهائية',w:'تكلفة مخفية = صفقة بخسارة.',s:5,q:'بتحسب التكلفة النهائية إزاي؟',a:'costCalc'},
+ {t:'متابعة الموردين والاتفاقيات',w:'اتفاق شفهي = خلاف على السعر والمواصفات.',s:4,q:'الاتفاقيات مكتوبة؟',a:'policyPage'},
+ {t:'العميل بيسأل عن حالة الشحنة',w:'مكالمات كتير وردود متأخرة.',s:4,q:'مين بيرد على الاستفسارات؟',a:'tracking'},
+ {t:'مفيش تقارير للعميل التجاري',w:'العميل بيفضل لو شايف أرقام.',s:3,q:'بتبعت تقرير؟',a:'monthlyReport'},
+ {t:'مفيش ظهور أو ملف تعريفي واضح',w:'الشركات بتبحث عن مورد موثوق.',s:3,q:'ملفك التعريفي فين؟',a:'presence'},
+ {t:'مفيش تقييمات أو مراجع',w:'الاستيراد شغل ثقة.',s:3,q:'عندك مراجع موثقة؟',a:'reviews'},
+ {t:'المخزون والمستودعات مش متتابع',w:'بضاعة ضايعة أو مش موجودة.',s:4,q:'بتتابع المخزون إزاي؟',a:'inventory'},
+ {t:'المدفوعات والتسويات مع الموردين',w:'تسوية غلط = خسارة صامتة.',s:4,q:'بتتابع المدفوعات إزاي؟',a:'paymentsTrack'}
+]},
+{k:['تسويق','marketing','وكالة تسويق','سوشيال ميديا'],name:'وكالات التسويق الرقمي',p:[
+ {t:'العميل بيسأل عن الباقات ومحدش بيرد بسرعة',w:'الرد البطيء = العميل بيروح لوكالة تانية.',s:5,q:'كام وقت للرد؟',a:'quickReply'},
+ {t:'تقارير العملاء بتتعمل يدوي كل شهر',w:'ساعات مكررة لكل عميل.',s:5,q:'التقرير بياخد كام ساعة؟',a:'monthlyReport'},
+ {t:'متابعة المهام والمواعيد مع العملاء',w:'مهمة منسية = عميل زعلان.',s:4,q:'المهام بتتتابع فين؟',a:'crm'},
+ {t:'الأسعار والباقات غير واضحة',w:'العميل بيقارن بالسعر بس.',s:4,q:'في باقات مكتوبة؟',a:'offerPage'},
+ {t:'مفيش بيانات عن مصدر العملاء',w:'بتصرف على إعلانات بدون بيانات.',s:3,q:'بتسأل عرفتنا منين؟',a:'attribution'},
+ {t:'العقود ونطاق العمل مش مكتوب',w:'تعديلات لا نهائية = ربح ضايع.',s:4,q:'نطاق العمل مكتوب؟',a:'policyPage'},
+ {t:'مفيش دراسات حالة أو نتائج موثقة',w:'الوكالة بتتباع بالنتايج.',s:4,q:'عندك كيس ستادي؟',a:'presence'},
+ {t:'مفيش تقييمات',w:'الثقة بتبدأ من التقييم.',s:3,q:'كام تقييم عندك؟',a:'reviews'},
+ {t:'المواعيد والاجتماعات بتتعارض',w:'اجتماعين في نفس الوقت.',s:3,q:'بتنسق الاجتماعات إزاي؟',a:'scheduling'},
+ {t:'المستحقات والدفعات',w:'شغل مسلّم وفلوس مش نازلة.',s:4,q:'بتتابع الدفعات إزاي؟',a:'paymentsTrack'}
+]},
+{k:['إلكترونيات','كمبيوتر','electronics','لابتوب'],name:'محلات الإلكترونيات والكمبيوتر',p:[
+ {t:'العميل بيسأل عن مواصفات وسعر ومحدش بيرد',w:'الرد البطيء = العميل بيشتري أونلاين.',s:5,q:'كام وقت للرد؟',a:'quickReply'},
+ {t:'المخزون والمواصفات مش متتابع',w:'قطعة ناقصة أو موديل غلط = بيع ضايع.',s:5,q:'بتتابع المخزون إزاي؟',a:'inventory'},
+ {t:'الضمان والصيانة مش موثق',w:'خلاف على ضمان = سمعة.',s:4,q:'الضمان مكتوب؟',a:'policyPage'},
+ {t:'متابعة أجهزة الصيانة',w:'جهاز في الصيانة ومحدش عارف حالته.',s:4,q:'بتتابع الأجهزة إزاي؟',a:'orderTrack'},
+ {t:'الأسعار غير معروضة والمقارنة أونلاين',w:'العميل بيقارن بالسعر لوحده.',s:4,q:'في قايمة أسعار؟',a:'priceSheet'},
+ {t:'مفيش تقييمات على الخريطة',w:'المحل بيتقارن بالتقييم.',s:3,q:'كام تقييم عندك؟',a:'reviews'},
+ {t:'مفيش بيانات عن أعلى موديل مبيعًا',w:'شراء غلط = رأس مال محبوس.',s:4,q:'تعرف أعلى الموديلات؟',a:'analytics'},
+ {t:'المحل مش ظاهر في البحث المحلي',w:'البحث المحلي أول طريق العميل.',s:3,q:'بتظهر في البحث؟',a:'presence'},
+ {t:'العملاء القدامى مش بيتنادوا',w:'الترقية والملحقات إيراد متكرر.',s:3,q:'بتتواصل معاهم إمتى؟',a:'recall'},
+ {t:'الطلبات والتوصيل مش منظم',w:'طلب ضايع = عميل زعلان.',s:3,q:'بتتابع الطلبات إزاي؟',a:'orderTrack'}
+]},
+{k:['مشاتل','حدائق','نباتات','landscaping','garden'],name:'المشاتل وتنسيق الحدائق',p:[
+ {t:'العميل بيسأل عن سعر نبات أو تنسيق ومحدش يحدد',w:'تسعير عشوائي = خسارة أو عميل زعلان.',s:5,q:'بتسعّر إزاي؟',a:'costCalc'},
+ {t:'المخزون والنباتات الهالكة',w:'نبات هالك = فلوس مرمية.',s:5,q:'بتتابع المخزون إزاي؟',a:'inventory'},
+ {t:'متابعة أعمال التنسيق والصيانة',w:'زيارة صيانة منسية = نبات ميت وعميل زعلان.',s:4,q:'بتتابع الزيارات إزاي؟',a:'scheduling'},
+ {t:'مفيش عقود صيانة دورية',w:'الصيانة الشهرية إيراد ثابت.',s:4,q:'عندك عقود صيانة؟',a:'offerPage'},
+ {t:'مفيش صور أعمال قبل/بعد',w:'التنسيق بيتباع بالعين.',s:4,q:'أعمالك معروضة فين؟',a:'contentTpl'},
+ {t:'مفيش تقييمات',w:'الثقة بتبدأ من التقييم.',s:3,q:'كام تقييم عندك؟',a:'reviews'},
+ {t:'العميل بيسأل عن العناية بالنبات ومفيش ردود',w:'الأسئلة المتكررة بتاخد وقت.',s:3,q:'أكتر ١٠ أسئلة؟',a:'quickReply'},
+ {t:'المشروع مش ظاهر محليًا',w:'البحث المحلي أول طريق.',s:3,q:'بتظهر في البحث؟',a:'presence'},
+ {t:'المواعيد والتسليم',w:'تأخير التسليم = شكوى.',s:3,q:'بتتابع المواعيد إزاي؟',a:'orderTrack'},
+ {t:'الدفعات والمستحقات',w:'شغل مسلّم وفلوس مش نازلة.',s:4,q:'بتتابع الدفعات إزاي؟',a:'paymentsTrack'}
+]}
+];
+/* قوالب عامة لأي مجال مش موجود في المكتبة */
+const GENERIC=[
+ {t:'أصحاب {f} بيردوا على نفس الأسئلة كل يوم على واتساب',w:'وقت ضايع + رد متأخر بيخلي العميل يسأل غيرك.',s:4,q:'أكتر ١٠ أسئلة بتتكرر عندهم؟',a:'quickReply'},
+ {t:'العميل بيسأل عن السعر ومحدش بيرد بسرعة',w:'الرد البطيء = عميل رايح لمنافس.',s:5,q:'كام ساعة بتقعد رسالة من غير رد؟',a:'priceSheet'},
+ {t:'مفيش طريقة لمتابعة العميل اللي قال «هفكر»',w:'أغلب البيع بيحصل في المتابعة، وهي اللي بتتنسى.',s:5,q:'بيتابعوا مين قال هفكر إزاي؟',a:'crm'},
+ {t:'المبيعات بتضيع لأن مفيش متابعة بعد أول كلام',w:'كل عميل اتكلم ومحدش كمّل معاه = فلوس مرمية على الإعلان.',s:5,q:'مين مسؤول عن المتابعة؟',a:'crm'},
+ {t:'صاحب الشغل مش عارف أكتر حاجة بتجيبله فلوس',w:'لو مش عارف، بيصرف وقت وفلوس على الحاجة الغلط.',s:4,q:'يعرف أعلى ٣ خدمات ربحًا؟',a:'analytics'},
+ {t:'الأسعار والتكاليف بتتحسب بالورقة والقلم وبتتنسى',w:'تسعير بالإحساس = خسارة صامتة في كل صفقة.',s:4,q:'بيحسب التكلفة إزاي؟',a:'costCalc'},
+ {t:'الشغل بيتم بدون توثيق فبيحصل خلاف مع العميل',w:'الاتفاق الشفهي بيتفسّر بشكلين، والخلاف بياخد وقت وسمعة.',s:3,q:'في ورقة أو رسالة مكتوبة فيها الاتفاق؟',a:'policyPage'},
+ {t:'مفيش تقييمات بتتجمع من العملاء',w:'التقييم هو أرخص إعلان، وسايبه على الفاضي.',s:3,q:'كام تقييم على الإنترنت؟',a:'reviews'},
+ {t:'المنافسين ظاهرين على الإنترنت وهو لأ',w:'العميل بيدور ويلاقي المنافس الأول.',s:4,q:'لو دورت على الخدمة + المدينة بتلاقيه؟',a:'presence'},
+ {t:'المواعيد بتتلغي ومفيش تذكير',w:'الموعد الملغي = وقت ومصروف مدفوع على الفاضي.',s:3,q:'كام موعد بيتلغي في الأسبوع؟',a:'reminder'}
+];
+/* ================= أدوات مساعدة ================= */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const norm=s=>(s||'').toString().toLowerCase()
+  .replace(/[\u064B-\u0652\u0640]/g,'')
+  .replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+  .replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/\s+/g,' ').trim();
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(String(v==null?'':v).replace(/[^\d.-]/g,''));return isFinite(n)?n:0;};
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+function fmt(n,cur){ n=Math.round(num(n)); return cur? n.toLocaleString('en-US')+' '+cur : n.toLocaleString('en-US'); }
+function fmt1(n){ return (Math.round(num(n)*10)/10).toLocaleString('en-US'); }
+
+const STEP_TITLES=['المشاكل','الحل','الحصر','الخطة'];
+const STEP_HINTS=['اختار مشكلة','اختار حل واحد','الصق القايمة','أرقام وخطة'];
+const KEY='warsha-idea-v2';
+const MARKET_FX={eg:1,sa:0.1,ae:0.12,us:0.04};
+
+const DEF_STATE={step:1,field:'',market:'eg',problems:[],picked:[],ideas:{},chosen:null,
+  build:{},list:{raw:'',rows:[]},ads:{},updated:null};
+
+let S=loadState();
+function loadState(){
+  try{
+    const raw=localStorage.getItem(KEY);
+    if(!raw) return JSON.parse(JSON.stringify(DEF_STATE));
+    const s=Object.assign(JSON.parse(JSON.stringify(DEF_STATE)),JSON.parse(raw));
+    if(!Array.isArray(s.problems)) s.problems=[];
+    if(!Array.isArray(s.picked)) s.picked=[];
+    if(!s.ideas||typeof s.ideas!=='object') s.ideas={};
+    if(!s.build||typeof s.build!=='object') s.build={};
+    if(!s.list||typeof s.list!=='object') s.list={raw:'',rows:[]};
+    if(!Array.isArray(s.list.rows)) s.list.rows=[];
+    if(!s.ads||typeof s.ads!=='object') s.ads={};
+    return s;
+  }catch(e){ return JSON.parse(JSON.stringify(DEF_STATE)); }
+}
+let saveTimer=null;
+function save(now){
+  clearTimeout(saveTimer);
+  const doSave=()=>{
+    S.updated=new Date().toISOString();
+    try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){}
+    const p=$('#savePill');
+    if(p) p.textContent='اتحفظ '+new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+  };
+  if(now) doSave(); else saveTimer=setTimeout(doSave,400);
+}
+let toastTimer=null;
+function toast(msg){
+  const t=$('#toast'); if(!t) return;
+  $('#toastMsg').textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+/* ================= بيانات ================= */
+function market(){ return MARKETS[S.market]||MARKETS.eg; }
+function fieldMatch(q){
+  const n=norm(q); if(!n) return null;
+  for(const f of FIELDS){
+    if(f.k.some(k=>n.includes(norm(k))) || n.includes(norm(f.name)) || norm(f.name).includes(n)) return f;
+  }
+  return null;
+}
+function buildProblems(){
+  const q=(S.field||'').trim();
+  if(!q) return [];
+  const f=fieldMatch(q);
+  const base=f? f.p : GENERIC.map(g=>({...g,
+    t:g.t.replace(/\{f\}/g,q), w:g.w.replace(/\{f\}/g,q), q:g.q.replace(/\{f\}/g,q)}));
+  const tag=f? 'مكتبة المجال':'قوالب عامة';
+  return base.slice(0,10).map((p,i)=>({id:'p'+i,t:p.t,w:p.w,s:p.s||3,q:p.q,a:p.a,src:tag}));
+}
+function lossOf(p){
+  const a=ARCH[p.a]||ARCH.priceSheet;
+  const base={1:700,2:1200,3:900}[a.tier]||800;
+  const eg=p.s*base*(a.rec?1.3:1);
+  return Math.round(eg*MARKET_FX[S.market||'eg']/50)*50;
+}
+function defaultIdea(problem){
+  const a=ARCH[problem.a]||ARCH.priceSheet, m=market();
+  const band=m.band[a.tier]||m.band[1];
+  return {arch:problem.a,name:a.n,delivery:a.d,tier:a.tier,rec:a.rec,
+    hours:a.h,careHours:a.c,price:Math.round((band[0]+band[1])/2)};
+}
+function archOf(pid){ const i=S.ideas[pid]; return i? (ARCH[i.arch]||ARCH.priceSheet):ARCH.priceSheet; }
+function chosenProblem(){ return S.problems.find(p=>p.id===S.chosen)||null; }
+
+/* ================= التنقل ================= */
+function renderChips(){
+  const box=$('#chips');
+  box.innerHTML=STEP_TITLES.map((t,i)=>{
+    const n=i+1, on=n===S.step;
+    return `<button class="chip${on?' on':''}${n<S.step?' done':''}" data-go="${n}"><span class="num">${n}</span><b>${esc(t)}</b></button>`;
+  }).join('');
+  $$('#chips .chip').forEach(b=>b.onclick=()=>go(parseInt(b.dataset.go,10)));
+  const act=box.querySelector('.chip.on'); if(act&&act.scrollIntoView) act.scrollIntoView({inline:'center',block:'nearest'});
+}
+function progress(){
+  let done=0;
+  if(S.field) done++;
+  if(S.chosen) done++;
+  if(S.list.rows.length) done++;
+  if(S.build&&S.build.price) done++;
+  $('#barFill').style.width=Math.round(done/4*100)+'%';
+}
+function go(n){
+  n=clamp(n,1,4); S.step=n; save();
+  $$('.step').forEach(s=>s.classList.toggle('on',parseInt(s.dataset.step,10)===n));
+  renderChips(); progress();
+  $('#navTitle').textContent=STEP_TITLES[n-1];
+  $('#navHint').textContent=STEP_HINTS[n-1];
+  $('#btnPrev').style.visibility=n===1?'hidden':'visible';
+  $('#btnNext').textContent=n===4?'اطبع الخطة':'التالي ←';
+  if(n===1) renderProblems();
+  if(n===2) renderIdeas();
+  if(n===3) renderList();
+  if(n===4) renderBuild();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ================= الخطوة ١ ================= */
+function renderStep1(){
+  $('#fieldExamples').innerHTML=FIELDS.slice(0,8).map(f=>`<button class="pill" data-f="${esc(f.name)}">${esc(f.name)}</button>`).join('');
+  $$('#fieldExamples .pill').forEach(b=>b.onclick=()=>{ $('#fieldInput').value=b.dataset.f; S.field=b.dataset.f; save(); });
+  const sel=$('#fieldSelect');
+  if(sel){
+    sel.innerHTML='<option value="">— أو اختار من كل المجالات ('+FIELDS.length+') —</option>'+
+      FIELDS.map(f=>`<option value="${esc(f.name)}">${esc(f.name)}</option>`).join('');
+    sel.value=FIELDS.some(f=>f.name===S.field)? S.field:'';
+    sel.onchange=()=>{ if(sel.value){ $('#fieldInput').value=sel.value; S.field=sel.value; save(); } };
+  }
+  $('#marketPills').innerHTML=Object.keys(MARKETS).map(k=>{
+    const m=MARKETS[k];
+    return `<button class="pill${S.market===k?' on':''}" data-m="${k}">${esc(m.name)} · ${esc(m.cur)}</button>`;
+  }).join('');
+  $$('#marketPills .pill').forEach(b=>b.onclick=()=>{ S.market=b.dataset.m; save(); renderStep1(); if(S.problems.length) renderProblems(); if(S.build&&S.build.price) renderBuild(); });
+  const m=market();
+  $('#marketHint').textContent=`سعر الساعة الافتراضي في ${m.name}: ${fmt(m.hour,m.cur)} — تقدر تغيّره في الخطة.`;
+  $('#fieldInput').value=S.field||'';
+}
+function renderProblems(){
+  const q=(S.field||'').trim();
+  const card=$('#probCard');
+  if(!S.problems.length){ card.style.display='none'; return; }
+  card.style.display='block';
+  $('#probSub').textContent=`١٠ مشاكل محتملة عند أصحاب «${q}» (${S.problems[0].src}). دوس على اللي بتحس إنها بتوجع فعلًا.`;
+  const m=market();
+  $('#probList').innerHTML=S.problems.map(p=>{
+    const on=S.picked.includes(p.id);
+    const bars=Array.from({length:5},(_,i)=>`<i class="${i<p.s?'f':''}"></i>`).join('');
+    return `<div class="prob${on?' on':''}" data-p="${p.id}">
+      <div class="t"><span class="tick">✓</span><span>${esc(p.t)}<span class="sev">${bars}</span></span></div>
+      <div class="w">${esc(p.w)}</div>
+      <div class="money">الأثر بالفلوس: خسارة تقديرية ≈ ${fmt(lossOf(p),m.cur)} شهريًا <span>(تقديري — عدّله على واقع العميل)</span></div>
+      <div class="q">اسأل صاحب الشغل: ${esc(p.q)}</div>
+    </div>`;
+  }).join('');
+  $$('#probList .prob').forEach(el=>el.onclick=()=>{
+    const id=el.dataset.p;
+    if(S.picked.includes(id)) S.picked=S.picked.filter(x=>x!==id); else S.picked.push(id);
+    save(); renderProblems(); progress();
+  });
+  $('#probCount').textContent=S.picked.length? `اخترت ${S.picked.length} مشكلة.`:'لسه مختارتش حاجة.';
+  $('#btnToIdeas').disabled=!S.picked.length;
+}
+
+/* ================= الخطوة ٢ ================= */
+function renderIdeas(){
+  const box=$('#ideaList');
+  const picked=S.problems.filter(p=>S.picked.includes(p.id));
+  if(!picked.length){ box.innerHTML='<p class="sub">اختار مشكلة واحدة على الأقل في خطوة ١.</p>'; return; }
+  const m=market();
+  box.innerHTML=picked.map(p=>{
+    if(!S.ideas[p.id]) S.ideas[p.id]=defaultIdea(p);
+    const idea=S.ideas[p.id], a=archOf(p.id);
+    const band=m.band[idea.tier]||m.band[1];
+    const on=S.chosen===p.id;
+    return `<div class="idea${on?' on':''}" data-p="${p.id}">
+      <div class="top2">
+        <span class="tag o">المشكلة: ${esc(p.t.length>42?p.t.slice(0,42)+'…':p.t)}</span>
+        <button class="btn mini ${on?'primary':'ghost'}" data-pick="${p.id}">${on?'مختار ✓':'اختار'}</button>
+      </div>
+      <label class="f">الحل / اسم الأداة</label>
+      <input type="text" data-name="${p.id}" value="${esc(idea.name)}">
+      <label class="f">شكل التسليم</label>
+      <input type="text" data-deliv="${p.id}" value="${esc(idea.delivery)}">
+      <label class="f">نوع الحل <span>— بيحدد الساعات والسعر المقترح</span></label>
+      <select data-arch="${p.id}">
+        ${Object.keys(ARCH).map(k=>`<option value="${k}"${k===idea.arch?' selected':''}>${esc(ARCH[k].n)}</option>`).join('')}
+      </select>
+      <div class="pills" style="margin-top:10px">
+        <span class="tag">${idea.rec?'اشتراك شهري':'بيع لمرة واحدة'}</span>
+        <span class="tag g">≈ ${fmt1(a.h)} ساعة بناء</span>
+        <span class="tag g">≈ ${fmt1(a.c)} ساعة/شهر متابعة</span>
+        <span class="tag">سعر مقبول ${fmt(band[0],m.cur)} – ${fmt(band[1],m.cur)}</span>
+      </div>
+      <div class="why">ليه العميل بيدفع: ${esc(p.w)}</div>
+    </div>`;
+  }).join('');
+  $$('#ideaList [data-pick]').forEach(b=>b.onclick=()=>{
+    S.chosen=b.dataset.pick;
+    const p=S.problems.find(x=>x.id===S.chosen);
+    if(!S.ideas[S.chosen]) S.ideas[S.chosen]=defaultIdea(p);
+    applyBuildDefaults(); save(); renderIdeas(); progress();
+  });
+  $$('#ideaList [data-name]').forEach(inp=>inp.oninput=()=>{ S.ideas[inp.dataset.name].name=inp.value; save(); });
+  $$('#ideaList [data-deliv]').forEach(inp=>inp.oninput=()=>{ S.ideas[inp.dataset.deliv].delivery=inp.value; save(); });
+  $$('#ideaList [data-arch]').forEach(sel=>sel.onchange=()=>{
+    const id=sel.dataset.arch, p=S.problems.find(x=>x.id===id);
+    S.ideas[id]=Object.assign(defaultIdea({...p,a:sel.value}),{name:ARCH[sel.value].n});
+    if(S.chosen===id) applyBuildDefaults();
+    save(); renderIdeas();
+  });
+  $('#ideaCount').textContent=S.chosen?'تمام، عندك حل مختار. كمّل للحصر.':'اختار حل واحد تكمّل بيه.';
+  $('#btnToBuild').disabled=!S.chosen;
+}
+/* ================= الخطوة ٣: الحصر ================= */
+const AR_D={'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9','۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9'};
+function toLatinDigits(s){ return String(s==null?'':s).replace(/[٠-٩۰-۹]/g,c=>AR_D[c]||c); }
+function normPhone(v){
+  let d=toLatinDigits(v).replace(/[^\d+]/g,'');
+  if(d.startsWith('+')) d=d.slice(1);
+  if(d.startsWith('00')) d=d.slice(2);
+  if(d.startsWith('20')&&d.length===12) d='0'+d.slice(2);
+  if(d.startsWith('966')&&d.length===12) d='0'+d.slice(3);
+  if(d.startsWith('971')&&d.length===12) d='0'+d.slice(3);
+  if(d.startsWith('1')&&d.length===11) d=d.slice(1);
+  return d;
+}
+function phoneStatus(ph){
+  if(!ph) return 'nophone';
+  const mk=S.market||'eg';
+  const pat={eg:/^01[0125]\d{8}$/,sa:/^05\d{8}$/,ae:/^05\d{8}$/,us:/^\d{10}$/}[mk]||/^\d{8,15}$/;
+  return pat.test(ph)?'ok':'check';
+}
+function csvSplit(line){
+  const out=[]; let cur='', q=false;
+  for(let i=0;i<line.length;i++){
+    const ch=line[i];
+    if(ch==='"'){ if(q&&line[i+1]==='"'){cur+='"';i++;} else q=!q; }
+    else if((ch===','||ch===';'||ch==='\t'||ch==='|')&&!q){ out.push(cur); cur=''; }
+    else cur+=ch;
+  }
+  out.push(cur);
+  return out.map(s=>s.trim());
+}
+function detectDelim(lines){
+  const counts=[['\t',0],[',',0],[';',0],['|',0]];
+  lines.slice(0,5).forEach(l=>counts.forEach(c=>{ if(l.includes(c[0])) c[1]++; }));
+  counts.sort((a,b)=>b[1]-a[1]);
+  return counts[0][1]>0? counts[0][0] : null;
+}
+const H_NAME=['اسم','الاسم','name','النشاط','الشركة','company','business','محل','عيادة'];
+const H_PHONE=['تليفون','هاتف','موبايل','رقم','phone','tel','mobile','واتساب','whatsapp'];
+const H_AREA=['منطقة','المنطقة','عنوان','العنوان','address','area','مدينة','city','شارع'];
+const H_EXTRA=['ملاحظات','notes','رابط','link','url','موقع','website','تقييم','rating','ايميل','email','تفاصيل'];
+function headerMap(cells){
+  const map={}; 
+  cells.forEach((c,i)=>{
+    const n=norm(c);
+    if(map.name==null&&H_NAME.some(k=>n.includes(norm(k)))) map.name=i;
+    else if(map.phone==null&&H_PHONE.some(k=>n.includes(norm(k)))) map.phone=i;
+    else if(map.area==null&&H_AREA.some(k=>n.includes(norm(k)))) map.area=i;
+    else if(map.extra==null&&H_EXTRA.some(k=>n.includes(norm(k)))) map.extra=i;
+  });
+  return map;
+}
+function parseList(text){
+  const lines=String(text||'').split(/\r?\n/).map(l=>l.trim()).filter(l=>l.length>1);
+  if(!lines.length) return {rows:[],dups:0,parsed:0};
+  const delim=detectDelim(lines);
+  const split=l=> delim? csvSplit(l) : l.split(/\s{2,}|\s+[-–—]\s+|\t/).map(s=>s.trim()).filter(Boolean);
+  let cells=lines.map(split);
+  let map={};
+  if(cells.length>1){
+    const cand=headerMap(cells[0]);
+    const looksHeader=cand.name!=null&&cand.phone!=null&&cells[0].every(c=>String(c).length<=24);
+    if(looksHeader){ map=cand; cells=cells.slice(1); }
+  }
+  const rows=[]; const seen=new Set(); let dups=0;
+  cells.forEach(c=>{
+    if(!c.length) return;
+    let name='',phoneRaw='',area='',extra=[];
+    if(map.name!=null||map.phone!=null||map.area!=null){
+      name=c[map.name]||''; phoneRaw=c[map.phone]||''; area=c[map.area]||'';
+      c.forEach((cell,i)=>{ if(![map.name,map.phone,map.area].includes(i)&&cell) extra.push(cell); });
+    } else {
+      name=c[0]||'';
+      const pi=c.findIndex((x,i)=>i>0&&/[\d٠-٩]{7,}/.test(toLatinDigits(x)));
+      if(pi>-1){ phoneRaw=c[pi]; area=c[pi+1]||''; c.forEach((cell,i)=>{ if(i!==0&&i!==pi&&i!==pi+1&&cell) extra.push(cell); }); }
+      else extra=c.slice(1).filter(Boolean);
+    }
+    name=String(name).replace(/\s+/g,' ').trim();
+    if(!name && !phoneRaw) return;
+    const phone=normPhone(phoneRaw);
+    const key=phone|| norm(name);
+    if(key && seen.has(key)){ dups++; return; }
+    if(key) seen.add(key);
+    rows.push({name:name||'(بدون اسم)', phone, area:String(area||'').trim(),
+      extra:extra.join(' · ').slice(0,120), status:phoneStatus(phone)});
+  });
+  return {rows,dups,parsed:cells.length};
+}
+function listStats(){
+  const rows=S.list.rows||[];
+  const ok=rows.filter(r=>r.status==='ok').length;
+  const check=rows.filter(r=>r.status==='check').length;
+  const none=rows.filter(r=>r.status==='nophone').length;
+  return {total:rows.length,ok,check,none,reachable:ok+check,dups:S.list.dups||0};
+}
+function renderList(){
+  const card=$('#listCard');
+  const rows=S.list.rows||[];
+  if(!rows.length){ card.style.display='none'; return; }
+  card.style.display='block';
+  const st=listStats(), m=market();
+  $('#listStats').innerHTML=`
+    <div class="metric"><div class="l">صفوف في القايمة</div><div class="v">${st.total}</div></div>
+    <div class="metric"><div class="l">جاهز للتواصل</div><div class="v" style="color:#0b7a54">${st.reachable}</div></div>
+    <div class="metric"><div class="l">اتأكد من الرقم</div><div class="v" style="color:#a35a00">${st.check}</div></div>
+    <div class="metric"><div class="l">بدون تليفون</div><div class="v">${st.none}</div></div>
+    <div class="metric"><div class="l">مكرر اتشال</div><div class="v">${st.dups}</div></div>
+    <div class="metric"><div class="l">السوق</div><div class="v">${esc(m.name)}</div></div>`;
+  $('#listSub').textContent='القايمة اتقرأت. راجع الجدول، شيل اللي مش مناسب، وابدأ بالصفوف اللي مكتوب عليها «جاهز للتواصل».';
+  renderTable();
+}
+function renderTable(){
+  const q=norm($('#listSearch')?$('#listSearch').value:'');
+  const f=$('#listFilter')?$('#listFilter').value:'all';
+  const rows=(S.list.rows||[]).map((r,i)=>({...r,i}));
+  const shown=rows.filter(r=>{
+    if(f!=='all'&&r.status!==f) return false;
+    if(!q) return true;
+    return norm(r.name).includes(q)||r.phone.includes(q)||norm(r.area).includes(q);
+  });
+  const badge=s=>({ok:'<span class="tag g">جاهز</span>',check:'<span class="tag o">اتأكد</span>',
+    nophone:'<span class="tag">بدون رقم</span>'}[s]||'<span class="tag">'+esc(s)+'</span>');
+  $('#listTable').innerHTML=`
+    <thead><tr><th>#</th><th>الاسم</th><th>التليفون</th><th>المنطقة</th><th class="c-extra">تفاصيل</th><th>الحالة</th><th></th></tr></thead>
+    <tbody>${shown.map(r=>`<tr>
+      <td>${r.i+1}</td>
+      <td class="num">${esc(r.name)}</td>
+      <td dir="ltr" style="text-align:right">${esc(r.phone)||'—'}</td>
+      <td>${esc(r.area)||'—'}</td>
+      <td class="c-extra" style="color:#6b7597;font-size:11.5px">${esc(r.extra)||'—'}</td>
+      <td>${badge(r.status)}</td>
+      <td><button class="btn mini ghost" data-del="${r.i}" style="padding:4px 8px">✕</button></td>
+    </tr>`).join('')||'<tr><td colspan="7" style="color:#7c86a8">مفيش صفوف مطابقة</td></tr>'}</tbody>`;
+  $$('#listTable [data-del]').forEach(b=>b.onclick=()=>{
+    S.list.rows.splice(parseInt(b.dataset.del,10),1); save(); renderList();
+  });
+}
+function exportCsv(){
+  const rows=S.list.rows||[];
+  if(!rows.length){ toast('مفيش قايمة تنزّلها'); return; }
+  const head=['الاسم','التليفون','المنطقة','تفاصيل','الحالة'];
+  const body=rows.map(r=>[r.name,r.phone,r.area,r.extra,r.status]);
+  const csv='\ufeff'+[head,...body].map(r=>r.map(c=>'"'+String(c==null?'':c).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download='قايمة-العملاء.csv'; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+  toast('نزلت القايمة');
+}
+function sampleList(){
+  const names=['عيادة د. أحمد سامي','مركز النور للأسنان','عيادة د. منى فؤاد','عيادة سمايل لاين','عيادة د. طارق حسين',
+    'مركز الأسنان التخصصي','عيادة د. هبة رمزي','عيادة وايت دنت','عيادة د. كريم عبد الله','مركز دنتال كير',
+    'عيادة د. سارة مجدي','عيادة د. عمرو زكي'];
+  const areas=['مدينة نصر','مدينة نصر','مدينة نصر','مدينة نصر','مدينة نصر','مدينة نصر','مدينة نصر','مدينة نصر','مدينة نصر','مدينة نصر','مدينة نصر','مدينة نصر'];
+  const phones=['01001234567','01112223344','01223334455','01098765432','01555667788','01122334455',
+    '01033445566','01277665544','01144556677','01066554433','01299887766','01000112233'];
+  const extra=['تقييم 4.5','تقييم 4.1','تقييم 4.7','تقييم 3.9','تقييم 4.3','تقييم 4.6','تقييم 4.0','تقييم 4.8','تقييم 3.7','تقييم 4.2','تقييم 4.4','تقييم 4.9'];
+  const lines=['الاسم — التليفون — المنطقة — ملاحظات'];
+  names.forEach((n,i)=>lines.push([n,phones[i],areas[i],extra[i]].join(' — ')));
+  lines.push('عيادة د. أحمد سامي — 01001234567 — مدينة نصر — تكرار');
+  lines.push('عيادة بدون رقم —  — مدينة نصر — بيانات ناقصة');
+  return lines.join('\n');
+}
+/* ================= الخطوة ٤: الخطة ودراسة الجدوى ================= */
+function applyBuildDefaults(){
+  const p=chosenProblem(); if(!p) return;
+  const idea=S.ideas[S.chosen]||defaultIdea(p);
+  const a=ARCH[idea.arch]||ARCH.priceSheet, m=market();
+  const band=m.band[a.tier]||m.band[1];
+  const target={eg:10000,sa:6000,ae:7000,us:2500}[S.market]||10000;
+  S.build={
+    price: Math.round((band[0]+band[1])/2),
+    hoursBuild: a.h,
+    deliverH: a.rec? 1.5 : Math.round(a.h*0.6),
+    care: a.c,
+    rate: m.hour,
+    fixed: m.fixed,
+    respond: 20, interest: 30, buy: 30,
+    target: target
+  };
+  S.video='';
+}
+function genVideo(){
+  const p=chosenProblem(), idea=p? S.ideas[S.chosen]:null, m=market();
+  if(!p||!idea) return '';
+  const f=(S.field||'شغلك').trim(), cur=m.cur;
+  const price=fmt(num((S.build||{}).price),cur);
+  const per=ARCH[idea.arch].rec?'في الشهر':'مرة واحدة';
+  return `[٠–٥ ثواني] لو إنت من ${f}، المشكلة اللي بتاكل منك فلوس مش اللي إنت فاكرها.
+[٥–١٢] ${p.t} — ${p.w}
+[١٢–٢٢] عملت ${idea.name}: ${idea.delivery}.
+[٢٢–٣٠] بـ ${price} ${per}، وبتوفر لك شغل متكرر كل يوم.
+[٣٠–٣٥] لو عايز تشوف نموذج، ابعتلي كلمة «تجربة» على واتساب.`;
+}
+function calcPlan(){
+  const b=S.build||{}, m=market(), st=listStats();
+  const reachable=st.reachable;
+  const price=Math.max(0,num(b.price)), hoursBuild=Math.max(0,num(b.hoursBuild)),
+    deliverH=Math.max(0,num(b.deliverH)), care=Math.max(0,num(b.care)),
+    rate=Math.max(0,num(b.rate)), fixed=Math.max(0,num(b.fixed)),
+    respond=clamp(num(b.respond),0,100)/100, interest=clamp(num(b.interest),0,100)/100,
+    buy=clamp(num(b.buy),0,100)/100, target=Math.max(0,num(b.target));
+  const responders=reachable*respond, interested=responders*interest, clients=interested*buy;
+  const revenue=clients*price, buildCost=hoursBuild*rate;
+  const perClientCost=(deliverH+care)*rate;
+  const deliveryCost=clients*perClientCost;
+  const profit=revenue-deliveryCost-fixed;
+  const margin=revenue? profit/revenue*100:0;
+  const totalHours=hoursBuild+clients*(deliverH+care);
+  const perHour=totalHours>0? profit/totalHours:0;
+  const netPerClient=price-perClientCost;
+  const clientsForTarget=netPerClient>0? Math.ceil(target/netPerClient):null;
+  const convRate=(respond*interest*buy);
+  const leadsForTarget=clientsForTarget&&convRate>0? Math.ceil(clientsForTarget/convRate):null;
+  return {reachable,responders,interested,clients,revenue,buildCost,perClientCost,deliveryCost,
+    profit,margin,totalHours,perHour,netPerClient,clientsForTarget,leadsForTarget,price,rate,fixed,
+    hoursBuild,deliverH,care,target,st,convRate};
+}
+function renderBuild(){
+  const b=S.build||{}, m=market(), cur=m.cur;
+  const p=chosenProblem(), idea=p? S.ideas[S.chosen]:null;
+  if(!p||!idea){ $('#buildForm').innerHTML='<p class="sub">اختار حل في خطوة ٢ الأول.</p>'; $('#buildOut').innerHTML=''; return; }
+  $('#adCard').style.display='block';
+  const st=listStats();
+  $('#buildForm').innerHTML=`
+    <div class="pills" style="margin:0 0 6px">
+      ${norm(idea.name)===norm(ARCH[idea.arch].n)?'':'<span class="tag o">'+esc(idea.name)+'</span>'}
+      <span class="tag">${esc(ARCH[idea.arch].n)}</span>
+      <span class="tag g">القايمة: ${st.reachable} صف جاهز للتواصل من ${st.total}</span>
+    </div>
+    <div class="grid2">
+      <div><label class="f">سعر البيع للعميل (${esc(cur)})</label><input type="number" min="0" step="50" id="bPrice" value="${b.price}"></div>
+      <div><label class="f">ساعات بناء أول نسخة</label><input type="number" min="0" step="1" id="bHB" value="${b.hoursBuild}"></div>
+      <div><label class="f">ساعات تسليم كل عميل جديد</label><input type="number" min="0" step="0.5" id="bDH" value="${b.deliverH}"></div>
+      <div><label class="f">ساعات متابعة شهرية لكل عميل</label><input type="number" min="0" step="0.5" id="bCare" value="${b.care}"></div>
+      <div><label class="f">سعر ساعتك (${esc(cur)})</label><input type="number" min="0" step="10" id="bRate" value="${b.rate}"></div>
+      <div><label class="f">تكاليف ثابتة شهريًا (${esc(cur)})</label><input type="number" min="0" step="10" id="bFixed" value="${b.fixed}"></div>
+      <div><label class="f">نسبة اللي بيردوا %</label><input type="number" min="0" max="100" step="1" id="bResp" value="${b.respond}"></div>
+      <div><label class="f">نسبة اللي بيهتموا من الردود %</label><input type="number" min="0" max="100" step="1" id="bInt" value="${b.interest}"></div>
+      <div><label class="f">نسبة اللي بيشتروا من المهتمين %</label><input type="number" min="0" max="100" step="1" id="bBuy" value="${b.buy}"></div>
+      <div><label class="f">هدف دخل شهري (${esc(cur)})</label><input type="number" min="0" step="500" id="bTarget" value="${b.target}"></div>
+    </div>
+    <div class="btns"><button class="btn ghost mini" id="bReset">استخدم أرقام نوع الحل والسوق</button></div>`;
+  const bind=(id,key,fn)=>{
+    const el=$('#'+id); if(!el) return;
+    el.oninput=el.onchange=()=>{ S.build[key]=fn? fn(el.value): num(el.value); save(); renderBuildOut(); };
+  };
+  bind('bPrice','price'); bind('bHB','hoursBuild'); bind('bDH','deliverH'); bind('bCare','care');
+  bind('bRate','rate'); bind('bFixed','fixed'); bind('bResp','respond'); bind('bInt','interest');
+  bind('bBuy','buy'); bind('bTarget','target');
+  $('#bReset').onclick=()=>{ applyBuildDefaults(); save(); renderBuild(); };
+  renderBuildOut(); renderAds(); renderPlan();
+}
+function renderBuildOut(){
+  const r=calcPlan(), m=market(), cur=m.cur;
+  const conv=r.convRate||0;
+  const sizes=[...new Set([r.reachable,25,50,100,200])].filter(n=>n>0).sort((a,b)=>a-b);
+  const scen=sizes.map(n=>{
+    const cl=n*conv, rev=cl*r.price, pr=rev-cl*r.perClientCost-r.fixed;
+    const mine=n===r.reachable;
+    return `<tr${mine?' style="background:#f4f1ff"':''}><td class="num">${n} صف${mine?' (قايمتك)':''}</td>
+      <td class="num">${fmt1(cl)}</td><td class="num">${fmt(rev,cur)}</td>
+      <td class="num" style="color:${pr>=0?'#0b7a54':'#b42318'}">${fmt(pr,cur)}</td></tr>`;
+  }).join('');
+  $('#buildOut').innerHTML=`
+    <div class="result">
+      <div class="grid2">
+        <div class="metric"><div class="l">صفوف جاهزة للتواصل</div><div class="v">${r.reachable}</div></div>
+        <div class="metric"><div class="l">هيردوا عليك</div><div class="v">${fmt1(r.responders)}</div></div>
+        <div class="metric"><div class="l">مهتمين</div><div class="v">${fmt1(r.interested)}</div></div>
+        <div class="metric"><div class="l">عملاء دافعين</div><div class="v" style="color:#0b7a54">${fmt1(r.clients)}</div></div>
+        <div class="metric"><div class="l">الإيراد المتوقع</div><div class="v">${fmt(r.revenue,cur)}</div></div>
+        <div class="metric"><div class="l">صافي الربح</div><div class="v" style="color:${r.profit>=0?'#0b7a54':'#b42318'}">${fmt(r.profit,cur)}</div></div>
+        <div class="metric"><div class="l">هامش الربح</div><div class="v">${fmt1(r.margin)}%</div></div>
+        <div class="metric"><div class="l">ربحك لكل ساعة</div><div class="v">${fmt(r.perHour,cur)}</div></div>
+        <div class="metric"><div class="l">تكلفة بناء أول نسخة</div><div class="v">${fmt(r.buildCost,cur)}</div></div>
+      </div>
+      <div class="kv" style="margin-top:12px">
+        <div class="k">ربحك من كل عميل بعد تكلفة وقتك</div><div class="v">${fmt(r.netPerClient,cur)}</div>
+        <div class="k">عدد العملاء اللي توصل لهدفك (${fmt(r.target,cur)})</div><div class="v">${r.clientsForTarget? r.clientsForTarget+' عميل':'—'}</div>
+        <div class="k">يعني كام صف في القايمة</div><div class="v">${r.leadsForTarget? r.leadsForTarget+' صف':'—'}</div>
+      </div>
+      <table>
+        <thead><tr><th>لو كلمت</th><th>عملاء</th><th>إيراد</th><th>صافي</th></tr></thead>
+        <tbody>${scen}</tbody>
+      </table>
+      <p class="sub" style="margin-top:10px">${r.profit>=0?'بالأرقام دي الشغل مربح.':'بالأرقام دي الشغل مش مربح: قلّل ساعاتك أو ارفع السعر أو اختار حل أخف.'} ${r.clients<1?'<b>قايمتك صغيرة:</b> '+r.reachable+' صف مش كفاية لعميل واحد. الهدف الواقعي ٥٠–١٠٠ صف لكل منطقة، والجدول فوق بيوريك الأرقام على أحجام أكبر.':''}</p>
+    </div>`;
+  const ae=document.activeElement;
+  if(!ae||ae.id!=='videoText') renderPlan();
+}
+function calcAds(){
+  const a=S.ads||{}, b=S.build||{};
+  const budget=Math.max(0,num(a.budget)), cpc=Math.max(0.01,num(a.cpc)||1);
+  const leadRate=clamp(num(a.leadRate),0,100)/100, clientRate=clamp(num(a.clientRate),0,100)/100;
+  const price=Math.max(0,num(b.price));
+  const perClient=(Math.max(0,num(b.deliverH))+Math.max(0,num(b.care)))*Math.max(0,num(b.rate));
+  const clicks=budget/cpc, leads=clicks*leadRate, clients=leads*clientRate;
+  const cpl=leads>0?budget/leads:0, cac=clients>0?budget/clients:0;
+  const revenue=clients*price, net=clients*(price-perClient)-budget;
+  return {budget,cpc,clicks,leads,clients,cpl,cac,revenue,net,price,perClient,roas:budget>0?revenue/budget:0,
+    beCac:price-perClient};
+}
+function renderAds(){
+  if(!S.ads.budget){
+    const us=S.market==='us';
+    S.ads={budget:us?100:1000,cpc:us?1.2:2.5,leadRate:5,clientRate:10};
+  }
+  const cur=market().cur;
+  $('#adsForm').innerHTML=`
+    <div class="grid2">
+      <div><label class="f">ميزانية الإعلان (${esc(cur)})</label><input type="number" min="0" step="50" id="aBudget" value="${S.ads.budget}"></div>
+      <div><label class="f">تكلفة النقرة CPC (${esc(cur)})</label><input type="number" min="0.01" step="0.1" id="aCpc" value="${S.ads.cpc}"></div>
+      <div><label class="f">نسبة الزوار اللي بيسألوا %</label><input type="number" min="0" max="100" step="1" id="aLead" value="${S.ads.leadRate}"></div>
+      <div><label class="f">نسبة اللي بيسألوا وبيشتروا %</label><input type="number" min="0" max="100" step="1" id="aClient" value="${S.ads.clientRate}"></div>
+    </div>`;
+  const bind=(id,key)=>$('#'+id).oninput=()=>{ S.ads[key]=num($('#'+id).value); save(); renderAdsOut(); };
+  bind('aBudget','budget'); bind('aCpc','cpc'); bind('aLead','leadRate'); bind('aClient','clientRate');
+  renderAdsOut();
+}
+function renderAdsOut(){
+  const r=calcAds(), cur=market().cur;
+  $('#adsOut').innerHTML=`
+    <div class="result">
+      <div class="grid2">
+        <div class="metric"><div class="l">زيارات</div><div class="v">${fmt1(r.clicks)}</div></div>
+        <div class="metric"><div class="l">عملاء محتملين</div><div class="v">${fmt1(r.leads)}</div></div>
+        <div class="metric"><div class="l">عملاء دافعين</div><div class="v">≈ ${fmt1(r.clients)}</div></div>
+        <div class="metric"><div class="l">تكلفة العميل الدافع</div><div class="v">${r.clients>0?fmt(r.cac,cur):'—'}</div></div>
+        <div class="metric"><div class="l">ربحك من العميل</div><div class="v">${fmt(r.beCac,cur)}</div></div>
+        <div class="metric"><div class="l">صافي بعد الإعلان</div><div class="v" style="color:${r.net>=0?'#0b7a54':'#b42318'}">${fmt(r.net,cur)}</div></div>
+      </div>
+      <p class="sub" style="margin-top:10px">${r.net>=0?'الإعلان بيدفع نفسه بالأرقام دي.':'الإعلان بيخسّر بالأرقام دي — القايمة المجانية أفضل تبدأ بيها.'} أقصى تكلفة عميل تقدر تتحملها ${fmt(r.beCac,cur)}.</p>
+    </div>`;
+}
+
+/* ================= الخطة الكاملة ================= */
+function planHtml(){
+  const p=chosenProblem(), idea=p? S.ideas[S.chosen]:null, m=market(), cur=m.cur;
+  if(!p||!idea) return '<p class="sub">لسه مكمّلتش الخطوات.</p>';
+  const r=calcPlan(), st=r.st;
+  const top=(S.list.rows||[]).filter(x=>x.status!=='nophone').slice(0,10);
+  const a=calcAds();
+  return `
+  <div class="result">
+    <div class="kv">
+      <div class="k">المجال والسوق</div><div class="v">${esc(S.field)} — ${esc(m.name)} (${esc(cur)})</div>
+      <div class="k">المشكلة</div><div class="v">${esc(p.t)}</div>
+      <div class="k">الأثر بالفلوس</div><div class="v">≈ ${fmt(lossOf(p),cur)} شهريًا (تقديري)</div>
+      <div class="k">الحل</div><div class="v">${esc(idea.name)}</div>
+      <div class="k">شكل التسليم</div><div class="v">${esc(idea.delivery)}</div>
+      <div class="k">سعر البيع</div><div class="v">${fmt(r.price,cur)} ${ARCH[idea.arch].rec?'شهريًا':'مرة واحدة'}</div>
+    </div>
+  </div>
+  <div class="result">
+    <h3 class="ph">الحصر</h3>
+    <div class="kv">
+      <div class="k">صفوف في القايمة</div><div class="v">${st.total}</div>
+      <div class="k">جاهز للتواصل</div><div class="v">${st.reachable}</div>
+      <div class="k">بدون تليفون / مكرر</div><div class="v">${st.none} / ${st.dups}</div>
+    </div>
+    ${top.length?`<table><thead><tr><th>#</th><th>الاسم</th><th>التليفون</th><th>المنطقة</th></tr></thead>
+      <tbody>${top.map((x,i)=>`<tr><td>${i+1}</td><td class="num">${esc(x.name)}</td><td dir="ltr" style="text-align:right">${esc(x.phone)}</td><td>${esc(x.area)}</td></tr>`).join('')}</tbody></table>`:'<p class="sub">مفيش قايمة لسه.</p>'}
+  </div>
+  <div class="result">
+    <h3 class="ph">الأرقام</h3>
+    <div class="kv">
+      <div class="k">هيردوا / مهتمين / عملاء</div><div class="v">${fmt1(r.responders)} / ${fmt1(r.interested)} / ${fmt1(r.clients)}</div>
+      <div class="k">الإيراد المتوقع</div><div class="v">${fmt(r.revenue,cur)}</div>
+      <div class="k">تكلفة وقتك</div><div class="v">${fmt(r.deliveryCost,cur)}</div>
+      <div class="k">صافي الربح</div><div class="v">${fmt(r.profit,cur)} (هامش ${fmt1(r.margin)}%)</div>
+      <div class="k">ربحك لكل ساعة</div><div class="v">${fmt(r.perHour,cur)}</div>
+      <div class="k">للوصول لهدف ${fmt(r.target,cur)}</div><div class="v">${r.clientsForTarget?r.clientsForTarget+' عميل ≈ '+r.leadsForTarget+' صف':'—'}</div>
+      ${a.budget?`<div class="k">إعلان (اختياري)</div><div class="v">${fmt(a.budget,cur)} → ${fmt1(a.clients)} عميل، تكلفة العميل ${a.clients>0?fmt(a.cac,cur):'—'}</div>`:''}
+    </div>
+  </div>
+  <div class="result">
+    <h3 class="ph">خطة التنفيذ</h3>
+    <ol class="steps">
+      <li><b>أسبوع ١ — تحقق:</b> كلم ${Math.min(20,st.reachable||20)} من القايمة واسألهم: «${esc(p.q)}». الهدف: ٣ يؤكدوا المشكلة.</li>
+      <li><b>أسبوع ١–٢ — نموذج:</b> اعمل نسخة واحدة في ≈ ${fmt1(r.hoursBuild)} ساعة، واعرضها على ٢ من اللي أكدوا مجانًا مقابل رأيهم وتقييم مكتوب.</li>
+      <li><b>أسبوع ٢–٤ — أول عميل دافع:</b> ابعت للباقي (${Math.max(0,(st.reachable||0)-20)} صف) بعرض واضح: ${esc(idea.delivery)} بـ ${fmt(r.price,cur)}. الهدف: ${Math.max(1,Math.round(r.clients))} عميل.</li>
+      <li><b>شهر ٢ — تحسين:</b> بعد أول ٣ عملاء ارفع السعر ٢٠٪ أو زوّد بند، وجمّع تقييمات ونتايج مكتوبة.</li>
+      <li><b>شهر ٣ — توسّع:</b> قايمة أكبر (${r.leadsForTarget||'—'} صف للهدف) أو مجال/منطقة تانية بنفس الحل.</li>
+    </ol>
+  </div>
+  <div class="result">
+    <h3 class="ph">سكريبت فيديو قصير (٣٠–٣٥ ثانية)</h3>
+    <textarea id="videoText" style="min-height:170px;font-size:13px;line-height:1.9">${esc(S.video||genVideo())}</textarea>
+    <div class="btns no-print">
+      <button class="btn ghost mini" id="btnRegenVideo">ولّد تاني</button>
+      <button class="btn ghost mini" id="btnCopyVideo">انسخ السكريبت</button>
+    </div>
+  </div>`;
+}
+function renderPlan(){
+  $('#planOut').innerHTML=planHtml();
+  $('#printMeta').textContent=`${S.field||''} — ${market().name} — ${new Date().toLocaleDateString('ar-EG')}`;
+  const vt=$('#videoText');
+  if(vt){
+    vt.oninput=()=>{ S.video=vt.value; save(); };
+    const rg=$('#btnRegenVideo'); if(rg) rg.onclick=()=>{ S.video=genVideo(); save(); renderPlan(); toast('اتولّد سكريبت جديد'); };
+    const cp=$('#btnCopyVideo'); if(cp) cp.onclick=()=>copyText(S.video||genVideo(),'السكريبت اتنسخ');
+  }
+}
+function planText(){
+  const p=chosenProblem(), idea=p?S.ideas[S.chosen]:null, m=market(), cur=m.cur;
+  if(!p||!idea) return '';
+  const r=calcPlan(), st=r.st;
+  const rows=(S.list.rows||[]).slice(0,10).map((x,i)=>`${i+1}. ${x.name} — ${x.phone||'بدون رقم'} — ${x.area}`).join('\n');
+  return `خطة الفكرة ودراسة الجدوى
+المجال: ${S.field} | السوق: ${m.name} (${cur})
+
+المشكلة: ${p.t}
+الأثر بالفلوس: ≈ ${fmt(lossOf(p),cur)} شهريًا (تقديري)
+سؤال التحقق: ${p.q}
+الحل: ${idea.name}
+التسليم: ${idea.delivery}
+السعر: ${fmt(r.price,cur)} ${ARCH[idea.arch].rec?'شهريًا':'مرة واحدة'}
+
+الحصر: ${st.total} صف | جاهز للتواصل: ${st.reachable} | بدون رقم: ${st.none} | مكرر: ${st.dups}
+${rows}
+
+الأرقام:
+- هيردوا: ${fmt1(r.responders)} | مهتمين: ${fmt1(r.interested)} | عملاء: ${fmt1(r.clients)}
+- الإيراد: ${fmt(r.revenue,cur)} | تكلفة الوقت: ${fmt(r.deliveryCost,cur)} | صافي: ${fmt(r.profit,cur)} (هامش ${fmt1(r.margin)}%)
+- ربح الساعة: ${fmt(r.perHour,cur)}
+- للهدف ${fmt(r.target,cur)}: ${r.clientsForTarget||'—'} عميل ≈ ${r.leadsForTarget||'—'} صف
+
+سكريبت الفيديو:
+${S.video||genVideo()}
+
+خطة التنفيذ:
+1) أسبوع ١: كلم ${Math.min(20,st.reachable||20)} واسأل سؤال التحقق.
+2) أسبوع ١–٢: نموذج واحد في ${fmt1(r.hoursBuild)} ساعة.
+3) أسبوع ٢–٤: عرض على الباقي، الهدف ${Math.max(1,Math.round(r.clients))} عميل.
+4) شهر ٢: ارفع السعر ٢٠٪ وجمّع نتايج.
+5) شهر ٣: قايمة أكبر أو مجال تاني.`;
+}
+
+/* ================= الأحداث ================= */
+function wire(){
+  $('#fieldInput').oninput=e=>{ S.field=e.target.value; save(); };
+  $('#fieldInput').onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); makeProblems(); } };
+  $('#btnProblems').onclick=()=>makeProblems();
+  $('#btnRegenProblems').onclick=()=>makeProblems();
+  $('#btnToIdeas').onclick=()=>{ if(!S.picked.length){toast('اختار مشكلة واحدة على الأقل');return;} go(2); };
+  $('#btnToBuild').onclick=()=>{ if(!S.chosen){toast('اختار حل واحد');return;} applyBuildDefaults(); go(3); };
+  $('#btnToPlan').onclick=()=>{ if(!S.list.rows.length){toast('الصق القايمة الأول');return;} go(4); };
+  $('#btnPrev').onclick=()=>go(S.step-1);
+  $('#btnNext').onclick=()=>{
+    if(S.step===1){ if(!S.field.trim()){toast('اكتب المجال الأول');return;} if(!S.problems.length){makeProblems();return;} if(!S.picked.length){toast('اختار مشكلة واحدة على الأقل');return;} go(2); return; }
+    if(S.step===2){ if(!S.chosen){toast('اختار حل واحد');return;} applyBuildDefaults(); go(3); return; }
+    if(S.step===3){ if(!S.list.rows.length){toast('الصق القايمة الأول');return;} go(4); return; }
+    printPlan();
+  };
+  $('#btnParse').onclick=()=>{
+    const text=$('#listInput').value||'';
+    if(!text.trim()){ toast('الصق قايمة الأول'); return; }
+    const res=parseList(text);
+    S.list={raw:text,rows:res.rows,dups:res.dups};
+    save(); renderList(); progress();
+    toast(res.rows.length? `اتقرأ ${res.rows.length} صف${res.dups?' وشال '+res.dups+' مكرر':''}`:'مفيش صفوف اتقرأت');
+  };
+  $('#btnSample').onclick=()=>{ $('#listInput').value=sampleList(); toast('حطيت قايمة تجريبية — دوس حلّل القايمة'); };
+  $('#btnClearList').onclick=()=>{ S.list={raw:'',rows:[],dups:0}; $('#listInput').value=''; save(); renderList(); progress(); toast('القايمة اتشالت'); };
+  $('#btnUpload').onclick=()=>$('#csvFile').click();
+  $('#csvFile').onchange=e=>{
+    const f=e.target.files[0]; if(!f) return;
+    const r=new FileReader();
+    r.onload=()=>{ $('#listInput').value=String(r.result||'').slice(0,200000); toast('الملف اتقرأ — دوس حلّل القايمة'); };
+    r.readAsText(f);
+  };
+  $('#listSearch').oninput=()=>renderTable();
+  $('#listFilter').onchange=()=>renderTable();
+  $('#btnExportCsv').onclick=exportCsv;
+  $('#btnPrint').onclick=printPlan;
+  $('#btnCopyPlan').onclick=()=>copyText(planText(),'الخطة اتنسخت');
+  $('#btnBackup').onclick=()=>{
+    const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+    a.download='warsha-idea-backup.json'; a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),3000); toast('نزلت نسخة احتياطية');
+  };
+  $('#btnRestore').onclick=()=>$('#restoreFile').click();
+  $('#restoreFile').onchange=e=>{
+    const f=e.target.files[0]; if(!f) return;
+    const rd=new FileReader();
+    rd.onload=()=>{ try{ S=Object.assign(JSON.parse(JSON.stringify(DEF_STATE)),JSON.parse(rd.result)); save(true); boot(); toast('تم الاسترجاع'); }catch(err){ toast('الملف مش صالح'); } };
+    rd.readAsText(f);
+  };
+  $('#btnReset').onclick=()=>{
+    if(!confirm('هتمسح كل اللي عملته وتبدأ من جديد. متأكد؟')) return;
+    localStorage.removeItem(KEY); S=JSON.parse(JSON.stringify(DEF_STATE)); save(true); boot(); go(1); toast('بدأت من جديد');
+  };
+}
+function makeProblems(){
+  const q=(S.field||'').trim();
+  if(!q){ toast('اكتب المجال الأول'); $('#fieldInput').focus(); return; }
+  S.problems=buildProblems();
+  S.picked=[]; S.ideas={}; S.chosen=null; S.build={}; S.ads={};
+  save(); renderProblems(); progress();
+  toast('طلّعت ١٠ مشاكل لـ «'+q+'»');
+  const card=$('#probCard'); if(card&&card.scrollIntoView) setTimeout(()=>card.scrollIntoView({behavior:'smooth',block:'start'}),150);
+}
+function copyText(txt,msg){
+  const done=()=>toast(msg||'اتنسخ');
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(fb);
+  else fb();
+  function fb(){
+    const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta);
+    ta.select(); try{document.execCommand('copy');done();}catch(e){toast('مش قادر ينسخ');}
+    ta.remove();
+  }
+}
+function printPlan(){
+  if(!S.chosen){ toast('لسه مكمّلتش الخطوات'); return; }
+  if(S.step!==4) go(4);
+  renderPlan();
+  setTimeout(()=>window.print(),350);
+}
+function boot(){
+  renderStep1(); renderChips(); progress(); go(S.step||1);
+}
+document.addEventListener('DOMContentLoaded',()=>{ wire(); boot(); });
+</script></body></html>
