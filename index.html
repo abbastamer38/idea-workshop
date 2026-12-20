@@ -1389,6 +1389,7 @@ function renderBuildOut(){
       </table>
       <p class="sub" style="margin-top:10px">${r.profit>=0?'بالأرقام دي الشغل مربح.':'بالأرقام دي الشغل مش مربح: قلّل ساعاتك أو ارفع السعر أو اختار حل أخف.'} ${r.clients<1?'<b>قايمتك صغيرة:</b> '+r.reachable+' صف مش كفاية لعميل واحد. الهدف الواقعي ٥٠–١٠٠ صف لكل منطقة، والجدول فوق بيوريك الأرقام على أحجام أكبر.':''}</p>
     </div>`;
+  const th=$('#printHeadTitle'); if(th) th.textContent='خطة الفكرة ودراسة الجدوى';
   const ae=document.activeElement;
   if(!ae||ae.id!=='videoText') renderPlan();
 }
@@ -2182,6 +2183,7 @@ function renderProp(){
 }
 function renderPropPreview(){
   $('#propPreview').innerHTML=propBody();
+  const t=$('#printHeadTitle'); if(t) t.textContent='عرض خدمة'+(S.prop&&S.prop.client?' — '+S.prop.client:'');
 }
 function whatsappMsg(){
   const d=S.prop||propDefaults(), m=market();
