@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-12-20",
+  "sample": true,
+  "note": "نموذج تجريبي — ١٢ دومين وهمي عشان الأداة تشتغل من أول يوم. لما ملف اليوم domains/YYYY-MM-DD.json ينزل في المستودع، الأداة تقراه بدل النموذج.",
+  "domains": [
+    {"name":"brighttoothdental","tld":".com","first_registered":"2011-05-14","extensions_registered":4,"niche_en":"Dental clinic","niche_ar":"عيادة أسنان","city":"Austin","state":"TX","comps":[{"name":"austindentalcare.com","price":3400,"date":"2025-02-11"},{"name":"familytooth.com","price":2750,"date":"2024-11-03"}],"valuation":4200,"reg_price":12},
+    {"name":"fastflowplumbing","tld":".com","first_registered":"2009-08-02","extensions_registered":6,"niche_en":"Plumbing","niche_ar":"سباكة","city":"Phoenix","state":"AZ","comps":[{"name":"phxplumber.com","price":5100,"date":"2025-06-20"},{"name":"pipefixpro.com","price":3900,"date":"2024-09-14"}],"valuation":5800,"reg_price":12},
+    {"name":"roofshieldpro","tld":".com","first_registered":"2016-01-19","extensions_registered":2,"niche_en":"Roofing","niche_ar":"أسطح","city":"Tampa","state":"FL","comps":[{"name":"tamparoofing.com","price":6200,"date":"2025-04-02"}],"valuation":4900,"reg_price":11},
+    {"name":"greenleafyards","tld":".com","first_registered":"2013-03-27","extensions_registered":3,"niche_en":"Landscaping","niche_ar":"تنسيق حدائق","city":"Charlotte","state":"NC","comps":[{"name":"charlottelawn.com","price":2100,"date":"2025-01-08"}],"valuation":2600,"reg_price":12},
+    {"name":"autofixgarage","tld":".com","first_registered":"2007-11-11","extensions_registered":5,"niche_en":"Auto repair","niche_ar":"صيانة سيارات","city":"Denver","state":"CO","comps":[{"name":"denverautoshop.com","price":4700,"date":"2024-12-19"},{"name":"carfixdenver.com","price":3100,"date":"2024-07-30"}],"valuation":5200,"reg_price":12},
+    {"name":"calmspamedspa","tld":".com","first_registered":"2018-06-05","extensions_registered":2,"niche_en":"Med spa","niche_ar":"سبا طبي","city":"Scottsdale","state":"AZ","comps":[{"name":"scottsdalespa.com","price":2900,"date":"2025-05-22"}],"valuation":3300,"reg_price":11},
+    {"name":"moveeasyrelo","tld":".com","first_registered":"2015-09-30","extensions_registered":3,"niche_en":"Moving company","niche_ar":"شركة نقل","city":"Nashville","state":"TN","comps":[{"name":"nashvillemovers.com","price":3800,"date":"2025-03-15"}],"valuation":3100,"reg_price":12},
+    {"name":"sparkwizelectric","tld":".com","first_registered":"2019-02-14","extensions_registered":1,"niche_en":"Electrician","niche_ar":"كهرباء","city":"Columbus","state":"OH","comps":[{"name":"columbuselectric.com","price":2400,"date":"2025-07-04"}],"valuation":1900,"reg_price":10},
+    {"name":"pestguardhome","tld":".com","first_registered":"2012-04-08","extensions_registered":4,"niche_en":"Pest control","niche_ar":"مكافحة حشرات","city":"Houston","state":"TX","comps":[{"name":"houstonpest.com","price":4400,"date":"2025-02-27"}],"valuation":3900,"reg_price":12},
+    {"name":"glowhairsalon","tld":".com","first_registered":"2014-10-21","extensions_registered":2,"niche_en":"Hair salon","niche_ar":"صالون شعر","city":"Seattle","state":"WA","comps":[{"name":"seattlesalon.com","price":2200,"date":"2024-10-05"}],"valuation":2500,"reg_price":11},
+    {"name":"legaleasefirm","tld":".com","first_registered":"2008-07-17","extensions_registered":5,"niche_en":"Law firm","niche_ar":"مكتب محاماة","city":"Atlanta","state":"GA","comps":[{"name":"atlantalaw.com","price":8900,"date":"2025-08-12"},{"name":"georgialawfirm.com","price":6400,"date":"2024-06-01"}],"valuation":9200,"reg_price":12},
+    {"name":"coolairhvac","tld":".com","first_registered":"2010-12-03","extensions_registered":4,"niche_en":"HVAC","niche_ar":"تكييف وتبريد","city":"Las Vegas","state":"NV","comps":[{"name":"vegashvac.com","price":4100,"date":"2025-05-09"}],"valuation":4600,"reg_price":12}
+  ]
+}
