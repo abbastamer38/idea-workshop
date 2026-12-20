@@ -892,8 +892,9 @@ const norm=s=>(s||'').toString().toLowerCase()
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>{const n=parseFloat(String(v==null?'':v).replace(/[^\d.-]/g,''));return isFinite(n)?n:0;};
 const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
-function fmt(n,cur){ n=Math.round(num(n)); return cur? n.toLocaleString('en-US')+' '+cur : n.toLocaleString('en-US'); }
-function fmt1(n){ return (Math.round(num(n)*10)/10).toLocaleString('en-US'); }
+function arN(v){return String(v).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});}
+function fmt(n,cur){ n=Math.round(num(n)); return cur? n.toLocaleString('ar-EG')+' '+cur : n.toLocaleString('ar-EG'); }
+function fmt1(n){ return (Math.round(num(n)*10)/10).toLocaleString('ar-EG'); }
 
 const STEP_TITLES=['المشاكل','الحل','الحصر','الخطة','التسليم'];
 const STEP_HINTS=['اختار مشكلة','اختار حل واحد','الصق القايمة','أرقام وخطة','عرض وتسليم'];
@@ -1895,7 +1896,7 @@ const TPL_LANDING = `<!doctype html>
 <script>
 var FEAT={{FEATURES_JSON}}, STEPS={{STEPS_JSON}};
 document.getElementById('feat').innerHTML=FEAT.map(function(f){ return '<div><b>'+f.t+'</b><div style="font-size:13.5px;color:#4a5578">'+f.d+'</div></div>'; }).join('');
-document.getElementById('steps').innerHTML=STEPS.map(function(s,i){ return '<div class="step"><div class="num">'+(i+1)+'</div><div><b>'+s.t+'</b><div style="font-size:13.5px;color:#4a5578">'+s.d+'</div></div></div>'; }).join('');
+document.getElementById('steps').innerHTML=STEPS.map(function(s,i){ return '<div class="step"><div class="num">'+('٠١٢٣٤٥٦٧٨٩'[i+1]||String(i+1))+'</div><div><b>'+s.t+'</b><div style="font-size:13.5px;color:#4a5578">'+s.d+'</div></div></div>'; }).join('');
 <\/script></body></html>`;
 
 /* ---------- ٥) سكريبت ريلز + تعليق صوتي + Shot list ---------- */
@@ -2039,7 +2040,7 @@ function buildFile(gen){
       {t:'من ٢٧ لـ ٣٠ ثانية',line:'ابعتلي «تجربة»',vo:'دعوة واضحة: ابعتلي كلمة تجربة على واتساب',shot:'لقطة للزر/الرسالة + الشعار'}
     ];
     return {name:'reels-'+slug(S.field)+'.html', html:fill(TPL_REELS,{COLOR:cfg.color||'#5b46e5',TITLE:'سكريبت ريلز — '+(S.field||''),
-      FIELD:esc(S.field||''), SOLUTION:esc(idea.name||''), DURATION:'30', ROWS_JSON:JSON.stringify(rows)})};
+      FIELD:esc(S.field||''), SOLUTION:esc(idea.name||''), DURATION:'٣٠', ROWS_JSON:JSON.stringify(rows)})};
   }
   // spec
   const a=ARCH[idea.arch]||ARCH.priceSheet;
@@ -2129,7 +2130,7 @@ function propDefaults(){
     client:'', area:'', you:'', price:(S.build||{}).price||0,
     days: a.rec? 7:5,
     got: (idea.name? '• '+idea.name+'\n':'')+'• '+deliv+'\n• تعديلين مجانيين\n• دعم شهر بعد التسليم',
-    terms:'50% مقدم و50% عند التسليم. التسليم خلال المدة المتفق عليها. التعديلات خارج اللي مكتوب بتتسعّر لوحدها.'
+    terms:'٥٠٪ مقدم و٥٠٪ عند التسليم. التسليم خلال المدة المتفق عليها. التعديلات خارج اللي مكتوب بتتسعّر لوحدها.'
   };
 }
 function propBody(){
@@ -2145,7 +2146,7 @@ function propBody(){
     <div class="prop-sec"><b>اللي هتاخده</b><div style="white-space:pre-wrap">${esc(d.got||'')}</div></div>
     <div class="prop-grid">
       <div><b>السعر</b><div class="prop-big">${fmt(d.price,cur)}</div></div>
-      <div><b>المدة</b><div class="prop-big">${esc(d.days)} يوم</div></div>
+      <div><b>المدة</b><div class="prop-big">${arN(esc(d.days))} يوم</div></div>
     </div>
     <div class="prop-sec"><b>الشروط</b><div style="white-space:pre-wrap">${esc(d.terms||'')}</div></div>
     <div class="prop-foot">${esc(d.you||'')}${d.you?' · ':''}جاهز نبدأ في أي وقت</div>
