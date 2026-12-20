@@ -282,7 +282,7 @@ td.num{font-weight:700}
     <div class="card" id="probCard" style="display:none">
       <div class="h"><div class="badge" style="background:var(--rose)">١</div><h2>المشاكل والأثر بالفلوس</h2></div>
       <p class="sub" id="probSub"></p>
-      <div class="note"><div><b>دي فرضيات تتحقق بالكلام مع أصحاب المجال، مش دراسة سوق.</b> الأرقام تقديرية للترتيب فقط. كل مشكلة معاها سؤال تسأله لـ ٥ أصحاب شغل حقيقيين: لو ٣ أكدوا، المشكلة حقيقية وتستاهل تشتغل عليها.</div></div>
+      <div class="note"><div><b>دي فرضيات تتحقق بالكلام مع أصحاب المجال، مش دراسة سوق.</b> الأرقام تقديرية للترتيب فقط. كل مشكلة معاها سؤال تسأله لخمسة أصحاب شغل حقيقيين: لو ٣ أكدوا، المشكلة حقيقية وتستاهل تشتغل عليها.</div></div>
       <div id="probList"></div>
       <div class="btns">
         <button class="btn ghost" id="btnRegenProblems">طلّع المشاكل تاني</button>
@@ -1388,7 +1388,7 @@ function renderBuildOut(){
         <thead><tr><th>لو كلمت</th><th>عملاء</th><th>إيراد</th><th>صافي</th></tr></thead>
         <tbody>${scen}</tbody>
       </table>
-      <p class="sub" style="margin-top:10px">${r.profit>=0?'بالأرقام دي الشغل مربح.':'بالأرقام دي الشغل مش مربح: قلّل ساعاتك أو ارفع السعر أو اختار حل أخف.'} ${r.clients<1?'<b>قايمتك صغيرة:</b> '+r.reachable+' صف مش كفاية لعميل واحد. الهدف الواقعي من ٥٠ لـ ١٠٠ صف لكل منطقة، والجدول فوق بيوريك الأرقام على أحجام أكبر.':''}</p>
+      <p class="sub" style="margin-top:10px">${r.profit>=0?'بالأرقام دي الشغل مربح.':'بالأرقام دي الشغل مش مربح: قلّل ساعاتك أو ارفع السعر أو اختار حل أخف.'} ${r.clients<1?'<b>قايمتك صغيرة:</b> '+r.reachable+' صف مش كفاية لعميل واحد. الهدف الواقعي من خمسين لـ ١٠٠ صف لكل منطقة، والجدول فوق بيوريك الأرقام على أحجام أكبر.':''}</p>
     </div>`;
   const th=$('#printHeadTitle'); if(th) th.textContent='خطة الفكرة ودراسة الجدوى';
   const ae=document.activeElement;
@@ -2130,7 +2130,7 @@ function propDefaults(){
     client:'', area:'', you:'', price:(S.build||{}).price||0,
     days: a.rec? 7:5,
     got: (idea.name? '• '+idea.name+'\n':'')+'• '+deliv+'\n• تعديلين مجانيين\n• دعم شهر بعد التسليم',
-    terms:'٥٠٪ مقدم و٥٠٪ عند التسليم. التسليم خلال المدة المتفق عليها. التعديلات خارج اللي مكتوب بتتسعّر لوحدها.'
+    terms:'نص المبلغ مقدم ونص عند التسليم. التسليم خلال المدة المتفق عليها. التعديلات خارج اللي مكتوب بتتسعّر لوحدها.'
   };
 }
 function propBody(){
