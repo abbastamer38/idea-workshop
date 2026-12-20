@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دومينات اليوم — بيع دومينات بالعربي</title>
+<meta name="description" content="أداة عربية لمشروع بيع الدومينات: دومينات اليوم، العملاء المحتملون، خطة البيع والشيت.">
+<meta name="theme-color" content="#4f46e5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="دومينات اليوم">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#141a2e; --ink-2:#4a5578; --muted:#7c86a8;
+  --bg:#f3f5ff; --card:#ffffff; --line:#e3e7f7;
+  --violet:#5b46e5; --violet-2:#8b5cf6;
+  --rose:#e5356f; --amber:#f59e0b; --emerald:#0ea36b;
+  --sky:#0d94d2; --fuchsia:#c026a6; --teal:#0f9f95;
+  --radius:18px; --shadow:0 10px 30px rgba(28,33,66,.10);
+  --shadow-sm:0 3px 10px rgba(28,33,66,.07);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Cairo',Tahoma,'Segoe UI',sans-serif;
+  background:
+    radial-gradient(1200px 500px at 100% -10%, #e5e0ff 0%, rgba(229,224,255,0) 60%),
+    radial-gradient(900px 400px at -10% 0%, #d8f5f0 0%, rgba(216,245,240,0) 55%),
+    var(--bg);
+  color:var(--ink); -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(40px + env(safe-area-inset-bottom));
+}
+.wrap{max-width:860px;margin:0 auto;padding:0 14px;position:relative;z-index:1}
+a{color:var(--violet)}
+button,input,select,textarea{font-family:inherit}
+
+/* header */
+.top{
+  background:linear-gradient(135deg,#5b46e5 0%,#7c4ddb 45%,#c026a6 100%);
+  color:#fff; padding:16px 0 14px;
+  border-radius:0 0 26px 26px;
+  box-shadow:0 12px 30px rgba(91,70,229,.28);
+  position:relative; overflow:hidden;
+}
+.top:after{pointer-events:none;content:"";position:absolute;inset:auto -40px -70px -40px;height:150px;
+  background:radial-gradient(circle at 30% 0%, rgba(255,255,255,.22), rgba(255,255,255,0) 60%)}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;
+  background:rgba(255,255,255,.18); font-size:21px; border:1px solid rgba(255,255,255,.35)}
+.brand h1{font-size:19px;margin:0;font-weight:800}
+.brand p{margin:2px 0 0;font-size:12px;opacity:.92}
+.save-pill{margin-inline-start:auto;font-size:11px;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.3);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.14);color:#fff;
+  border:1px solid rgba(255,255,255,.28);padding:7px 11px;border-radius:999px;font-size:12px;cursor:pointer;white-space:nowrap}
+.tab.on{background:#fff;color:var(--violet);font-weight:700;border-color:#fff}
+.tab .n{width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-size:11px;
+  background:rgba(255,255,255,.25)}
+.tab.on .n{background:#eee9ff;color:var(--violet)}
+
+/* common */
+.screen{display:none;padding-top:14px}
+.screen.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);padding:14px;margin:0 0 12px}
+.card h2{margin:0 0 4px;font-size:15.5px}
+.card .sub{color:var(--muted);font-size:12px;margin:0 0 10px;line-height:1.6}
+.banner{border-radius:14px;padding:10px 12px;font-size:12.5px;line-height:1.65;margin:0 0 12px;
+  border:1px solid #f6d58a;background:#fff8e6;color:#7a5200}
+.banner.ok{border-color:#b8e6cf;background:#effaf4;color:#0a6b46}
+.banner.info{border-color:#c9d4ff;background:#f0f3ff;color:#3a3f7a}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:0;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:700;cursor:pointer;
+  background:var(--violet);color:#fff;box-shadow:0 6px 16px rgba(91,70,229,.25)}
+.btn.ghost{background:#fff;color:var(--violet);border:1px solid #d9d3ff;box-shadow:none}
+.btn.dark{background:#141a2e;box-shadow:none}
+.btn.sm{padding:7px 10px;font-size:12px;border-radius:10px}
+.btn.wide{width:100%}
+.btn:active{transform:translateY(1px)}
+label.f{display:block;font-size:11.5px;color:var(--muted);margin:0 0 4px;font-weight:600}
+input[type=text],input[type=number],input[type=date],select,textarea{
+  width:100%;border:1px solid var(--line);background:#fbfbff;border-radius:11px;padding:9px 10px;
+  font-size:13px;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:#b9aefc;background:#fff}
+textarea{resize:vertical;line-height:1.7}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+@media(max-width:520px){.grid3{grid-template-columns:1fr 1fr}}
+.money{font-weight:700;color:var(--emerald);font-variant-numeric:tabular-nums}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+
+/* domain cards */
+.dcards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.dcards{grid-template-columns:1fr}}
+.dcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--shadow-sm);
+  display:flex;flex-direction:column;gap:8px}
+.dcard .dn{font-size:15px;font-weight:800;letter-spacing:-.2px;word-break:break-all}
+.dcard .dn i{font-style:normal;color:var(--violet)}
+.badges{display:flex;flex-wrap:wrap;gap:5px}
+.b{font-size:11px;padding:3px 8px;border-radius:999px;background:#f0f1fa;color:#4a5578;white-space:nowrap}
+.b.v{background:#efeaff;color:#5b46e5}
+.b.g{background:#e9f9f1;color:#0a6b46}
+.b.a{background:#fff4e2;color:#8a5a00}
+.b.r{background:#ffe9f1;color:#a51e4c}
+.kv{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--ink-2);padding:2px 0}
+.kv b{color:var(--ink)}
+.comps{font-size:11.5px;color:var(--muted);line-height:1.7;border-top:1px dashed var(--line);padding-top:6px}
+.comps span{color:var(--ink-2)}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:640px}
+th,td{padding:8px 9px;text-align:right;border-bottom:1px solid #eef0fa;vertical-align:top}
+th{background:#f7f8ff;color:#5a6488;font-weight:700;font-size:11.5px;white-space:nowrap;position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+td input,td select{padding:6px 8px;font-size:12px;border-radius:9px}
+td .del{background:#ffe9f1;color:#a51e4c;border:0;border-radius:9px;padding:5px 8px;font-size:11.5px;cursor:pointer}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.stat{flex:1 1 90px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:9px 10px;text-align:center}
+.stat b{display:block;font-size:17px}
+.stat span{font-size:11px;color:var(--muted)}
+.empty{text-align:center;color:var(--muted);font-size:12.5px;padding:22px 10px;line-height:1.8}
+.toast{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;max-width:88%;
+  background:#141a2e;color:#fff;font-size:12.5px;padding:9px 14px;border-radius:999px;opacity:0;
+  transform:translateY(10px);transition:.25s;pointer-events:none;z-index:99}
+.toast.on{opacity:1;transform:none}
+.hr{height:1px;background:var(--line);margin:12px 0}
+.note{font-size:11.5px;color:var(--muted);line-height:1.75}
+.msgbox{background:#fbfbff;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12.5px;
+  line-height:1.9;white-space:pre-wrap;color:var(--ink)}
+.mini{font-size:11px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg></div>
+      <div>
+        <h1>دومينات اليوم</h1>
+        <p>من دومين مسجّل لعميل بيدفع — بحث، تواصل، وشيت متابعة</p>
+      </div>
+      <div class="save-pill" id="savePill">بيتحفظ تلقائي</div>
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-s="s1"><span class="n">١</span> الدومينات</button>
+      <button class="tab" data-s="s2"><span class="n">٢</span> العملاء</button>
+      <button class="tab" data-s="s3"><span class="n">٣</span> الخطة والشيت</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ===== SCREEN 1 ===== -->
+  <section class="screen on" id="s1">
+    <div id="srcBanner"></div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <div>
+          <h2>فلترة الدومينات</h2>
+          <p class="sub" id="countLine">—</p>
+        </div>
+        <button class="btn ghost sm" id="refreshBtn">⟳ حدّث</button>
+      </div>
+      <div class="grid2" style="margin-bottom:8px">
+        <div><label class="f">بحث بالاسم</label><input type="text" id="q" placeholder="bright…"></div>
+        <div><label class="f">النيتش</label><select id="fNiche"><option value="">كل النيتشات</option></select></div>
+      </div>
+      <div class="grid3" style="margin-bottom:8px">
+        <div><label class="f">الولاية</label><select id="fState"><option value="">كل الولايات</option></select></div>
+        <div><label class="f">أقصى تقييم ($)</label><input type="number" id="fPrice" placeholder="10000" min="0" step="100"></div>
+        <div><label class="f">طول الاسم</label><select id="fLen">
+          <option value="">أي طول</option><option value="s">قصير (٨ حروف أو أقل)</option>
+          <option value="m">متوسط (٩–١٤)</option><option value="l">طويل (١٥+)</option>
+        </select></div>
+      </div>
+      <div class="row">
+        <button class="btn ghost sm" id="resetF">مسح الفلاتر</button>
+        <button class="btn ghost sm" id="viewToggle">اعرض كجدول</button>
+      </div>
+    </div>
+
+    <div id="domCards" class="dcards"></div>
+    <div id="domTable" style="display:none"></div>
+
+    <div class="card">
+      <h2>ملف البيانات اليومي</h2>
+      <p class="note">الأداة بتقرا <span class="mono">domains/YYYY-MM-DD.json</span> (تاريخ النهاردة) ولو مش موجود تقرا <span class="mono">domains/latest.json</span>، ولو الاتنين مش موجودين بتشتغل على النموذج الجوّه. مفيش أي API مدفوع ولا سكرابر — الملف بينزل بإيدك في المستودع.</p>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN 2 ===== -->
+  <section class="screen" id="s2">
+    <div class="card">
+      <h2>العملاء المحتملون</h2>
+      <p class="sub">اختار الدومين، افتح بحث Maps، الزق النتايج، والأداة تنضّفها لجدول.</p>
+      <label class="f">الدومين</label>
+      <select id="pDomain"></select>
+      <div class="row" style="margin-top:10px">
+        <a class="btn dark" id="mapsBtn" href="#" target="_blank" rel="noopener">افتح بحث Google Maps ↗</a>
+        <button class="btn ghost sm" id="copyQ">نسخ كلمة البحث</button>
+      </div>
+      <p class="note" style="margin:8px 0 0" id="mapsQ"></p>
+    </div>
+
+    <div class="card">
+      <h2>الزق نتايج البحث</h2>
+      <p class="sub">من Google Maps: اختار النتايج ← انسخ ← الزق هنا. كل نشاط في سطر أو في بلوك منفصل. الأداة تطلع الاسم والتليفون والعنوان والموقع.</p>
+      <textarea id="pasteBox" dir="auto" rows="6" placeholder="Austin Dental Studio&#10;(512) 555-0134&#10;1200 W 6th St, Austin, TX 78703&#10;austindentalstudio.com"></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="parseBtn">نضّف الأسماء</button>
+        <button class="btn ghost sm" id="clearPaste">فضّي الخانة</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>الإيميلات</h2>
+      <p class="sub">مفيش جمع إيميلات آلي من Maps. الإيميل يدوي: اكتبه في الجدول، أو الزق قائمة إيميلات (سطر لكل إيميل) والأداة توزّعها بالترتيب على اللي ناقصه.</p>
+      <textarea id="emailBox" dir="auto" rows="3" placeholder="info@example.com&#10;owner@example.com"></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="assignBtn">وزّع الإيميلات</button>
+        <button class="btn ghost sm" id="exportP">تنزيل CSV</button>
+      </div>
+    </div>
+
+    <div class="stats" id="pStats"></div>
+    <div id="pTable"></div>
+  </section>
+
+  <!-- ===== SCREEN 3 ===== -->
+  <section class="screen" id="s3">
+    <div class="card">
+      <h2>خطة البيع — ٥ مراحل</h2>
+      <p class="sub">السعر والهدف بيتعدّلوا ويتحفظوا. السعر الافتراضي مبني على التقييم التقديري للدومين.</p>
+      <label class="f">الدومين</label>
+      <select id="planDomain"></select>
+      <div id="planTable" style="margin-top:10px"></div>
+    </div>
+
+    <div class="card">
+      <h2>رسالة أول تواصل</h2>
+      <p class="sub">القوالب بتتعدّل وتتحفظ. اختار عميل عشان الأداة تحط اسمه والدومين والسعر.</p>
+      <label class="f">العميل</label>
+      <select id="msgProspect"></select>
+      <div class="grid2" style="margin-top:8px">
+        <div><label class="f">سعر العرض ($)</label><input type="number" id="msgPrice" min="0" step="50"></div>
+        <div><label class="f">اسم المرسل</label><input type="text" id="msgFrom" placeholder="اسمك"></div>
+      </div>
+      <div class="hr"></div>
+      <label class="f">قالب عربي</label>
+      <textarea id="tplAr" rows="7"></textarea>
+      <div class="row" style="margin:6px 0 12px"><button class="btn ghost sm" data-copy="ar">نسخ العربي</button></div>
+      <div class="msgbox" id="prevAr" dir="rtl"></div>
+      <div class="hr"></div>
+      <label class="f">English template</label>
+      <textarea id="tplEn" rows="7" dir="ltr" style="text-align:left"></textarea>
+      <div class="row" style="margin:6px 0 12px"><button class="btn ghost sm" data-copy="en">Copy English</button></div>
+      <div class="msgbox" id="prevEn" dir="ltr" style="text-align:left"></div>
+    </div>
+
+    <div class="card">
+      <h2>رسالة متابعة</h2>
+      <p class="sub">بعد ٣–٤ أيام من غير رد.</p>
+      <label class="f">قالب عربي</label>
+      <textarea id="fuAr" rows="5"></textarea>
+      <div class="row" style="margin:6px 0 12px"><button class="btn ghost sm" data-copy="fuar">نسخ العربي</button></div>
+      <div class="msgbox" id="prevFuAr"></div>
+      <div class="hr"></div>
+      <label class="f">English follow-up</label>
+      <textarea id="fuEn" rows="5" dir="ltr" style="text-align:left"></textarea>
+      <div class="row" style="margin:6px 0 12px"><button class="btn ghost sm" data-copy="fuen">Copy English</button></div>
+      <div class="msgbox" id="prevFuEn" dir="ltr" style="text-align:left"></div>
+    </div>
+
+    <div class="card">
+      <h2>شيت المتابعة</h2>
+      <p class="sub">كل العملاء في كل الدومينات: اتبعت / رد / مفيش رد + تاريخ + ملاحظة. تصدير CSV يفتح في Excel وGoogle Sheets.</p>
+      <div class="row" style="margin-bottom:10px">
+        <button class="btn ghost sm" id="exportSheet">تنزيل شيت CSV</button>
+        <button class="btn ghost sm" id="exportAll">تنزيل كل البيانات (JSON)</button>
+      </div>
+      <div id="sheetTable"></div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ data ============ */
+const SAMPLE = {"generated_at": "2026-12-20", "sample": true, "note": "نموذج تجريبي — ١٢ دومين وهمي عشان الأداة تشتغل من أول يوم. لما ملف اليوم domains/YYYY-MM-DD.json ينزل في المستودع، الأداة تقراه بدل النموذج.", "domains": [{"name": "brighttoothdental", "tld": ".com", "first_registered": "2011-05-14", "extensions_registered": 4, "niche_en": "Dental clinic", "niche_ar": "عيادة أسنان", "city": "Austin", "state": "TX", "comps": [{"name": "austindentalcare.com", "price": 3400, "date": "2025-02-11"}, {"name": "familytooth.com", "price": 2750, "date": "2024-11-03"}], "valuation": 4200, "reg_price": 12}, {"name": "fastflowplumbing", "tld": ".com", "first_registered": "2009-08-02", "extensions_registered": 6, "niche_en": "Plumbing", "niche_ar": "سباكة", "city": "Phoenix", "state": "AZ", "comps": [{"name": "phxplumber.com", "price": 5100, "date": "2025-06-20"}, {"name": "pipefixpro.com", "price": 3900, "date": "2024-09-14"}], "valuation": 5800, "reg_price": 12}, {"name": "roofshieldpro", "tld": ".com", "first_registered": "2016-01-19", "extensions_registered": 2, "niche_en": "Roofing", "niche_ar": "أسطح", "city": "Tampa", "state": "FL", "comps": [{"name": "tamparoofing.com", "price": 6200, "date": "2025-04-02"}], "valuation": 4900, "reg_price": 11}, {"name": "greenleafyards", "tld": ".com", "first_registered": "2013-03-27", "extensions_registered": 3, "niche_en": "Landscaping", "niche_ar": "تنسيق حدائق", "city": "Charlotte", "state": "NC", "comps": [{"name": "charlottelawn.com", "price": 2100, "date": "2025-01-08"}], "valuation": 2600, "reg_price": 12}, {"name": "autofixgarage", "tld": ".com", "first_registered": "2007-11-11", "extensions_registered": 5, "niche_en": "Auto repair", "niche_ar": "صيانة سيارات", "city": "Denver", "state": "CO", "comps": [{"name": "denverautoshop.com", "price": 4700, "date": "2024-12-19"}, {"name": "carfixdenver.com", "price": 3100, "date": "2024-07-30"}], "valuation": 5200, "reg_price": 12}, {"name": "calmspamedspa", "tld": ".com", "first_registered": "2018-06-05", "extensions_registered": 2, "niche_en": "Med spa", "niche_ar": "سبا طبي", "city": "Scottsdale", "state": "AZ", "comps": [{"name": "scottsdalespa.com", "price": 2900, "date": "2025-05-22"}], "valuation": 3300, "reg_price": 11}, {"name": "moveeasyrelo", "tld": ".com", "first_registered": "2015-09-30", "extensions_registered": 3, "niche_en": "Moving company", "niche_ar": "شركة نقل", "city": "Nashville", "state": "TN", "comps": [{"name": "nashvillemovers.com", "price": 3800, "date": "2025-03-15"}], "valuation": 3100, "reg_price": 12}, {"name": "sparkwizelectric", "tld": ".com", "first_registered": "2019-02-14", "extensions_registered": 1, "niche_en": "Electrician", "niche_ar": "كهرباء", "city": "Columbus", "state": "OH", "comps": [{"name": "columbuselectric.com", "price": 2400, "date": "2025-07-04"}], "valuation": 1900, "reg_price": 10}, {"name": "pestguardhome", "tld": ".com", "first_registered": "2012-04-08", "extensions_registered": 4, "niche_en": "Pest control", "niche_ar": "مكافحة حشرات", "city": "Houston", "state": "TX", "comps": [{"name": "houstonpest.com", "price": 4400, "date": "2025-02-27"}], "valuation": 3900, "reg_price": 12}, {"name": "glowhairsalon", "tld": ".com", "first_registered": "2014-10-21", "extensions_registered": 2, "niche_en": "Hair salon", "niche_ar": "صالون شعر", "city": "Seattle", "state": "WA", "comps": [{"name": "seattlesalon.com", "price": 2200, "date": "2024-10-05"}], "valuation": 2500, "reg_price": 11}, {"name": "legaleasefirm", "tld": ".com", "first_registered": "2008-07-17", "extensions_registered": 5, "niche_en": "Law firm", "niche_ar": "مكتب محاماة", "city": "Atlanta", "state": "GA", "comps": [{"name": "atlantalaw.com", "price": 8900, "date": "2025-08-12"}, {"name": "georgialawfirm.com", "price": 6400, "date": "2024-06-01"}], "valuation": 9200, "reg_price": 12}, {"name": "coolairhvac", "tld": ".com", "first_registered": "2010-12-03", "extensions_registered": 4, "niche_en": "HVAC", "niche_ar": "تكييف وتبريد", "city": "Las Vegas", "state": "NV", "comps": [{"name": "vegashvac.com", "price": 4100, "date": "2025-05-09"}], "valuation": 4600, "reg_price": 12}]};
+
+const LS='dw_v1';
+const US_STATES={AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming'};
+
+let DATA=null, SRC='', VIEW='cards';
+let state={prospects:{},plan:{},tpl:{},ui:{}};
+
+function loadState(){
+  try{const s=JSON.parse(localStorage.getItem(LS)||'{}'); state=Object.assign({prospects:{},plan:{},tpl:{},ui:{}},s);}catch(e){}
+}
+function save(){
+  try{localStorage.setItem(LS,JSON.stringify(state)); flashSaved();}catch(e){toast('مقدرتش أحفظ في المتصفح');}
+}
+let saveT=null;
+function flashSaved(){
+  const p=document.getElementById('savePill');
+  p.textContent='اتحفظ ✓';
+  clearTimeout(saveT);
+  saveT=setTimeout(()=>{p.textContent='بيتحفظ تلقائي';},1400);
+}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');
+  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200);}
+
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'<span dir="ltr" class="money">$'+(Number(n)||0).toLocaleString('en-US')+'</span>';
+const key=d=>d.name+d.tld;
+
+/* ============ load day file ============ */
+function todayISO(){
+  const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  const o={};p.forEach(x=>o[x.type]=x.value);
+  return o.year+'-'+o.month+'-'+o.day;
+}
+async function loadDay(){
+  const day=todayISO();
+  const tries=['./'+day+'.json','./latest.json','./sample.json'];
+  for(const u of tries){
+    try{
+      const r=await fetch(u,{cache:'no-store'});
+      if(!r.ok) continue;
+      const j=await r.json();
+      if(!j||!Array.isArray(j.domains)||!j.domains.length) continue;
+      DATA=j; SRC=u; return;
+    }catch(e){}
+  }
+  DATA=SAMPLE; SRC='embedded';
+}
+function srcBanner(){
+  const b=document.getElementById('srcBanner');
+  const day=todayISO();
+  if(SRC==='embedded'||SRC==='./sample.json'){
+    b.innerHTML='<div class="banner">⚠️ شغّالة على <b>نموذج تجريبي</b> (١٢ دومين وهمي) — ملف اليوم <span class="mono">domains/'+day+'.json</span> لسه ما نزلش في المستودع. أول ما ينزل، دوس «حدّث».</div>';
+  }else{
+    b.innerHTML='<div class="banner ok">✓ قريت <span class="mono">'+esc(SRC.replace('./','domains/'))+'</span> — '+DATA.domains.length+' دومين'+(DATA.generated_at?' · تاريخ الملف '+esc(DATA.generated_at):'')+'</div>';
+  }
+}
+
+/* ============ screen 1 ============ */
+function niches(){return [...new Set(DATA.domains.map(d=>d.niche_ar).filter(Boolean))];}
+function states(){return [...new Set(DATA.domains.map(d=>d.state).filter(Boolean))].sort();}
+
+function fillFilters(){
+  const n=document.getElementById('fNiche'), s=document.getElementById('fState');
+  n.innerHTML='<option value="">كل النيتشات</option>'+niches().map(x=>'<option>'+esc(x)+'</option>').join('');
+  s.innerHTML='<option value="">كل الولايات</option>'+states().map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');
+}
+function filtered(){
+  const q=(document.getElementById('q').value||'').trim().toLowerCase();
+  const ni=document.getElementById('fNiche').value;
+  const st=document.getElementById('fState').value;
+  const pr=parseFloat(document.getElementById('fPrice').value);
+  const ln=document.getElementById('fLen').value;
+  return DATA.domains.filter(d=>{
+    if(q && !(d.name+d.tld).toLowerCase().includes(q) && !(d.niche_ar||'').includes(q) && !(d.niche_en||'').toLowerCase().includes(q)) return false;
+    if(ni && d.niche_ar!==ni) return false;
+    if(st && d.state!==st) return false;
+    if(!isNaN(pr) && (Number(d.valuation)||0)>pr) return false;
+    const L=(d.name||'').length;
+    if(ln==='s'&&L>8) return false;
+    if(ln==='m'&&(L<9||L>14)) return false;
+    if(ln==='l'&&L<15) return false;
+    return true;
+  });
+}
+function compLine(d){
+  const c=(d.comps||[]).slice(0,3);
+  if(!c.length) return '';
+  return '<div class="comps"><b style="color:#4a5578">مبيعات مشابهة:</b><br>'+c.map(x=>'<span dir="ltr" style="display:inline-block">'+esc(x.name)+' — $'+Number(x.price||0).toLocaleString('en-US')+'</span> <span class="mini">('+esc(x.date||'')+')</span>').join('<br>')+'</div>';
+}
+function renderCards(){
+  const list=filtered();
+  document.getElementById('countLine').textContent=list.length+' دومين من '+DATA.domains.length;
+  const box=document.getElementById('domCards');
+  if(!list.length){box.innerHTML='<div class="empty">مفيش دومين مطابق للفلاتر دي.</div>';document.getElementById('domTable').innerHTML='';return;}
+  box.innerHTML=list.map(d=>{
+    const k=key(d);
+    return '<div class="dcard">'
+      +'<div class="dn" dir="ltr" style="text-align:right">'+esc(d.name)+'<i>'+esc(d.tld)+'</i></div>'
+      +'<div class="badges"><span class="b v">'+esc(d.niche_ar||d.niche_en||'—')+'</span>'
+      +'<span class="b">'+esc(d.city||'')+(d.state?' · '+esc(d.state):'')+'</span>'
+      +(d.first_registered?'<span class="b a">مسجّل من '+esc(String(d.first_registered).slice(0,4))+'</span>':'')
+      +'<span class="b">'+esc(d.extensions_registered||0)+' امتداد</span></div>'
+      +'<div class="kv"><span>تقييم تقديري</span><b>'+money(d.valuation)+'</b></div>'
+      +'<div class="kv"><span>سعر التسجيل</span><b dir="ltr">$'+Number(d.reg_price||0).toFixed(0)+'/سنة</b></div>'
+      +compLine(d)
+      +'<div class="row" style="margin-top:auto">'
+      +'<button class="btn sm" data-pros="'+esc(k)+'">العملاء المحتملون →</button>'
+      +'<button class="btn ghost sm" data-copy="'+esc(k)+'" data-copyname="1">نسخ الاسم</button></div>'
+      +'</div>';
+  }).join('');
+  document.getElementById('domTable').innerHTML=tableHTML(list);
+  box.style.display=VIEW==='cards'?'grid':'none';
+  document.getElementById('domTable').style.display=VIEW==='cards'?'none':'block';
+}
+function tableHTML(list){
+  return '<div class="tbl-wrap"><table><thead><tr><th>الدومين</th><th>النيتش</th><th>المدينة</th><th>أول تسجيل</th><th>امتدادات</th><th>تقييم</th><th>تسجيل/سنة</th><th></th></tr></thead><tbody>'
+    +list.map(d=>'<tr><td class="mono" dir="ltr">'+esc(d.name)+esc(d.tld)+'</td><td>'+esc(d.niche_ar||'')+'</td>'
+      +'<td>'+esc(d.city||'')+' '+esc(d.state||'')+'</td><td dir="ltr">'+esc(d.first_registered||'')+'</td>'
+      +'<td>'+esc(d.extensions_registered||0)+'</td><td>'+money(d.valuation)+'</td>'
+      +'<td dir="ltr">$'+Number(d.reg_price||0).toFixed(0)+'</td>'
+      +'<td><button class="btn sm" data-pros="'+esc(key(d))+'">العملاء</button></td></tr>').join('')
+    +'</tbody></table></div>';
+}
+
+/* ============ screen 2: prospects ============ */
+function domainByKey(k){return DATA.domains.find(d=>key(d)===k);}
+function fillDomainSelects(){
+  const opts=DATA.domains.map(d=>'<option value="'+esc(key(d))+'">'+esc(d.name)+esc(d.tld)+' — '+esc(d.niche_ar||'')+' ('+esc(d.city||'')+')</option>').join('');
+  ['pDomain','planDomain'].forEach(id=>{
+    const el=document.getElementById(id), cur=state.ui[id]||'';
+    el.innerHTML=opts;
+    if(cur && DATA.domains.some(d=>key(d)===cur)) el.value=cur;
+  });
+}
+function prospectsOf(k){ state.prospects[k]=state.prospects[k]||[]; return state.prospects[k]; }
+function statusOf(p){
+  if(p.st==='sent') return {t:'اتواصلت',c:'a'};
+  if(p.st==='replied') return {t:'رد',c:'g'};
+  if(p.st==='noreply') return {t:'مفيش رد',c:'r'};
+  return p.email?{t:'جاهز',c:'g'}:{t:'محتاج إيميل',c:'r'};
+}
+function renderProspects(){
+  const k=document.getElementById('pDomain').value;
+  state.ui.pDomain=k;
+  const d=domainByKey(k);
+  const q=(d?(d.niche_en||'')+' ':'')+(d?(d.city||'')+' ':'')+(d?d.state:'');
+  const url='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q.trim());
+  document.getElementById('mapsBtn').href=url;
+  document.getElementById('mapsQ').innerHTML='كلمة البحث: <span dir="ltr" class="mono">'+esc(q.trim())+'</span>';
+  document.getElementById('copyQ').dataset.q=q.trim();
+
+  const list=prospectsOf(k);
+  const counts={ready:0,need:0,sent:0,replied:0,noreply:0};
+  list.forEach(p=>{const s=statusOf(p); if(s.t==='جاهز')counts.ready++; else if(s.t==='محتاج إيميل')counts.need++; else if(s.t==='اتواصلت')counts.sent++; else if(s.t==='رد')counts.replied++; else counts.noreply++;});
+  document.getElementById('pStats').innerHTML=
+    '<div class="stat"><b>'+list.length+'</b><span>الإجمالي</span></div>'
+    +'<div class="stat"><b style="color:#0a6b46">'+counts.ready+'</b><span>جاهز</span></div>'
+    +'<div class="stat"><b style="color:#a51e4c">'+counts.need+'</b><span>محتاج إيميل</span></div>'
+    +'<div class="stat"><b style="color:#8a5a00">'+counts.sent+'</b><span>اتواصلت</span></div>'
+    +'<div class="stat"><b style="color:#0a6b46">'+counts.replied+'</b><span>رد</span></div>';
+
+  const box=document.getElementById('pTable');
+  if(!list.length){
+    box.innerHTML='<div class="card"><div class="empty">مفيش عملاء للدومين ده لسه.<br>افتح بحث Maps والزق النتايج فوق.</div></div>';
+    renderSheet(); return;
+  }
+  box.innerHTML='<div class="tbl-wrap"><table style="min-width:800px"><thead><tr><th>#</th><th>اسم النشاط</th><th>التليفون</th><th>العنوان</th><th>الموقع</th><th>الإيميل</th><th>الحالة</th><th></th></tr></thead><tbody>'
+    +list.map((p,i)=>{
+      const s=statusOf(p);
+      return '<tr>'
+        +'<td>'+(i+1)+'</td>'
+        +'<td><input type="text" value="'+esc(p.name)+'" data-f="name" data-i="'+i+'" style="min-width:130px"></td>'
+        +'<td dir="ltr" class="mono" style="white-space:nowrap">'+esc(p.phone||'—')+'</td>'
+        +'<td dir="ltr" style="text-align:left;white-space:nowrap">'+esc(p.addr||'—')+'</td>'
+        +'<td dir="ltr" class="mono" style="max-width:150px;overflow:hidden;text-overflow:ellipsis">'+(p.site?'<a href="'+esc(p.siteHref||('https://'+p.site))+'" target="_blank" rel="noopener">'+esc(p.site)+'</a>':'—')+'</td>'
+        +'<td><input type="text" dir="ltr" value="'+esc(p.email||'')+'" data-f="email" data-i="'+i+'" placeholder="—" style="min-width:150px"></td>'
+        +'<td><span class="b '+s.c+'">'+s.t+'</span><br><select data-f="st" data-i="'+i+'" style="margin-top:4px;min-width:96px">'
+          +['<option value="">تلقائي</option>','<option value="sent"'+(p.st==='sent'?' selected':'')+'>اتواصلت</option>','<option value="replied"'+(p.st==='replied'?' selected':'')+'>رد</option>','<option value="noreply"'+(p.st==='noreply'?' selected':'')+'>مفيش رد</option>'].join('')
+        +'</select></td>'
+        +'<td><button class="del" data-del="'+i+'">حذف</button></td>'
+        +'</tr>';
+    }).join('')+'</tbody></table></div>'
+    +'<p class="note" style="margin:8px 0 0">مفيش جمع إيميلات آلي من Maps — كل إيميل مكتوب أو ملزوق بإيدك.</p>';
+  renderSheet();
+}
+
+/* --- parse pasted maps results --- */
+const PHONE=/(\+?1[\s.\-]?)?\(?([2-9]\d{2})\)?[\s.\-]?(\d{3})[\s.\-]?(\d{4})\b/;
+const SITE=/((https?:\/\/)?(www\.)?[a-z0-9][a-z0-9\-]{1,60}\.(com|net|org|io|co|us|biz|info|shop|site|online|app|dev|ai)(\/[^\s]*)?)/i;
+const ADDR=/\b(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY)\b\s*\d{5}/;
+
+function cleanName(s){
+  return s.replace(/^\s*[\d.]+\s*[).]?\s*/,'')          // leading numbering
+          .replace(/[★☆⭐]/g,'')
+          .replace(/\b\d([.,]\d)?\s*\(\s*\d+\s*\)/g,'')  // 4.8(120)
+          .replace(/\s*·\s*.*$/,'')                      // "name · category"
+          .replace(/\s{2,}/g,' ').trim();
+}
+function parseBlocks(text){
+  const raw=text.replace(/\r/g,'').trim();
+  if(!raw) return [];
+  let blocks=raw.split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean);
+  if(blocks.length<=1){
+    const lines=raw.split('\n').map(l=>l.trim()).filter(Boolean);
+    // group: a line that is not phone/site/addr starts a new record
+    blocks=[];let cur=[];
+    lines.forEach(l=>{
+      const isMeta=PHONE.test(l)||SITE.test(l)||ADDR.test(l)||/^\+?[\d\s().\-]{7,}$/.test(l);
+      if(!isMeta && cur.length && (cur.some(x=>PHONE.test(x))||cur.length>=4)){blocks.push(cur.join('\n'));cur=[];}
+      cur.push(l);
+    });
+    if(cur.length) blocks.push(cur.join('\n'));
+  }
+  return blocks;
+}
+function parseOne(block){
+  const lines=block.split('\n').map(l=>l.trim()).filter(Boolean);
+  let phone='',addr='',site='',siteHref='',name='';
+  // single line with tabs / commas
+  if(lines.length===1 && (lines[0].includes('\t')||(lines[0].match(/,/g)||[]).length>=2)){
+    const parts=lines[0].split(/\t|,/).map(s=>s.trim()).filter(Boolean);
+    parts.forEach(p=>{
+      if(!phone&&PHONE.test(p)&&p.replace(/\D/g,'').length>=10) phone=p;
+      else if(!addr&&ADDR.test(p)) addr=p;
+      else if(!site&&SITE.test(p)) {site=p.replace(/^https?:\/\//,'');siteHref=/^https?:/.test(p)?p:'https://'+site;}
+      else if(!name&&!PHONE.test(p)) name=cleanName(p);
+    });
+  }else{
+    lines.forEach(l=>{
+      if(!phone){
+        const m=l.match(PHONE);
+        if(m && l.replace(/\D/g,'').length>=10 && l.replace(/\D/g,'').length<=15){phone=m[0].trim(); if(l.replace(m[0],'').replace(/[\s,·-]/g,'').length<2) return;}
+      }
+      if(!addr&&ADDR.test(l)) {addr=l;return;}
+      if(!site&&SITE.test(l)&&!/@/.test(l)){
+        const m=l.match(SITE); site=m[0].replace(/^https?:\/\//,'').replace(/\/$/,'');
+        siteHref=/^https?:/.test(m[0])?m[0]:'https://'+site; return;
+      }
+      if(!name){const c=cleanName(l); if(c&&!PHONE.test(c)&&!ADDR.test(c)) name=c;}
+    });
+  }
+  if(!name) name=cleanName(lines[0]||'');
+  return {name:name||'(بدون اسم)',phone,addr,site,siteHref,email:'',st:'',note:'',date:''};
+}
+function parsePaste(){
+  const k=document.getElementById('pDomain').value;
+  const txt=document.getElementById('pasteBox').value;
+  const blocks=parseBlocks(txt);
+  if(!blocks.length){toast('الخانة فاضية');return;}
+  const list=prospectsOf(k);
+  const seen=new Set(list.map(p=>(p.name||'').toLowerCase()));
+  let added=0;
+  blocks.forEach(b=>{
+    const p=parseOne(b);
+    if(!p.name||p.name==='(بدون اسم)') return;
+    const kk=p.name.toLowerCase();
+    if(seen.has(kk)) return;
+    seen.add(kk); list.push(p); added++;
+  });
+  save(); renderProspects();
+  toast('اتضاف '+added+' عميل'+(added<blocks.length?' ('+(blocks.length-added)+' مكرر/مرفوض)':''));
+  document.getElementById('pasteBox').value='';
+}
+function assignEmails(){
+  const k=document.getElementById('pDomain').value;
+  const emails=(document.getElementById('emailBox').value||'').split(/[\s,;]+/).map(s=>s.trim()).filter(s=>/@/.test(s));
+  if(!emails.length){toast('مفيش إيميلات في الخانة');return;}
+  const list=prospectsOf(k);
+  let j=0,used=0;
+  list.forEach(p=>{ if(!p.email && j<emails.length){p.email=emails[j++];used++;} });
+  save(); renderProspects();
+  toast('اتوزّع '+used+' إيميل'+(j<emails.length?' — '+(emails.length-j)+' زيادة':''));
+  document.getElementById('emailBox').value='';
+}
+
+/* ============ screen 3: plan + messages + sheet ============ */
+function defaultPlan(d){
+  const v=Number(d&&d.valuation)||2000;
+  return [
+    {name:'١. تجهيز الصفحة',price:0,target:'صفحة تعريف بالدومين + ٣ أسطر عن النيتش'},
+    {name:'٢. قائمة ٥٠ عميل',price:0,target:'٥٠ نشاط من Maps في المدينة'},
+    {name:'٣. أول تواصل',price:v,target:'١٠ رسائل → من ٢ لـ ٣ ردود'},
+    {name:'٤. عرض رسمي',price:Math.round(v*1.15/50)*50,target:'عرض مكتوب + مكالمة'},
+    {name:'٥. إغلاق/تقسيط',price:Math.round(v*1.3/50)*50,target:'دفعة أولى ٥٠٪ أو ٣ دفعات'}
+  ];
+}
+function planOf(k){const d=domainByKey(k); if(!state.plan[k]) state.plan[k]=defaultPlan(d); return state.plan[k];}
+function renderPlan(){
+  const k=document.getElementById('planDomain').value;
+  state.ui.planDomain=k;
+  const p=planOf(k);
+  document.getElementById('planTable').innerHTML=p.map((r,i)=>'<div style="border:1px solid var(--line);border-radius:13px;padding:10px;margin-bottom:8px;background:#fbfbff">'
+      +'<div style="font-weight:800;font-size:13px;margin-bottom:6px">'+esc(r.name)+'</div>'
+      +'<div class="grid2">'
+      +'<div><label class="f">السعر ($)</label><input type="number" min="0" step="50" value="'+Number(r.price||0)+'" data-pf="price" data-i="'+i+'"></div>'
+      +'<div><label class="f">الهدف</label><textarea rows="2" data-pf="target" data-i="'+i+'">'+esc(r.target)+'</textarea></div>'
+      +'</div></div>').join('')
+    +'<p class="note" style="margin:8px 0 0">إجمالي المسار: '+money(p.reduce((s,r)=>s+(Number(r.price)||0),0))+' — لو العميل دفع أعلى مرحلة، الباقي بيبقى ربح صافي.</p>';
+  fillMsgProspects();
+  renderSheet();
+}
+const TPL_AR_DEFAULT='السلام عليكم {business}،\nأنا {from}. عندي الدومين {domain} — اسم قصير وواضح في مجال {niche}، ومناسب إنه يبقى عنوان موقعك الرسمي بدل الاسم الطويل اللي عندك دلوقتي.\nالدومين مسجّل من سنين، والامتداد الرئيسي متاح لك بسعر {price} ودفعة واحدة.\nولو تحب أعملك معاه صفحة بسيطة عليها اسم نشاطك، قوللي وأنا أظبطها في يوم.\nتحياتي.';
+const TPL_EN_DEFAULT='Hi {business},\nI am {from}. I own {domain} — a short, exact-match name for {niche} in {city}.\nIt could replace the long domain you are using now and be the official address for your business.\nThe price is {price}, and I can set up a simple landing page with your business name on it if you want.\nLet me know if you would like to see it.\nThanks.';
+const FU_AR_DEFAULT='السلام عليكم {business}،\nمتابعة بسيطة على رسالتي عن الدومين {domain}.\nلو مش مناسب دلوقتي مفيش مشكلة خالص — ولو تحب أبعتهولك بسعر أقل شوية قوللي.\nشكرًا على وقتك.';
+const FU_EN_DEFAULT='Hi {business},\nJust following up on my note about {domain}.\nIf now is not the right time, no problem at all — and if you would like, I can send you a better price.\nThanks for your time.';
+
+function tpl(key,def){ if(!state.tpl[key]) state.tpl[key]=def; return state.tpl[key]; }
+function fillMsgProspects(){
+  const k=document.getElementById('planDomain').value;
+  const list=prospectsOf(k);
+  const sel=document.getElementById('msgProspect');
+  const cur=sel.value;
+  sel.innerHTML=list.length?list.map((p,i)=>'<option value="'+i+'">'+esc(p.name)+(p.email?' — '+esc(p.email):'')+'</option>').join('')
+    :'<option value="">— مفيش عملاء للدومين ده —</option>';
+  if(cur && list[cur]) sel.value=cur;
+  fillMsg();
+}
+function msgVars(){
+  const k=document.getElementById('planDomain').value;
+  const d=domainByKey(k)||{};
+  const list=prospectsOf(k);
+  const idx=parseInt(document.getElementById('msgProspect').value||'-1',10);
+  const p=list[idx]||{name:'{business}'};
+  const plan=planOf(k);
+  const price=document.getElementById('msgPrice').value||(plan[2]&&plan[2].price)||d.valuation||0;
+  return {
+    business:p.name||'{business}',
+    domain:(d.name||'')+(d.tld||''),
+    niche:d.niche_ar||'',
+    city:(d.city||'')+(d.state?'، '+d.state:''),
+    price:'$'+Number(price).toLocaleString('en-US'),
+    from:document.getElementById('msgFrom').value||'[اسمك]'
+  };
+}
+function fill(t,v){return String(t).replace(/\{business\}/g,v.business).replace(/\{domain\}/g,v.domain)
+  .replace(/\{niche\}/g,v.niche).replace(/\{city\}/g,v.city).replace(/\{price\}/g,v.price).replace(/\{from\}/g,v.from);}
+function fillMsg(){
+  const v=msgVars();
+  const ar=fill(tpl('ar',TPL_AR_DEFAULT),v), en=fill(tpl('en',TPL_EN_DEFAULT),v);
+  const fa=fill(tpl('fuar',FU_AR_DEFAULT),v), fe=fill(tpl('fuen',FU_EN_DEFAULT),v);
+  document.getElementById('prevAr').textContent=ar;
+  document.getElementById('prevEn').textContent=en;
+  document.getElementById('prevFuAr').textContent=fa;
+  document.getElementById('prevFuEn').textContent=fe;
+  if(document.getElementById('tplAr').value!==state.tpl.ar) document.getElementById('tplAr').value=state.tpl.ar;
+  if(document.getElementById('tplEn').value!==state.tpl.en) document.getElementById('tplEn').value=state.tpl.en;
+  if(document.getElementById('fuAr').value!==state.tpl.fuar) document.getElementById('fuAr').value=state.tpl.fuar;
+  if(document.getElementById('fuEn').value!==state.tpl.fuen) document.getElementById('fuEn').value=state.tpl.fuen;
+  const pr=document.getElementById('msgPrice');
+  if(!pr.value){const k=document.getElementById('planDomain').value;const pl=planOf(k);pr.value=(pl[2]&&pl[2].price)||0;}
+}
+function renderSheet(){
+  const rows=[];
+  DATA.domains.forEach(d=>{
+    (state.prospects[key(d)]||[]).forEach((p,i)=>{rows.push({d,p,i});});
+  });
+  const box=document.getElementById('sheetTable');
+  if(!rows.length){box.innerHTML='<div class="empty">الشيت فاضي — ضيف عملاء من الشاشة ٢.</div>';return;}
+  box.innerHTML='<div class="tbl-wrap"><table style="min-width:560px"><thead><tr><th>الدومين</th><th>النشاط</th><th>إيميل</th><th>الحالة</th><th>تاريخ</th><th>ملاحظة</th></tr></thead><tbody>'
+    +rows.map(r=>{
+      const s=statusOf(r.p);
+      return '<tr><td class="mono" dir="ltr">'+esc(key(r.d))+'</td><td>'+esc(r.p.name)+'</td>'
+        +'<td dir="ltr" class="mono">'+esc(r.p.email||'—')+'</td>'
+        +'<td><span class="b '+s.c+'">'+s.t+'</span></td>'
+        +'<td><input type="date" value="'+esc(r.p.date||'')+'" data-sf="date" data-k="'+esc(key(r.d))+'" data-i="'+r.i+'" style="min-width:130px"></td>'
+        +'<td><input type="text" value="'+esc(r.p.note||'')+'" data-sf="note" data-k="'+esc(key(r.d))+'" data-i="'+r.i+'" placeholder="—" style="min-width:140px"></td>'
+        +'</tr>';
+    }).join('')+'</tbody></table></div>';
+}
+
+/* ============ CSV ============ */
+function csvCell(v){v=String(v==null?'':v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function download(name,text,mime){
+  const blob=new Blob(['\ufeff'+text],{type:(mime||'text/csv')+';charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);
+}
+function exportProspects(){
+  const k=document.getElementById('pDomain').value;
+  const d=domainByKey(k)||{};
+  const list=prospectsOf(k);
+  if(!list.length){toast('مفيش عملاء للتصدير');return;}
+  const head=['اسم النشاط','التليفون','العنوان','الموقع','الإيميل','الحالة','ملاحظة'];
+  const rows=list.map(p=>[p.name,p.phone,p.addr,p.site,p.email,statusOf(p).t,p.note||'']);
+  download('prospects-'+(d.name||'domain')+'.csv',[head,...rows].map(r=>r.map(csvCell).join(',')).join('\n'));
+  toast('اتنزّل CSV');
+}
+function exportSheet(){
+  const head=['الدومين','النشاط','التليفون','الإيميل','الحالة','تاريخ التواصل','ملاحظة'];
+  const rows=[];
+  DATA.domains.forEach(d=>(state.prospects[key(d)]||[]).forEach(p=>{
+    rows.push([key(d),p.name,p.phone,p.email,statusOf(p).t,p.date||'',p.note||'']);
+  }));
+  if(!rows.length){toast('الشيت فاضي');return;}
+  download('followup-sheet.csv',[head,...rows].map(r=>r.map(csvCell).join(',')).join('\n'));
+  toast('اتنزّل شيت المتابعة');
+}
+function exportAll(){
+  download('domains-data.json',JSON.stringify({exported_at:new Date().toISOString(),source:SRC,state},null,2),'application/json');
+  toast('اتنزّل JSON');
+}
+
+/* ============ events ============ */
+function go(s){
+  document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('on',x.id===s));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.s===s));
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(s==='s2') renderProspects();
+  if(s==='s3'){renderPlan();}
+}
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab'); if(b) go(b.dataset.s);});
+
+document.addEventListener('click',e=>{
+  const pros=e.target.closest('[data-pros]');
+  if(pros){
+    const k=pros.dataset.pros;
+    document.getElementById('pDomain').value=k;
+    document.getElementById('planDomain').value=k;
+    state.ui.pDomain=k;state.ui.planDomain=k;
+    go('s2'); save(); return;
+  }
+  const cp=e.target.closest('[data-copy]');
+  if(cp){
+    let text='';
+    const id=cp.dataset.copy;
+    if(cp.dataset.copyname){ const d=domainByKey(id); text=d?(d.name+d.tld):id; }
+    else if(id==='ar') text=document.getElementById('prevAr').textContent;
+    else if(id==='en') text=document.getElementById('prevEn').textContent;
+    else if(id==='fuar') text=document.getElementById('prevFuAr').textContent;
+    else if(id==='fuen') text=document.getElementById('prevFuEn').textContent;
+    if(cp.id==='copyQ') text=cp.dataset.q||'';
+    copy(text); return;
+  }
+  const del=e.target.closest('[data-del]');
+  if(del){
+    const k=document.getElementById('pDomain').value;
+    const i=parseInt(del.dataset.del,10);
+    prospectsOf(k).splice(i,1);
+    save(); renderProspects(); return;
+  }
+});
+function copy(t){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(()=>toast('اتنسخ ✓')).catch(()=>fallbackCopy(t));
+  }else fallbackCopy(t);
+}
+function fallbackCopy(t){
+  const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');toast('اتنسخ ✓');}catch(e){toast('مقدرتش أنسخ');}
+  ta.remove();
+}
+
+document.getElementById('pTable').addEventListener('input',e=>{
+  const el=e.target.closest('[data-f]'); if(!el) return;
+  const k=document.getElementById('pDomain').value;
+  const p=prospectsOf(k)[parseInt(el.dataset.i,10)]; if(!p) return;
+  p[el.dataset.f]=el.value;
+  save();
+  if(el.dataset.f==='email'||el.dataset.f==='st') renderProspects();
+});
+document.getElementById('pTable').addEventListener('change',e=>{
+  const el=e.target.closest('select[data-f]'); if(!el) return;
+  const k=document.getElementById('pDomain').value;
+  const p=prospectsOf(k)[parseInt(el.dataset.i,10)]; if(!p) return;
+  p[el.dataset.f]=el.value; save(); renderProspects();
+});
+document.getElementById('sheetTable').addEventListener('input',e=>{
+  const el=e.target.closest('[data-sf]'); if(!el) return;
+  const list=state.prospects[el.dataset.k]||[]; const p=list[parseInt(el.dataset.i,10)]; if(!p) return;
+  p[el.dataset.sf]=el.value; save();
+});
+document.getElementById('planTable').addEventListener('input',e=>{
+  const el=e.target.closest('[data-pf]'); if(!el) return;
+  const k=document.getElementById('planDomain').value;
+  const r=planOf(k)[parseInt(el.dataset.i,10)]; if(!r) return;
+  r[el.dataset.pf]=el.dataset.pf==='price'?Number(el.value||0):el.value;
+  save();
+});
+['tplAr','tplEn','fuAr','fuEn'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',e=>{
+    const map={tplAr:'ar',tplEn:'en',fuAr:'fuar',fuEn:'fuen'};
+    state.tpl[map[id]]=e.target.value; save(); fillMsg();
+  });
+});
+['msgProspect','msgPrice','msgFrom'].forEach(id=>document.getElementById(id).addEventListener('input',fillMsg));
+document.getElementById('msgProspect').addEventListener('change',fillMsg);
+document.getElementById('pDomain').addEventListener('change',()=>{save();renderProspects();});
+document.getElementById('planDomain').addEventListener('change',()=>{save();renderPlan();});
+
+['q','fNiche','fState','fPrice','fLen'].forEach(id=>{
+  const el=document.getElementById(id);
+  el.addEventListener('input',renderCards); el.addEventListener('change',renderCards);
+});
+document.getElementById('resetF').addEventListener('click',()=>{
+  ['q','fNiche','fState','fPrice','fLen'].forEach(id=>document.getElementById(id).value='');
+  renderCards();
+});
+document.getElementById('viewToggle').addEventListener('click',e=>{
+  VIEW=VIEW==='cards'?'table':'cards';
+  e.target.textContent=VIEW==='cards'?'اعرض كجدول':'اعرض ككروت';
+  renderCards();
+});
+document.getElementById('refreshBtn').addEventListener('click',async e=>{
+  e.target.disabled=true;e.target.textContent='بيقرا…';
+  await boot();
+  e.target.disabled=false;e.target.textContent='⟳ حدّث';
+  toast('اتحدّث ✓');
+});
+document.getElementById('parseBtn').addEventListener('click',parsePaste);
+document.getElementById('clearPaste').addEventListener('click',()=>document.getElementById('pasteBox').value='');
+document.getElementById('assignBtn').addEventListener('click',assignEmails);
+document.getElementById('exportP').addEventListener('click',exportProspects);
+document.getElementById('exportSheet').addEventListener('click',exportSheet);
+document.getElementById('exportAll').addEventListener('click',exportAll);
+
+/* ============ boot ============ */
+async function boot(){
+  await loadDay();
+  srcBanner();
+  fillFilters();
+  fillDomainSelects();
+  renderCards();
+  renderProspects();
+  renderPlan();
+  fillMsg();
+}
+loadState();
+boot();
+</script>
+</body>
+</html>
