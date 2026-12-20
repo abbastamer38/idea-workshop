@@ -148,10 +148,10 @@ td .del{background:#ffe9f1;color:#a51e4c;border:0;border-radius:9px;padding:5px 
       <div class="save-pill" id="savePill">بيتحفظ تلقائي</div>
     </div>
     <div class="tabs" id="tabs">
-      <button class="tab on" data-s="s1"><span class="n">١</span> الدومينات</button>
-      <button class="tab" data-s="s2"><span class="n">٢</span> العملاء</button>
-      <button class="tab" data-s="s3"><span class="n">٣</span> الخطة</button>
-      <button class="tab" data-s="s4"><span class="n">٤</span> التحليل</button>
+      <button class="tab on" data-s="s1"><span class="n">1</span> الدومينات</button>
+      <button class="tab" data-s="s2"><span class="n">2</span> العملاء</button>
+      <button class="tab" data-s="s3"><span class="n">3</span> الخطة</button>
+      <button class="tab" data-s="s4"><span class="n">4</span> التحليل</button>
     </div>
   </div>
 </div>
@@ -187,8 +187,8 @@ td .del{background:#ffe9f1;color:#a51e4c;border:0;border-radius:9px;padding:5px 
       <div class="grid2" style="margin-bottom:8px">
         <div><label class="f">أقصى تقييم ($)</label><input type="number" id="fPrice" placeholder="10000" min="0" step="100"></div>
         <div><label class="f">طول الاسم</label><select id="fLen">
-          <option value="">أي طول</option><option value="s">قصير (٨ حروف أو أقل)</option>
-          <option value="m">متوسط (٩–١٤)</option><option value="l">طويل (١٥+)</option>
+          <option value="">أي طول</option><option value="s">قصير (8 حروف أو أقل)</option>
+          <option value="m">متوسط (9–14)</option><option value="l">طويل (15+)</option>
         </select></div>
       </div>
       <div class="row">
@@ -247,7 +247,7 @@ td .del{background:#ffe9f1;color:#a51e4c;border:0;border-radius:9px;padding:5px 
   <!-- ===== SCREEN 3 ===== -->
   <section class="screen" id="s3">
     <div class="card">
-      <h2>خطة البيع — خمس مراحل</h2>
+      <h2>خطة البيع — 5 مراحل</h2>
       <p class="sub">السعر والهدف بيتعدّلوا ويتحفظوا. السعر الافتراضي مبني على التقييم التقديري للدومين.</p>
       <label class="f">الدومين</label>
       <select id="planDomain"></select>
@@ -277,7 +277,7 @@ td .del{background:#ffe9f1;color:#a51e4c;border:0;border-radius:9px;padding:5px 
 
     <div class="card">
       <h2>رسالة متابعة</h2>
-      <p class="sub">بعد ٣–٤ أيام من غير رد.</p>
+      <p class="sub">بعد 3–4 أيام من غير رد.</p>
       <label class="f">قالب عربي</label>
       <textarea id="fuAr" rows="5"></textarea>
       <div class="row" style="margin:6px 0 12px"><button class="btn ghost sm" data-copy="fuar">نسخ العربي</button></div>
@@ -351,7 +351,7 @@ td .del{background:#ffe9f1;color:#a51e4c;border:0;border-radius:9px;padding:5px 
 
 <script>
 /* ============ data ============ */
-const SAMPLE = {"generated_at": "2026-12-20", "sample": true, "note": "نموذج تجريبي — ١٢ دومين وهمي عشان الأداة تشتغل من أول يوم. لما ملف اليوم domains/YYYY-MM-DD.json ينزل في المستودع، الأداة تقراه بدل النموذج.", "domains": [{"name": "brighttoothdental", "tld": ".com", "first_registered": "2011-05-14", "extensions_registered": 4, "niche_en": "Dental clinic", "niche_ar": "عيادة أسنان", "city": "Austin", "state": "TX", "comps": [{"name": "austindentalcare.com", "price": 3400, "date": "2025-02-11"}, {"name": "familytooth.com", "price": 2750, "date": "2024-11-03"}], "valuation": 4200, "reg_price": 12}, {"name": "fastflowplumbing", "tld": ".com", "first_registered": "2009-08-02", "extensions_registered": 6, "niche_en": "Plumbing", "niche_ar": "سباكة", "city": "Phoenix", "state": "AZ", "comps": [{"name": "phxplumber.com", "price": 5100, "date": "2025-06-20"}, {"name": "pipefixpro.com", "price": 3900, "date": "2024-09-14"}], "valuation": 5800, "reg_price": 12}, {"name": "roofshieldpro", "tld": ".com", "first_registered": "2016-01-19", "extensions_registered": 2, "niche_en": "Roofing", "niche_ar": "أسطح", "city": "Tampa", "state": "FL", "comps": [{"name": "tamparoofing.com", "price": 6200, "date": "2025-04-02"}], "valuation": 4900, "reg_price": 11}, {"name": "greenleafyards", "tld": ".com", "first_registered": "2013-03-27", "extensions_registered": 3, "niche_en": "Landscaping", "niche_ar": "تنسيق حدائق", "city": "Charlotte", "state": "NC", "comps": [{"name": "charlottelawn.com", "price": 2100, "date": "2025-01-08"}], "valuation": 2600, "reg_price": 12}, {"name": "autofixgarage", "tld": ".com", "first_registered": "2007-11-11", "extensions_registered": 5, "niche_en": "Auto repair", "niche_ar": "صيانة سيارات", "city": "Denver", "state": "CO", "comps": [{"name": "denverautoshop.com", "price": 4700, "date": "2024-12-19"}, {"name": "carfixdenver.com", "price": 3100, "date": "2024-07-30"}], "valuation": 5200, "reg_price": 12}, {"name": "calmspamedspa", "tld": ".com", "first_registered": "2018-06-05", "extensions_registered": 2, "niche_en": "Med spa", "niche_ar": "سبا طبي", "city": "Scottsdale", "state": "AZ", "comps": [{"name": "scottsdalespa.com", "price": 2900, "date": "2025-05-22"}], "valuation": 3300, "reg_price": 11}, {"name": "moveeasyrelo", "tld": ".com", "first_registered": "2015-09-30", "extensions_registered": 3, "niche_en": "Moving company", "niche_ar": "شركة نقل", "city": "Nashville", "state": "TN", "comps": [{"name": "nashvillemovers.com", "price": 3800, "date": "2025-03-15"}], "valuation": 3100, "reg_price": 12}, {"name": "sparkwizelectric", "tld": ".com", "first_registered": "2019-02-14", "extensions_registered": 1, "niche_en": "Electrician", "niche_ar": "كهرباء", "city": "Columbus", "state": "OH", "comps": [{"name": "columbuselectric.com", "price": 2400, "date": "2025-07-04"}], "valuation": 1900, "reg_price": 10}, {"name": "pestguardhome", "tld": ".com", "first_registered": "2012-04-08", "extensions_registered": 4, "niche_en": "Pest control", "niche_ar": "مكافحة حشرات", "city": "Houston", "state": "TX", "comps": [{"name": "houstonpest.com", "price": 4400, "date": "2025-02-27"}], "valuation": 3900, "reg_price": 12}, {"name": "glowhairsalon", "tld": ".com", "first_registered": "2014-10-21", "extensions_registered": 2, "niche_en": "Hair salon", "niche_ar": "صالون شعر", "city": "Seattle", "state": "WA", "comps": [{"name": "seattlesalon.com", "price": 2200, "date": "2024-10-05"}], "valuation": 2500, "reg_price": 11}, {"name": "legaleasefirm", "tld": ".com", "first_registered": "2008-07-17", "extensions_registered": 5, "niche_en": "Law firm", "niche_ar": "مكتب محاماة", "city": "Atlanta", "state": "GA", "comps": [{"name": "atlantalaw.com", "price": 8900, "date": "2025-08-12"}, {"name": "georgialawfirm.com", "price": 6400, "date": "2024-06-01"}], "valuation": 9200, "reg_price": 12}, {"name": "coolairhvac", "tld": ".com", "first_registered": "2010-12-03", "extensions_registered": 4, "niche_en": "HVAC", "niche_ar": "تكييف وتبريد", "city": "Las Vegas", "state": "NV", "comps": [{"name": "vegashvac.com", "price": 4100, "date": "2025-05-09"}], "valuation": 4600, "reg_price": 12}]};
+const SAMPLE = {"generated_at": "2026-12-20", "sample": true, "note": "نموذج تجريبي — 12 دومين وهمي عشان الأداة تشتغل من أول يوم. لما ملف اليوم domains/YYYY-MM-DD.json ينزل في المستودع، الأداة تقراه بدل النموذج.", "domains": [{"name": "brighttoothdental", "tld": ".com", "first_registered": "2011-05-14", "extensions_registered": 4, "niche_en": "Dental clinic", "niche_ar": "عيادة أسنان", "city": "Austin", "state": "TX", "comps": [{"name": "austindentalcare.com", "price": 3400, "date": "2025-02-11"}, {"name": "familytooth.com", "price": 2750, "date": "2024-11-03"}], "valuation": 4200, "reg_price": 12}, {"name": "fastflowplumbing", "tld": ".com", "first_registered": "2009-08-02", "extensions_registered": 6, "niche_en": "Plumbing", "niche_ar": "سباكة", "city": "Phoenix", "state": "AZ", "comps": [{"name": "phxplumber.com", "price": 5100, "date": "2025-06-20"}, {"name": "pipefixpro.com", "price": 3900, "date": "2024-09-14"}], "valuation": 5800, "reg_price": 12}, {"name": "roofshieldpro", "tld": ".com", "first_registered": "2016-01-19", "extensions_registered": 2, "niche_en": "Roofing", "niche_ar": "أسطح", "city": "Tampa", "state": "FL", "comps": [{"name": "tamparoofing.com", "price": 6200, "date": "2025-04-02"}], "valuation": 4900, "reg_price": 11}, {"name": "greenleafyards", "tld": ".com", "first_registered": "2013-03-27", "extensions_registered": 3, "niche_en": "Landscaping", "niche_ar": "تنسيق حدائق", "city": "Charlotte", "state": "NC", "comps": [{"name": "charlottelawn.com", "price": 2100, "date": "2025-01-08"}], "valuation": 2600, "reg_price": 12}, {"name": "autofixgarage", "tld": ".com", "first_registered": "2007-11-11", "extensions_registered": 5, "niche_en": "Auto repair", "niche_ar": "صيانة سيارات", "city": "Denver", "state": "CO", "comps": [{"name": "denverautoshop.com", "price": 4700, "date": "2024-12-19"}, {"name": "carfixdenver.com", "price": 3100, "date": "2024-07-30"}], "valuation": 5200, "reg_price": 12}, {"name": "calmspamedspa", "tld": ".com", "first_registered": "2018-06-05", "extensions_registered": 2, "niche_en": "Med spa", "niche_ar": "سبا طبي", "city": "Scottsdale", "state": "AZ", "comps": [{"name": "scottsdalespa.com", "price": 2900, "date": "2025-05-22"}], "valuation": 3300, "reg_price": 11}, {"name": "moveeasyrelo", "tld": ".com", "first_registered": "2015-09-30", "extensions_registered": 3, "niche_en": "Moving company", "niche_ar": "شركة نقل", "city": "Nashville", "state": "TN", "comps": [{"name": "nashvillemovers.com", "price": 3800, "date": "2025-03-15"}], "valuation": 3100, "reg_price": 12}, {"name": "sparkwizelectric", "tld": ".com", "first_registered": "2019-02-14", "extensions_registered": 1, "niche_en": "Electrician", "niche_ar": "كهرباء", "city": "Columbus", "state": "OH", "comps": [{"name": "columbuselectric.com", "price": 2400, "date": "2025-07-04"}], "valuation": 1900, "reg_price": 10}, {"name": "pestguardhome", "tld": ".com", "first_registered": "2012-04-08", "extensions_registered": 4, "niche_en": "Pest control", "niche_ar": "مكافحة حشرات", "city": "Houston", "state": "TX", "comps": [{"name": "houstonpest.com", "price": 4400, "date": "2025-02-27"}], "valuation": 3900, "reg_price": 12}, {"name": "glowhairsalon", "tld": ".com", "first_registered": "2014-10-21", "extensions_registered": 2, "niche_en": "Hair salon", "niche_ar": "صالون شعر", "city": "Seattle", "state": "WA", "comps": [{"name": "seattlesalon.com", "price": 2200, "date": "2024-10-05"}], "valuation": 2500, "reg_price": 11}, {"name": "legaleasefirm", "tld": ".com", "first_registered": "2008-07-17", "extensions_registered": 5, "niche_en": "Law firm", "niche_ar": "مكتب محاماة", "city": "Atlanta", "state": "GA", "comps": [{"name": "atlantalaw.com", "price": 8900, "date": "2025-08-12"}, {"name": "georgialawfirm.com", "price": 6400, "date": "2024-06-01"}], "valuation": 9200, "reg_price": 12}, {"name": "coolairhvac", "tld": ".com", "first_registered": "2010-12-03", "extensions_registered": 4, "niche_en": "HVAC", "niche_ar": "تكييف وتبريد", "city": "Las Vegas", "state": "NV", "comps": [{"name": "vegashvac.com", "price": 4100, "date": "2025-05-09"}], "valuation": 4600, "reg_price": 12}]};
 
 const LS='dw_v1';
 const US_STATES={AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming'};
@@ -401,8 +401,8 @@ function toast(m){const t=document.getElementById('toast');t.textContent=m;t.cla
 
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const has=v=>v!==null&&v!==undefined&&String(v).trim()!=='';
-const arN=v=>String(v==null?'':v).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-const usd=n=>'$'+Number(n).toLocaleString('ar-EG');
+const arN=v=>String(v==null?'':v).replace(/[0-9]/g,d=>'0123456789'[d]);
+const usd=n=>'$'+Number(n).toLocaleString('en-US');
 const money=n=>has(n)?'<span dir="ltr" class="money">'+usd(n)+'</span>':'';
 const key=d=>d.name+d.tld;
 
@@ -430,7 +430,7 @@ function srcBanner(){
   const b=document.getElementById('srcBanner');
   const day=todayISO();
   if(SRC==='embedded'||SRC==='./sample.json'){
-    b.innerHTML='<div class="banner">⚠️ شغّالة على <b>نموذج تجريبي</b> (١٢ دومين وهمي) — ملف اليوم <span class="mono">domains/'+day+'.json</span> لسه ما نزلش في المستودع. أول ما ينزل، دوس «حدّث».</div>';
+    b.innerHTML='<div class="banner">⚠️ شغّالة على <b>نموذج تجريبي</b> (12 دومين وهمي) — ملف اليوم <span class="mono">domains/'+day+'.json</span> لسه ما نزلش في المستودع. أول ما ينزل، دوس «حدّث».</div>';
   }else{
     b.innerHTML='<div class="banner ok">✓ قريت <span class="mono">'+esc(SRC.replace('./','domains/'))+'</span> — '+DATA.domains.length+' دومين'+(DATA.generated_at?' · تاريخ الملف '+esc(DATA.generated_at):'')+'</div>';
   }
@@ -449,7 +449,7 @@ function fillFilters(){
   n.innerHTML='<option value="">كل النيتشات — '+arN(all.length)+'</option>'+all.map(x=>'<option>'+esc(x)+(cntN[x]?' ('+arN(cntN[x])+')':'')+'</option>').join('');
   const cnt={};
   DATA.domains.forEach(d=>{ if(d.state) cnt[d.state]=(cnt[d.state]||0)+1; });
-  s.innerHTML='<option value="">كل الولايات — الخمسين</option>'+states().map(x=>'<option value="'+esc(x)+'">'+esc(x)+' — '+esc(US_STATES[x])+(cnt[x]?' ('+arN(cnt[x])+')':'')+'</option>').join('');
+  s.innerHTML='<option value="">كل الولايات (50)</option>'+states().map(x=>'<option value="'+esc(x)+'">'+esc(x)+' — '+esc(US_STATES[x])+(cnt[x]?' ('+arN(cnt[x])+')':'')+'</option>').join('');
 }
 function filtered(){
   const q=(document.getElementById('q').value||'').trim().toLowerCase();
@@ -683,11 +683,11 @@ function assignEmails(){
 function defaultPlan(d){
   const v=Number(d&&d.valuation)||2000;
   return [
-    {name:'أولًا: تجهيز الصفحة',price:0,target:'صفحة تعريف بالدومين + ٣ أسطر عن النيتش'},
-    {name:'ثانيًا: قائمة خمسين عميل',price:0,target:'خمسين نشاط من Maps في المدينة'},
-    {name:'ثالثًا: أول تواصل',price:v,target:'١٠ رسائل → من ٢ لـ ٣ ردود'},
-    {name:'رابعًا: عرض رسمي',price:Math.round(v*1.15/50)*50,target:'عرض مكتوب + مكالمة'},
-    {name:'خامسًا: إغلاق أو تقسيط',price:Math.round(v*1.3/50)*50,target:'دفعة أولى نص المبلغ أو ٣ دفعات'}
+    {name:'1. تجهيز الصفحة',price:0,target:'صفحة تعريف بالدومين + 3 أسطر عن النيتش'},
+    {name:'2. قائمة 50 عميل',price:0,target:'50 نشاط من Maps في المدينة'},
+    {name:'3. أول تواصل',price:v,target:'10 رسائل → من 2 لـ 3 ردود'},
+    {name:'4. عرض رسمي',price:Math.round(v*1.15/50)*50,target:'عرض مكتوب + مكالمة'},
+    {name:'5. إغلاق/تقسيط',price:Math.round(v*1.3/50)*50,target:'دفعة أولى 50% أو 3 دفعات'}
   ];
 }
 function planOf(k){const d=domainByKey(k); if(!state.plan[k]) state.plan[k]=defaultPlan(d); return state.plan[k];}
@@ -736,7 +736,7 @@ function msgVars(){
     city:(d.city||'')+(d.state?'، '+d.state:''),
     from:document.getElementById('msgFrom').value||'[اسمك]'
   };
-  return {ar:Object.assign({},base,{price:'$'+Number(price).toLocaleString('ar-EG')}),
+  return {ar:Object.assign({},base,{price:'$'+Number(price).toLocaleString('en-US')}),
           en:Object.assign({},base,{price:'$'+Number(price).toLocaleString('en-US'),from:base.from==='[اسمك]'?'[your name]':base.from})};
 }
 function fill(t,v){return String(t).replace(/\{business\}/g,v.business).replace(/\{domain\}/g,v.domain)
@@ -762,7 +762,7 @@ function renderSheet(){
     (state.prospects[key(d)]||[]).forEach((p,i)=>{rows.push({d,p,i});});
   });
   const box=document.getElementById('sheetTable');
-  if(!rows.length){box.innerHTML='<div class="empty">الشيت فاضي — ضيف عملاء من الشاشة ٢.</div>';return;}
+  if(!rows.length){box.innerHTML='<div class="empty">الشيت فاضي — ضيف عملاء من الشاشة 2.</div>';return;}
   box.innerHTML='<div class="tbl-wrap"><table style="min-width:560px"><thead><tr><th>الدومين</th><th>النشاط</th><th>إيميل</th><th>الحالة</th><th>تاريخ</th><th>ملاحظة</th></tr></thead><tbody>'
     +rows.map(r=>{
       const s=statusOf(r.p);
@@ -899,7 +899,7 @@ function renderAnalysisOut(){
     +'<div class="stat"><b>'+arN(pages)+'</b><span>صفحات Google Maps</span></div>'
     +'<div class="stat"><b>'+arN(maps>0?maps:pros)+'</b><span>نتايج البحث</span></div>'
     +'</div>'
-    +'<p class="note" style="margin:6px 0 0">صفحة Google Maps فيها ٢٠ نتيجة، فعدد الصفحات = النتايج ÷ ٢٠. عدد العملاء المحتملين اللي عندك جاي من جدول الشاشة ٢.</p>';
+    +'<p class="note" style="margin:6px 0 0">صفحة Google Maps فيها 20 نتيجة، فعدد الصفحات = النتايج ÷ 20. عدد العملاء المحتملين اللي عندك جاي من جدول الشاشة 2.</p>';
   out.innerHTML=html;
 }
 
