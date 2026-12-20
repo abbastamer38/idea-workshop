@@ -224,12 +224,12 @@ td .del{background:#ffe9f1;color:#a51e4c;border:0;border-radius:9px;padding:5px 
         <div><label class="f">عدد نتايج Maps</label><input type="number" id="resMaps" min="0" step="10" placeholder="120"></div>
         <div><label class="f">عدد نتايج Yelp</label><input type="number" id="resYelp" min="0" step="10" placeholder="60"></div>
       </div>
-      <p class="note" style="margin:6px 0 0" id="pagesLine">صفحات Maps = النتايج ÷ 20 · صفحات Yelp = النتايج ÷ 10</p>
+      <p class="note" style="margin:6px 0 0" id="pagesLine">اكتب هنا عدد النتايج اللي شفته بعينك في Maps وYelp. الأرقام دي بتاعتك — من غيرها مفيش رقم.</p>
     </div>
 
     <div class="card">
-      <h2>حجم السوق — من OpenStreetMap</h2>
-      <p class="sub">جوجل ماب مش بينشر عدد النتايج وYelp وجوجل بيمنعوا القراءة الآلية، فمفيش طريقة نعرف بيها عدد صفحاتهم. البديل المجاني اللي بيرجّع رقم حقيقي: نعدّ أنشطة النيتش في المدينة من خريطة OpenStreetMap المفتوحة، ونحوّل العدد لصفحات.</p>
+      <h2>حجم السوق — أنشطة النيتش في OpenStreetMap</h2>
+      <p class="sub">الرقم هنا عدد أنشطة النيتش المسجّلة في خريطة OpenStreetMap المفتوحة داخل حدود المدينة — مش عدد نتايج Google Maps ولا Yelp (الاتنين مش بينشروا العدد وبيعارضوا القراءة الآلية). تغطية OSM عادة أقل من اللي بتشوفه في جوجل، فخد الرقم كمؤشر لحجم السوق وللمقارنة بين المدن، مش كعدد نهائي.</p>
       <div class="grid2">
         <div><label class="f">النيتش</label><input type="text" id="mkNiche" placeholder="عيادة أسنان"></div>
         <div><label class="f">المدينة والولاية</label><input type="text" id="mkCity" placeholder="Austin, TX"></div>
@@ -409,7 +409,262 @@ td .del{background:#ffe9f1;color:#a51e4c;border:0;border-radius:9px;padding:5px 
 
 <script>
 /* ============ data ============ */
-const SAMPLE = {"generated_at": "2026-12-20", "sample": true, "note": "نموذج تجريبي — 12 دومين وهمي عشان الأداة تشتغل من أول يوم. لما ملف اليوم domains/YYYY-MM-DD.json ينزل في المستودع، الأداة تقراه بدل النموذج.", "domains": [{"name": "brighttoothdental", "tld": ".com", "first_registered": "2011-05-14", "extensions_registered": 4, "niche_en": "Dental clinic", "niche_ar": "عيادة أسنان", "city": "Austin", "state": "TX", "comps": [{"name": "austindentalcare.com", "price": 3400, "date": "2025-02-11"}, {"name": "familytooth.com", "price": 2750, "date": "2024-11-03"}], "valuation": 4200, "reg_price": 12}, {"name": "fastflowplumbing", "tld": ".com", "first_registered": "2009-08-02", "extensions_registered": 6, "niche_en": "Plumbing", "niche_ar": "سباكة", "city": "Phoenix", "state": "AZ", "comps": [{"name": "phxplumber.com", "price": 5100, "date": "2025-06-20"}, {"name": "pipefixpro.com", "price": 3900, "date": "2024-09-14"}], "valuation": 5800, "reg_price": 12}, {"name": "roofshieldpro", "tld": ".com", "first_registered": "2016-01-19", "extensions_registered": 2, "niche_en": "Roofing", "niche_ar": "أسطح", "city": "Tampa", "state": "FL", "comps": [{"name": "tamparoofing.com", "price": 6200, "date": "2025-04-02"}], "valuation": 4900, "reg_price": 11}, {"name": "greenleafyards", "tld": ".com", "first_registered": "2013-03-27", "extensions_registered": 3, "niche_en": "Landscaping", "niche_ar": "تنسيق حدائق", "city": "Charlotte", "state": "NC", "comps": [{"name": "charlottelawn.com", "price": 2100, "date": "2025-01-08"}], "valuation": 2600, "reg_price": 12}, {"name": "autofixgarage", "tld": ".com", "first_registered": "2007-11-11", "extensions_registered": 5, "niche_en": "Auto repair", "niche_ar": "صيانة سيارات", "city": "Denver", "state": "CO", "comps": [{"name": "denverautoshop.com", "price": 4700, "date": "2024-12-19"}, {"name": "carfixdenver.com", "price": 3100, "date": "2024-07-30"}], "valuation": 5200, "reg_price": 12}, {"name": "calmspamedspa", "tld": ".com", "first_registered": "2018-06-05", "extensions_registered": 2, "niche_en": "Med spa", "niche_ar": "سبا طبي", "city": "Scottsdale", "state": "AZ", "comps": [{"name": "scottsdalespa.com", "price": 2900, "date": "2025-05-22"}], "valuation": 3300, "reg_price": 11}, {"name": "moveeasyrelo", "tld": ".com", "first_registered": "2015-09-30", "extensions_registered": 3, "niche_en": "Moving company", "niche_ar": "شركة نقل", "city": "Nashville", "state": "TN", "comps": [{"name": "nashvillemovers.com", "price": 3800, "date": "2025-03-15"}], "valuation": 3100, "reg_price": 12}, {"name": "sparkwizelectric", "tld": ".com", "first_registered": "2019-02-14", "extensions_registered": 1, "niche_en": "Electrician", "niche_ar": "كهرباء", "city": "Columbus", "state": "OH", "comps": [{"name": "columbuselectric.com", "price": 2400, "date": "2025-07-04"}], "valuation": 1900, "reg_price": 10}, {"name": "pestguardhome", "tld": ".com", "first_registered": "2012-04-08", "extensions_registered": 4, "niche_en": "Pest control", "niche_ar": "مكافحة حشرات", "city": "Houston", "state": "TX", "comps": [{"name": "houstonpest.com", "price": 4400, "date": "2025-02-27"}], "valuation": 3900, "reg_price": 12}, {"name": "glowhairsalon", "tld": ".com", "first_registered": "2014-10-21", "extensions_registered": 2, "niche_en": "Hair salon", "niche_ar": "صالون شعر", "city": "Seattle", "state": "WA", "comps": [{"name": "seattlesalon.com", "price": 2200, "date": "2024-10-05"}], "valuation": 2500, "reg_price": 11}, {"name": "legaleasefirm", "tld": ".com", "first_registered": "2008-07-17", "extensions_registered": 5, "niche_en": "Law firm", "niche_ar": "مكتب محاماة", "city": "Atlanta", "state": "GA", "comps": [{"name": "atlantalaw.com", "price": 8900, "date": "2025-08-12"}, {"name": "georgialawfirm.com", "price": 6400, "date": "2024-06-01"}], "valuation": 9200, "reg_price": 12}, {"name": "coolairhvac", "tld": ".com", "first_registered": "2010-12-03", "extensions_registered": 4, "niche_en": "HVAC", "niche_ar": "تكييف وتبريد", "city": "Las Vegas", "state": "NV", "comps": [{"name": "vegashvac.com", "price": 4100, "date": "2025-05-09"}], "valuation": 4600, "reg_price": 12}]};
+const SAMPLE = {
+  "generated_at": "2026-12-20",
+  "sample": true,
+  "note": "نموذج تجريبي — 12 دومين وهمي عشان الأداة تشتغل من أول يوم. لما ملف اليوم domains/YYYY-MM-DD.json ينزل في المستودع، الأداة تقراه بدل النموذج.",
+  "domains": [
+    {
+      "name": "brighttoothdental",
+      "tld": ".com",
+      "first_registered": "2011-05-14",
+      "extensions_registered": 4,
+      "niche_en": "Dental clinic",
+      "niche_ar": "عيادة أسنان",
+      "city": "Austin",
+      "state": "TX",
+      "comps": [
+        {
+          "name": "austindentalcare.com",
+          "price": 3400,
+          "date": "2025-02-11"
+        },
+        {
+          "name": "familytooth.com",
+          "price": 2750,
+          "date": "2024-11-03"
+        }
+      ],
+      "valuation": 4200,
+      "reg_price": 12
+    },
+    {
+      "name": "fastflowplumbing",
+      "tld": ".com",
+      "first_registered": "2009-08-02",
+      "extensions_registered": 6,
+      "niche_en": "Plumbing",
+      "niche_ar": "سباكة",
+      "city": "Phoenix",
+      "state": "AZ",
+      "comps": [
+        {
+          "name": "phxplumber.com",
+          "price": 5100,
+          "date": "2025-06-20"
+        },
+        {
+          "name": "pipefixpro.com",
+          "price": 3900,
+          "date": "2024-09-14"
+        }
+      ],
+      "valuation": 5800,
+      "reg_price": 12
+    },
+    {
+      "name": "roofshieldpro",
+      "tld": ".com",
+      "first_registered": "2016-01-19",
+      "extensions_registered": 2,
+      "niche_en": "Roofing",
+      "niche_ar": "أسطح",
+      "city": "Tampa",
+      "state": "FL",
+      "comps": [
+        {
+          "name": "tamparoofing.com",
+          "price": 6200,
+          "date": "2025-04-02"
+        }
+      ],
+      "valuation": 4900,
+      "reg_price": 11
+    },
+    {
+      "name": "greenleafyards",
+      "tld": ".com",
+      "first_registered": "2013-03-27",
+      "extensions_registered": 3,
+      "niche_en": "Landscaping",
+      "niche_ar": "تنسيق حدائق",
+      "city": "Charlotte",
+      "state": "NC",
+      "comps": [
+        {
+          "name": "charlottelawn.com",
+          "price": 2100,
+          "date": "2025-01-08"
+        }
+      ],
+      "valuation": 2600,
+      "reg_price": 12
+    },
+    {
+      "name": "autofixgarage",
+      "tld": ".com",
+      "first_registered": "2007-11-11",
+      "extensions_registered": 5,
+      "niche_en": "Auto repair",
+      "niche_ar": "صيانة سيارات",
+      "city": "Denver",
+      "state": "CO",
+      "comps": [
+        {
+          "name": "denverautoshop.com",
+          "price": 4700,
+          "date": "2024-12-19"
+        },
+        {
+          "name": "carfixdenver.com",
+          "price": 3100,
+          "date": "2024-07-30"
+        }
+      ],
+      "valuation": 5200,
+      "reg_price": 12
+    },
+    {
+      "name": "calmspamedspa",
+      "tld": ".com",
+      "first_registered": "2018-06-05",
+      "extensions_registered": 2,
+      "niche_en": "Med spa",
+      "niche_ar": "سبا طبي",
+      "city": "Scottsdale",
+      "state": "AZ",
+      "comps": [
+        {
+          "name": "scottsdalespa.com",
+          "price": 2900,
+          "date": "2025-05-22"
+        }
+      ],
+      "valuation": 3300,
+      "reg_price": 11
+    },
+    {
+      "name": "moveeasyrelo",
+      "tld": ".com",
+      "first_registered": "2015-09-30",
+      "extensions_registered": 3,
+      "niche_en": "Moving company",
+      "niche_ar": "شركة نقل",
+      "city": "Nashville",
+      "state": "TN",
+      "comps": [
+        {
+          "name": "nashvillemovers.com",
+          "price": 3800,
+          "date": "2025-03-15"
+        }
+      ],
+      "valuation": 3100,
+      "reg_price": 12
+    },
+    {
+      "name": "sparkwizelectric",
+      "tld": ".com",
+      "first_registered": "2019-02-14",
+      "extensions_registered": 1,
+      "niche_en": "Electrician",
+      "niche_ar": "كهرباء",
+      "city": "Columbus",
+      "state": "OH",
+      "comps": [
+        {
+          "name": "columbuselectric.com",
+          "price": 2400,
+          "date": "2025-07-04"
+        }
+      ],
+      "valuation": 1900,
+      "reg_price": 10
+    },
+    {
+      "name": "pestguardhome",
+      "tld": ".com",
+      "first_registered": "2012-04-08",
+      "extensions_registered": 4,
+      "niche_en": "Pest control",
+      "niche_ar": "مكافحة حشرات",
+      "city": "Houston",
+      "state": "TX",
+      "comps": [
+        {
+          "name": "houstonpest.com",
+          "price": 4400,
+          "date": "2025-02-27"
+        }
+      ],
+      "valuation": 3900,
+      "reg_price": 12
+    },
+    {
+      "name": "glowhairsalon",
+      "tld": ".com",
+      "first_registered": "2014-10-21",
+      "extensions_registered": 2,
+      "niche_en": "Hair salon",
+      "niche_ar": "صالون شعر",
+      "city": "Seattle",
+      "state": "WA",
+      "comps": [
+        {
+          "name": "seattlesalon.com",
+          "price": 2200,
+          "date": "2024-10-05"
+        }
+      ],
+      "valuation": 2500,
+      "reg_price": 11
+    },
+    {
+      "name": "legaleasefirm",
+      "tld": ".com",
+      "first_registered": "2008-07-17",
+      "extensions_registered": 5,
+      "niche_en": "Law firm",
+      "niche_ar": "مكتب محاماة",
+      "city": "Atlanta",
+      "state": "GA",
+      "comps": [
+        {
+          "name": "atlantalaw.com",
+          "price": 8900,
+          "date": "2025-08-12"
+        },
+        {
+          "name": "georgialawfirm.com",
+          "price": 6400,
+          "date": "2024-06-01"
+        }
+      ],
+      "valuation": 9200,
+      "reg_price": 12
+    },
+    {
+      "name": "coolairhvac",
+      "tld": ".com",
+      "first_registered": "2010-12-03",
+      "extensions_registered": 4,
+      "niche_en": "HVAC",
+      "niche_ar": "تكييف وتبريد",
+      "city": "Las Vegas",
+      "state": "NV",
+      "comps": [
+        {
+          "name": "vegashvac.com",
+          "price": 4100,
+          "date": "2025-05-09"
+        }
+      ],
+      "valuation": 4600,
+      "reg_price": 12
+    }
+  ]
+}
+;
 
 const LS='dw_v1';
 const US_STATES={AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming'};
@@ -550,7 +805,7 @@ function renderCards(){
     if(has(niche)) badges.push('<span class="b v">'+esc(niche)+'</span>');
     const place=[d.city,d.state].filter(has).join(' · ');
     if(place) badges.push('<span class="b">'+esc(place)+'</span>');
-    badges.push('<span class="b g">متاح للتسجيل — سعر عادي</span>');
+    badges.push('<span class="b g">غير مسجّل في السجل</span>');
     if(has(d.first_registered)) badges.push('<span class="b a">مسجّل من '+arN(String(d.first_registered).slice(0,4))+'</span>');
     if(has(d.extensions_registered)&&Number(d.extensions_registered)>0) badges.push('<span class="b">'+arN(d.extensions_registered)+' امتداد</span>');
     let kv='';
@@ -617,7 +872,7 @@ function renderProspects(){
   const mkOut=document.getElementById('mkOut');
   if(mkOut){
     const mm=(state.market||{})[k];
-    mkOut.innerHTML=mm?('<div class="banner ok">آخر حساب لـ '+esc(mm.city)+': '+arN(mm.total)+' نشاط · '+arN(Math.ceil(mm.total/20))+' صفحة Maps · '+esc(mm.ts)+'</div>'):'';
+    mkOut.innerHTML=mm?('<div class="banner ok">آخر حساب لـ '+esc(mm.city)+': '+arN(mm.total)+' نشاط مسجّل في OpenStreetMap · '+esc(mm.ts)+'</div>'):'';
   }
   const res=state.res[k]||{};
   const rm=document.getElementById('resMaps'), ry=document.getElementById('resYelp');
@@ -638,12 +893,13 @@ function renderProspects(){
   const resNow=state.res[k]||{};
   const mapsRes=numv(resNow.maps)||numv((state.analysis[k]||{}).maps);
   const yelpRes=numv(resNow.yelp);
-  const mpages=Math.ceil((mapsRes>0?mapsRes:list.length)/20);
+  const mpages=mapsRes>0?Math.ceil(mapsRes/20):0;
   const ypages=yelpRes>0?Math.ceil(yelpRes/10):0;
-  document.getElementById('pStats').innerHTML+='<div class="stat"><b>'+arN(mpages)+'</b><span>صفحات Maps</span></div>'
-    +'<div class="stat"><b>'+arN(ypages)+'</b><span>صفحات Yelp</span></div>';
-  document.getElementById('pagesLine').innerHTML='صفحات Maps = '+arN(mapsRes>0?mapsRes:list.length)+' نتيجة ÷ 20 = '+arN(mpages)
-    +(yelpRes>0?' · صفحات Yelp = '+arN(yelpRes)+' ÷ 10 = '+arN(ypages):' · صفحات Yelp = 0 (اكتب عدد نتايج Yelp)');
+  document.getElementById('pStats').innerHTML+='<div class="stat"><b>'+(mapsRes>0?arN(mapsRes):'—')+'</b><span>نتايج Maps (كتبتها)</span></div>'
+    +'<div class="stat"><b>'+(yelpRes>0?arN(yelpRes):'—')+'</b><span>نتايج Yelp (كتبتها)</span></div>';
+  document.getElementById('pagesLine').innerHTML=(mapsRes>0||yelpRes>0)
+    ?('تقديري: '+(mapsRes>0?arN(mapsRes)+' نتيجة Maps ≈ '+arN(mpages)+' صفحة (20/صفحة)':'')+(mapsRes>0&&yelpRes>0?' · ':'')+(yelpRes>0?arN(yelpRes)+' نتيجة Yelp ≈ '+arN(ypages)+' صفحة (10/صفحة)':'')+' — الرقم اللي كتبته هو الأصل، والصفحات حساب تقريبي مش رقم جوجل.')
+    :'اكتب عدد النتايج اللي شفته بعينك في Maps أو Yelp — من غير ما تفتحهم الأداة مش هتعرف الرقم.';
   const box=document.getElementById('pTable');
   if(!list.length){
     box.innerHTML='<div class="card"><div class="empty">مفيش عملاء للدومين ده لسه.<br>افتح بحث Maps والزق النتايج فوق.</div></div>';
@@ -918,7 +1174,7 @@ function renderAnalysis(){
   document.getElementById('aHead').innerHTML=
     '<div class="row" style="justify-content:space-between;align-items:flex-start">'
     +'<div><div class="dn" dir="ltr" style="text-align:right;font-size:17px;font-weight:800">'+esc(dom)+'</div>'
-    +'<div class="badges" style="margin-top:6px"><span class="b g">متاح للتسجيل — سعر عادي</span>'
+    +'<div class="badges" style="margin-top:6px"><span class="b g">غير مسجّل في السجل</span>'
     +(has(d.reg_price)?'<span class="b">سعر التسجيل '+money(d.reg_price)+'</span>':'')
     +(has(d.niche_ar)?'<span class="b v">'+esc(d.niche_ar)+'</span>':'')
     +([d.city,d.state].filter(has).length?'<span class="b">'+esc([d.city,d.state].filter(has).join(' · '))+'</span>':'')
@@ -942,7 +1198,7 @@ function renderAnalysis(){
   if(bt) bt.onclick=function(){ trancoCheck(dom); };
   const buy='https://www.dynadot.com/domain/search?domain='+encodeURIComponent(dom);
   document.getElementById('aBuy').href=buy;
-  document.getElementById('aBuyNote').innerHTML='بيفتح صفحة Dynadot على <span dir="ltr">'+esc(dom)+'</span> جاهزة للشراء.';
+  document.getElementById('aBuyNote').innerHTML='السعر النهائي بيظهر في Dynadot نفسها. «غير مسجّل في السجل» معناها إن الاسم مش مسجّل، مش إنه بسعر عادي — الاسم اللي اتساب ورجع ممكن يكون Premium (سعر أعلى).';
   const a=analysisOf(sel.value);
   ['ext','vol','cpc','comp','atom','gd','sedo','maps'].forEach(function(f){
     const el=document.getElementById('a'+f.charAt(0).toUpperCase()+f.slice(1));
@@ -962,7 +1218,7 @@ function renderAnalysisOut(){
   else if(has(d.valuation)){base=Number(d.valuation); baseSrc='تقييم ملف اليوم (تقدير مبدئي)';}
   const pros=(state.prospects[k]||[]).length;
   const maps=numv(a.maps);
-  const pages=Math.ceil((maps>0?maps:pros)/20);
+  const pages=maps>0?Math.ceil(maps/20):0;
   const lines=[];
   lines.push(['أساس التقييم', base==null?'—':money(base), baseSrc||'محتاج تقييم من موقع أو متوسط مبيعات']);
   if(numv(a.ext)>0){const f=1+0.08*Math.min(numv(a.ext),6); lines.push(['امتدادات محجوزة', arN(numv(a.ext)), '×'+f.toFixed(2)]);}
@@ -989,10 +1245,10 @@ function renderAnalysisOut(){
   }
   html+='<div class="stats" style="margin-top:12px">'
     +'<div class="stat"><b>'+arN(pros)+'</b><span>عميل محتمل عندك</span></div>'
-    +'<div class="stat"><b>'+arN(pages)+'</b><span>صفحات Google Maps</span></div>'
-    +'<div class="stat"><b>'+arN(maps>0?maps:pros)+'</b><span>نتايج البحث</span></div>'
+    +'<div class="stat"><b>'+(maps>0?arN(maps):'—')+'</b><span>نتايج Maps (كتبتها)</span></div>'
+    +'<div class="stat"><b>'+(maps>0?arN(pages):'—')+'</b><span>صفحات Maps (تقديري)</span></div>'
     +'</div>'
-    +'<p class="note" style="margin:6px 0 0">صفحة Google Maps فيها 20 نتيجة، فعدد الصفحات = النتايج ÷ 20. عدد العملاء المحتملين اللي عندك جاي من جدول الشاشة 2.</p>';
+    +'<p class="note" style="margin:6px 0 0">الرقم اللي في الخانة هو عدد النتايج اللي شفته بعينك في Maps. الصفحات حساب تقريبي (20 نتيجة/صفحة) ومش رقم من جوجل. عدد العملاء المحتملين جاي من جدول الشاشة 2.</p>';
   out.innerHTML=html;
 }
 
@@ -1184,9 +1440,13 @@ function osmTagsFor(niche){
   return null;
 }
 const geoCache={};
+let lastGeo=0;
 async function geocodeCity(city){
   const key=city.toLowerCase();
   if(geoCache[key]) return geoCache[key];
+  const wait=1100-(Date.now()-lastGeo);
+  if(wait>0) await new Promise(function(res){ setTimeout(res,wait); });
+  lastGeo=Date.now();
   const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(city),
     {headers:{'Accept':'application/json'},cache:'no-store'});
   if(!r.ok) throw new Error('geocode '+r.status);
@@ -1237,19 +1497,16 @@ async function marketSize(){
     out.innerHTML='<div class="banner">خدمة الخريطة (Overpass) مشغولة دلوقتي ومردّتش. مفيش رقم — ومش هحط رقم من عندي. جرّب تاني بعد دقيقة.</div>';
     return;
   }
-  const mPages=Math.ceil(total/20), yPages=Math.ceil(total/10);
-  const verdict=total===0?'مفيش أنشطة متسجّلة بالتصنيف ده في المدينة — يا السوق فاضي يا التصنيف مش مستخدم فيها'
-    :mPages<10?'سوق ضعيف بحسب الخريطة (أقل من 10 صفحات Maps)'
-    :mPages<=20?'سوق متوسط بحسب الخريطة (من 10 لـ 20 صفحة Maps)'
-    :'سوق قوي بحسب الخريطة (أكتر من 20 صفحة Maps)';
+  const verdict=total===0?'مفيش ولا نشاط متسجّل بالتصنيف ده في المدينة — يا السوق فاضي يا التصنيف مش مستخدم فيها'
+    :total<50?'عدد الأنشطة المسجّلة في الخريطة صغير (أقل من 50)'
+    :total<200?'عدد الأنشطة المسجّلة في الخريطة متوسط (من 50 لـ 199)'
+    :'عدد الأنشطة المسجّلة في الخريطة كبير (200 وأكتر)';
   const ts=new Date().toLocaleString('en-GB',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'});
   out.innerHTML='<div class="stats" style="margin:0 0 8px">'
-    +'<div class="stat"><b>'+arN(total)+'</b><span>نشاط في OpenStreetMap</span></div>'
-    +'<div class="stat"><b>'+arN(mPages)+'</b><span>صفحات Maps (÷20)</span></div>'
-    +'<div class="stat"><b>'+arN(yPages)+'</b><span>صفحات Yelp (÷10)</span></div>'
+    +'<div class="stat"><b>'+arN(total)+'</b><span>نشاط مسجّل في OpenStreetMap</span></div>'
     +'</div>'
-    +'<div class="banner '+(total===0?'info':(mPages<10?'':'ok'))+'">'+esc(verdict)+'</div>'
-    +'<p class="note" style="margin:6px 0 0">المصدر: OpenStreetMap (تصنيف '+esc(tags.join(' + '))+') في نطاق '+esc(box.name)+' — وقت الحساب '+esc(ts)+'. التغطية بتختلف من مدينة لمدينة، فخد الرقم كمؤشر واستعين بفتح Maps وYelp جنبه.</p>';
+    +'<div class="banner '+(total===0?'info':(total>=200?'ok':''))+'">'+esc(verdict)+'</div>'
+    +'<p class="note" style="margin:6px 0 0">المصدر: OpenStreetMap (تصنيف '+esc(tags.join(' + '))+') في نطاق '+esc(box.name)+' — وقت الحساب '+esc(ts)+'. ده عدد الأنشطة على الخريطة المفتوحة، مش عدد نتايج Maps ولا Yelp؛ والتغطية بتختلف من مدينة لمدينة. عشان تقارن بمعيار الـ 10 صفحات، اكتب عدد النتايج اللي شفته في Maps في الخانة اللي فوق. بيانات © مساهمو OpenStreetMap (ODbL).</p>';
   state.market=state.market||{};
   state.market[document.getElementById('pDomain').value]={niche:niche,city:city,total:total,ts:ts};
   save();
