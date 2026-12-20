@@ -53,10 +53,10 @@ button,input,select,textarea{font-family:inherit}
 .brand p{margin:2px 0 0;font-size:12px;opacity:.92}
 .save-pill{margin-inline-start:auto;font-size:11px;background:rgba(255,255,255,.16);
   border:1px solid rgba(255,255,255,.3);padding:6px 10px;border-radius:999px;white-space:nowrap}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;padding:12px 0 2px}
 .tabs::-webkit-scrollbar{display:none}
-.tab{flex:0 1 auto;display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.14);color:#fff;
-  border:1px solid rgba(255,255,255,.28);padding:6px 9px;border-radius:999px;font-size:11.5px;cursor:pointer;white-space:nowrap}
+.tab{flex:0 1 auto;display:flex;align-items:center;gap:3px;background:rgba(255,255,255,.14);color:#fff;
+  border:1px solid rgba(255,255,255,.28);padding:5px 8px;border-radius:999px;font-size:11px;cursor:pointer;white-space:nowrap}
 .tab.on{background:#fff;color:var(--violet);font-weight:700;border-color:#fff}
 .tab .n{width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-size:11px;
   background:rgba(255,255,255,.25)}
@@ -152,6 +152,7 @@ td .del{background:#ffe9f1;color:#a51e4c;border:0;border-radius:9px;padding:5px 
       <button class="tab" data-s="s2"><span class="n">2</span> العملاء</button>
       <button class="tab" data-s="s3"><span class="n">3</span> الخطة</button>
       <button class="tab" data-s="s4"><span class="n">4</span> التحليل</button>
+      <button class="tab" data-s="s5"><span class="n">5</span> بحث حي</button>
     </div>
   </div>
 </div>
@@ -214,15 +215,21 @@ td .del{background:#ffe9f1;color:#a51e4c;border:0;border-radius:9px;padding:5px 
       <label class="f">الدومين</label>
       <select id="pDomain"></select>
       <div class="row" style="margin-top:10px">
-        <a class="btn dark" id="mapsBtn" href="#" target="_blank" rel="noopener">افتح بحث Google Maps ↗</a>
+        <a class="btn dark" id="mapsBtn" href="#" target="_blank" rel="noopener">افتح Google Maps ↗</a>
+        <a class="btn dark" id="yelpBtn" href="#" target="_blank" rel="noopener">افتح Yelp ↗</a>
         <button class="btn ghost sm" id="copyQ">نسخ كلمة البحث</button>
       </div>
       <p class="note" style="margin:8px 0 0" id="mapsQ"></p>
+      <div class="grid2" style="margin-top:8px">
+        <div><label class="f">عدد نتايج Maps</label><input type="number" id="resMaps" min="0" step="10" placeholder="120"></div>
+        <div><label class="f">عدد نتايج Yelp</label><input type="number" id="resYelp" min="0" step="10" placeholder="60"></div>
+      </div>
+      <p class="note" style="margin:6px 0 0" id="pagesLine">صفحات Maps = النتايج ÷ 20 · صفحات Yelp = النتايج ÷ 10</p>
     </div>
 
     <div class="card">
       <h2>الزق نتايج البحث</h2>
-      <p class="sub">من Google Maps: اختار النتايج ← انسخ ← الزق هنا. كل نشاط في سطر أو في بلوك منفصل. الأداة تطلع الاسم والتليفون والعنوان والموقع.</p>
+      <p class="sub">من Google Maps أو Yelp: اختار النتايج ← انسخ ← الزق هنا. كل نشاط في سطر أو في بلوك منفصل. الأداة تطلع الاسم والتليفون والعنوان والموقع.</p>
       <textarea id="pasteBox" dir="auto" rows="6" placeholder="Austin Dental Studio&#10;(512) 555-0134&#10;1200 W 6th St, Austin, TX 78703&#10;austindentalstudio.com"></textarea>
       <div class="row" style="margin-top:8px">
         <button class="btn" id="parseBtn">نضّف الأسماء</button>
@@ -315,6 +322,8 @@ td .del{background:#ffe9f1;color:#a51e4c;border:0;border-radius:9px;padding:5px 
       <h2>افتح على الدومين</h2>
       <p class="sub">كل زرار بيفتح تاب جديد على نفس الدومين.</p>
       <div class="row" id="aLinks"></div>
+      <div class="row" id="aFreeBtns" style="margin-top:8px"></div>
+      <div id="aFree" style="margin-top:8px"></div>
       <div class="hr"></div>
       <div class="row">
         <a class="btn dark" id="aBuy" href="#" target="_blank" rel="noopener">اشترِ من Dynadot ↗</a>
@@ -345,6 +354,42 @@ td .del{background:#ffe9f1;color:#a51e4c;border:0;border-radius:9px;padding:5px 
       <h2>النتيجة</h2>
       <div id="aOut"></div>
     </div>
+  </section>
+
+  <!-- ===== SCREEN 5: live search ===== -->
+  <section class="screen" id="s5">
+    <div class="card">
+      <h2>بحث حي — دومينات متاحة الآن</h2>
+      <p class="sub">اكتب كلمة أو نيتش أو مدينة، والأداة تولّد أسماء وتفحصها لحظيًا على سجل .com و.net الرسمي (RDAP). مفيش ملف ولا انتظار: اللي بيظهر «متاح» معناه إن السجل رد إن الاسم مش مسجّل وقت الفحص ده بالظبط.</p>
+      <label class="f">الكلمة أو النيتش</label>
+      <input type="text" id="liveQ" placeholder="dental / coffee / roofing / Austin">
+      <div class="grid2" style="margin-top:8px">
+        <div><label class="f">مدينة (اختياري)</label><input type="text" id="liveCity" placeholder="Austin"></div>
+        <div><label class="f">الامتدادات</label>
+          <div class="row" style="gap:14px;padding-top:9px">
+            <label class="mini" style="display:flex;align-items:center;gap:5px"><input type="checkbox" id="liveCom" checked style="width:auto"> .com</label>
+            <label class="mini" style="display:flex;align-items:center;gap:5px"><input type="checkbox" id="liveNet" style="width:auto"> .net</label>
+          </div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn" id="liveGo">ولّد وافحص</button>
+        <button class="btn ghost sm" id="liveStop" style="display:none">وقّف</button>
+      </div>
+      <div id="liveStatus" class="mini" style="margin-top:8px"></div>
+      <p class="note" style="margin:6px 0 0">مفيش قائمة مجانية بكل الدومينات المتاحة في العالم — مفيش جهة بتنشرها. الطريق الوحيد إننا نولّد أسماء ونفحصها واحدة واحدة على السجل.</p>
+    </div>
+
+    <div class="card">
+      <h2>افحص اسم واحد</h2>
+      <div class="row" style="flex-wrap:nowrap">
+        <input type="text" id="oneQ" placeholder="example.com">
+        <button class="btn ghost sm" id="oneGo" style="flex:0 0 auto">افحص</button>
+      </div>
+      <div id="oneOut" style="margin-top:8px"></div>
+    </div>
+
+    <div id="liveOut"></div>
   </section>
 
 <div class="toast" id="toast"></div>
@@ -381,10 +426,10 @@ const US_NICHES=[
  ['School','مدرسة'],['Clinic','عيادة'],['Dentist emergency','طوارئ أسنان'],['Handyman','صنايعي عام']
 ];
 let DATA=null, SRC='', VIEW='cards';
-let state={prospects:{},plan:{},tpl:{},ui:{},analysis:{}};
+let state={prospects:{},plan:{},tpl:{},ui:{},analysis:{},res:{},live:null};
 
 function loadState(){
-  try{const s=JSON.parse(localStorage.getItem(LS)||'{}'); state=Object.assign({prospects:{},plan:{},tpl:{},ui:{},analysis:{}},s);}catch(e){}
+  try{const s=JSON.parse(localStorage.getItem(LS)||'{}'); state=Object.assign({prospects:{},plan:{},tpl:{},ui:{},analysis:{},res:{},live:null},s);}catch(e){}
 }
 function save(){
   try{localStorage.setItem(LS,JSON.stringify(state)); flashSaved();}catch(e){toast('مقدرتش أحفظ في المتصفح');}
@@ -549,7 +594,14 @@ function renderProspects(){
   const q=(d?(d.niche_en||'')+' ':'')+(d?(d.city||'')+' ':'')+(d?d.state:'');
   const url='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q.trim());
   document.getElementById('mapsBtn').href=url;
+  const nicheQ=(d&&(d.niche_en||d.niche_ar))||'';
+  const locQ=((d&&d.city)||'')+((d&&d.state)?', '+d.state:'');
+  document.getElementById('yelpBtn').href='https://www.yelp.com/search?find_desc='+encodeURIComponent(nicheQ)+'&find_loc='+encodeURIComponent(locQ);
   document.getElementById('mapsQ').innerHTML='كلمة البحث: <span dir="ltr" class="mono">'+esc(q.trim())+'</span>';
+  const res=state.res[k]||{};
+  const rm=document.getElementById('resMaps'), ry=document.getElementById('resYelp');
+  if(rm&&document.activeElement!==rm) rm.value=res.maps||'';
+  if(ry&&document.activeElement!==ry) ry.value=res.yelp||'';
   document.getElementById('copyQ').dataset.q=q.trim();
 
   const list=prospectsOf(k);
@@ -562,9 +614,15 @@ function renderProspects(){
     +'<div class="stat"><b style="color:#8a5a00">'+arN(counts.sent)+'</b><span>اتواصلت</span></div>'
     +'<div class="stat"><b style="color:#0a6b46">'+arN(counts.replied)+'</b><span>رد</span></div>';
 
-  const mapsRes=numv((state.analysis[k]||{}).maps);
-  const pages=Math.ceil((mapsRes>0?mapsRes:list.length)/20);
-  document.getElementById('pStats').innerHTML+='<div class="stat"><b>'+arN(pages)+'</b><span>صفحات Maps</span></div>';
+  const resNow=state.res[k]||{};
+  const mapsRes=numv(resNow.maps)||numv((state.analysis[k]||{}).maps);
+  const yelpRes=numv(resNow.yelp);
+  const mpages=Math.ceil((mapsRes>0?mapsRes:list.length)/20);
+  const ypages=yelpRes>0?Math.ceil(yelpRes/10):0;
+  document.getElementById('pStats').innerHTML+='<div class="stat"><b>'+arN(mpages)+'</b><span>صفحات Maps</span></div>'
+    +'<div class="stat"><b>'+arN(ypages)+'</b><span>صفحات Yelp</span></div>';
+  document.getElementById('pagesLine').innerHTML='صفحات Maps = '+arN(mapsRes>0?mapsRes:list.length)+' نتيجة ÷ 20 = '+arN(mpages)
+    +(yelpRes>0?' · صفحات Yelp = '+arN(yelpRes)+' ÷ 10 = '+arN(ypages):' · صفحات Yelp = 0 (اكتب عدد نتايج Yelp)');
   const box=document.getElementById('pTable');
   if(!list.length){
     box.innerHTML='<div class="card"><div class="empty">مفيش عملاء للدومين ده لسه.<br>افتح بحث Maps والزق النتايج فوق.</div></div>';
@@ -847,6 +905,20 @@ function renderAnalysis(){
   document.getElementById('aLinks').innerHTML=analysisLinks(d).map(function(x){
     return '<a class="btn ghost sm" style="text-decoration:none" href="'+x[1]+'" target="_blank" rel="noopener">'+esc(x[0])+' ↗</a>';
   }).join('');
+  document.getElementById('aFreeBtns').innerHTML=
+    '<button class="btn ghost sm" id="btnWay">أرشيف الإنترنت (Wayback)</button>'
+    +'<button class="btn ghost sm" id="btnTr">ترتيب Tranco</button>'
+    +'<a class="btn ghost sm" style="text-decoration:none" href="https://www.google.com/search?q=site%3A'+encodeURIComponent(dom)+'" target="_blank" rel="noopener">صفحات جوجل المفهرسة ↗</a>'
+    +'<a class="btn ghost sm" style="text-decoration:none" href="https://mxtoolbox.com/SuperTool.aspx?action=blacklist%3a'+encodeURIComponent(dom)+'" target="_blank" rel="noopener">فحص البلاك ليست ↗</a>'
+    +'<a class="btn ghost sm" style="text-decoration:none" href="https://humbleworth.com/" target="_blank" rel="noopener">HumbleWorth ↗</a>'
+    +'<a class="btn ghost sm" style="text-decoration:none" href="https://www.nameworth.com/" target="_blank" rel="noopener">NameWorth ↗</a>'
+    +'<a class="btn ghost sm" style="text-decoration:none" href="https://estibot.com/" target="_blank" rel="noopener">Estibot ↗</a>';
+  document.getElementById('aFree').innerHTML=
+    '<div class="kv"><span>Wayback</span><span id="aFreeWay" class="mini">دوس الزرار</span></div>'
+    +'<div class="kv"><span>Tranco</span><span id="aFreeTr" class="mini">دوس الزرار</span></div>';
+  const bw=document.getElementById('btnWay'), bt=document.getElementById('btnTr');
+  if(bw) bw.onclick=function(){ waybackCheck(dom); };
+  if(bt) bt.onclick=function(){ trancoCheck(dom); };
   const buy='https://www.dynadot.com/domain/search?domain='+encodeURIComponent(dom);
   document.getElementById('aBuy').href=buy;
   document.getElementById('aBuyNote').innerHTML='بيفتح صفحة Dynadot على <span dir="ltr">'+esc(dom)+'</span> جاهزة للشراء.';
@@ -903,6 +975,156 @@ function renderAnalysisOut(){
   out.innerHTML=html;
 }
 
+
+/* ============ live RDAP search ============ */
+const RDAP={com:'https://rdap.verisign.com/com/v1/domain/',net:'https://rdap.verisign.com/net/v1/domain/'};
+let liveStop=false, liveBusy=false;
+function normQ(s){return (s||'').toLowerCase().replace(/[^a-z0-9]+/g,'');}
+function genCandidates(q,city,tlds){
+  const base=normQ(q), c=normQ(city);
+  const pre=['get','my','the','go','try','hey','new','best','top','your'];
+  const suf=['pro','hub','shop','lab','works','hq','now','zone','spot','base','direct','express','group','care','studio','supply','services','house','market','point','ly','ify','nest','forge','loop','peak','crest','ridge','grove','lane','yard','mill','cove','bay','harbor','trail','bridge','post','pilot','compass','atlas','north','summit','signal','union','field'];
+  const set=new Set();
+  const add=function(n){ if(n&&n.length>=4&&n.length<=30) set.add(n); };
+  if(base){
+    add(base);
+    if(c){ add(base+c); add(c+base); }
+    pre.forEach(function(p){ add(p+base); });
+    suf.forEach(function(x){ add(base+x); });
+    if(c) suf.slice(0,8).forEach(function(x){ add(base+c+x); });
+  }else if(c){
+    add(c); suf.forEach(function(x){ add(c+x); });
+  }
+  const names=[...set].slice(0,36);
+  const out=[];
+  names.forEach(function(n){ tlds.forEach(function(t){ out.push(n+'.'+t); }); });
+  return out;
+}
+async function rdapCheck(domain){
+  const tld=domain.split('.').pop();
+  const url=RDAP[tld]+encodeURIComponent(domain);
+  try{
+    const r=await fetch(url,{headers:{'Accept':'application/rdap+json'},cache:'no-store'});
+    if(r.status===404) return {domain:domain,status:'available'};
+    if(r.ok){
+      let j=null; try{ j=await r.json(); }catch(e){}
+      let reg=null, registrar=null;
+      if(j){
+        (j.events||[]).forEach(function(e){ if(e.eventAction==='registration'&&e.eventDate) reg=String(e.eventDate).slice(0,10); });
+        const ent=(j.entities||[]).find(function(x){ return (x.roles||[]).indexOf('registrar')>=0; });
+        if(ent&&ent.vcardArray&&ent.vcardArray[1]){ const fn=ent.vcardArray[1].find(function(v){return v[0]==='fn';}); if(fn) registrar=fn[3]; }
+      }
+      return {domain:domain,status:'taken',reg:reg,registrar:registrar};
+    }
+    return {domain:domain,status:'unknown',code:r.status};
+  }catch(e){
+    return {domain:domain,status:'unknown',err:'network'};
+  }
+}
+function liveRow(it){
+  const badge=it.status==='available'?'<span class="b g">متاح الآن</span>'
+    :it.status==='taken'?'<span class="b r">محجوز</span>'
+    :'<span class="b a">مش قادر أتأكد</span>';
+  const extra=it.status==='taken'?(it.reg?'<span class="mini">مسجّل من '+esc(it.reg)+'</span>':'')
+    :it.status==='unknown'?'<span class="mini">مفيش رد من السجل</span>':'';
+  const act=it.status==='available'
+    ?'<a class="btn dark sm" style="text-decoration:none" href="https://www.dynadot.com/domain/search?domain='+encodeURIComponent(it.domain)+'" target="_blank" rel="noopener">اشترِ ↗</a>'
+    :'';
+  return '<tr><td class="mono" dir="ltr">'+esc(it.domain)+'</td><td>'+badge+' '+extra+'</td><td>'+act+'</td></tr>';
+}
+function renderLive(){
+  const st=state.live||{ts:'',items:[]};
+  const avail=st.items.filter(function(x){return x.status==='available';}).length;
+  const taken=st.items.filter(function(x){return x.status==='taken';}).length;
+  const unk=st.items.filter(function(x){return x.status==='unknown';}).length;
+  const out=document.getElementById('liveOut');
+  if(!st.items.length){ out.innerHTML=''; return; }
+  out.innerHTML='<div class="card"><h2>النتيجة</h2>'
+    +'<p class="sub">اتفحص '+st.items.length+' اسم — '+arN(avail)+' متاح · '+arN(taken)+' محجوز'+(unk?' · '+arN(unk)+' مش متأكد':'')+' · وقت الفحص '+esc(st.ts)+'</p>'
+    +'<div class="tbl-wrap"><table style="min-width:0"><thead><tr><th>الدومين</th><th>الحالة</th><th></th></tr></thead><tbody>'
+    +st.items.map(liveRow).join('')+'</tbody></table></div>'
+    +'<p class="note" style="margin:8px 0 0">الحالة لحظة الفحص. ممكن الاسم يتسجل بعد كده بدقايق — قبل ما تدفع، اتأكد في صفحة Dynadot نفسها.</p></div>';
+}
+async function runLive(){
+  if(liveBusy) return;
+  const q=document.getElementById('liveQ').value.trim();
+  const city=document.getElementById('liveCity').value.trim();
+  const tlds=[];
+  if(document.getElementById('liveCom').checked) tlds.push('com');
+  if(document.getElementById('liveNet').checked) tlds.push('net');
+  if(!q&&!city){ toast('اكتب كلمة أو مدينة الأول'); return; }
+  if(!tlds.length){ toast('اختار .com أو .net'); return; }
+  const list=genCandidates(q,city,tlds);
+  if(!list.length){ toast('مقدرتش أولّد أسماء من الكلمة دي'); return; }
+  liveBusy=true; liveStop=false;
+  const btn=document.getElementById('liveGo'), stop=document.getElementById('liveStop');
+  btn.disabled=true; stop.style.display='';
+  state.live={ts:'',items:[]};
+  const statusEl=document.getElementById('liveStatus');
+  let done=0;
+  statusEl.textContent='بيفحص 0 من '+list.length+'…';
+  document.getElementById('liveOut').innerHTML='';
+  const queue=list.slice();
+  const workers=[];
+  for(let w=0;w<3;w++){
+    workers.push((async function(){
+      while(queue.length&&!liveStop){
+        const d=queue.shift();
+        const r=await rdapCheck(d);
+        state.live.items.push(r); done++;
+        statusEl.textContent='بيفحص '+done+' من '+list.length+'…';
+        renderLive();
+        await new Promise(function(res){ setTimeout(res,220); });
+      }
+    })());
+  }
+  await Promise.all(workers);
+  state.live.ts=new Date().toLocaleString('en-GB',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'});
+  renderLive();
+  statusEl.textContent=(liveStop?'اتوقف عند ':'خلص ')+done+' من '+list.length+' اسم.';
+  liveBusy=false; btn.disabled=false; stop.style.display='none';
+  const avail=state.live.items.filter(function(x){return x.status==='available';}).length;
+  toast(avail?'لقيت '+avail+' اسم متاح':'مفيش اسم متاح في الدفعة دي');
+}
+async function checkOne(){
+  const raw=document.getElementById('oneQ').value.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/\/.*$/,'');
+  const dom=raw.indexOf('.')>0?raw:raw+'.com';
+  const tld=dom.split('.').pop();
+  const box=document.getElementById('oneOut');
+  if(!RDAP[tld]){ box.innerHTML='<div class="banner">بفحص .com و.net بس دلوقتي.</div>'; return; }
+  box.innerHTML='<span class="mini">بيفحص '+esc(dom)+'…</span>';
+  const r=await rdapCheck(dom);
+  box.innerHTML='<div class="row" style="align-items:center"><span class="mono" dir="ltr">'+esc(dom)+'</span> '+liveRow(r).replace(/^<tr>|<\/tr>$/g,'').split('</td>')[1]+'</div>';
+  box.innerHTML=liveRow(r).replace('<tr>','<div class="row" style="align-items:center;gap:8px">').replace('</tr>','</div>').replace(/<td[^>]*>/g,'').replace(/<\/td>/g,' ');
+}
+
+/* ============ free live checks (analysis) ============ */
+async function waybackCheck(dom){
+  const el=document.getElementById('aFreeWay');
+  if(el) el.innerHTML='<span class="mini">بيسأل أرشيف الإنترنت…</span>';
+  try{
+    const r=await fetch('https://archive.org/wayback/available?url='+encodeURIComponent(dom),{cache:'no-store'});
+    const j=await r.json();
+    const c=j&&j.archived_snapshots&&j.archived_snapshots.closest;
+    if(el) el.innerHTML=c
+      ?'<span class="b g">فيه أرشيف</span> <span class="mini">آخر لقطة: '+esc(String(c.timestamp).slice(0,4)+'-'+String(c.timestamp).slice(4,6)+'-'+String(c.timestamp).slice(6,8))+'</span>'
+      :'<span class="b a">مفيش أرشيف</span> <span class="mini">يعني الاسم غالبًا ما اشتغلش قبل كده</span>';
+  }catch(e){ if(el) el.innerHTML='<span class="b a">الأرشيف مردّش</span>'; }
+}
+async function trancoCheck(dom){
+  const el=document.getElementById('aFreeTr');
+  if(el) el.innerHTML='<span class="mini">بيسأل Tranco…</span>';
+  try{
+    const r=await fetch('https://tranco-list.eu/api/ranks/domain/'+encodeURIComponent(dom),{cache:'no-store'});
+    if(r.status===404){ if(el) el.innerHTML='<span class="b">مش في Tranco</span> <span class="mini">مفيش ترافيك معروف</span>'; return; }
+    const j=await r.json();
+    const last=(j.ranks||[])[0];
+    if(el) el.innerHTML=last
+      ?'<span class="b g">مرتّب في Tranco</span> <span class="mini">#'+arN(last.rank)+' يوم '+esc(last.date)+'</span>'
+      :'<span class="b">مش في Tranco</span>';
+  }catch(e){ if(el) el.innerHTML='<span class="b a">Tranco مردّش</span>'; }
+}
+
 /* ============ events ============ */
 function go(s){
   document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('on',x.id===s));
@@ -911,6 +1133,7 @@ function go(s){
   if(s==='s2') renderProspects();
   if(s==='s3'){renderPlan();}
   if(s==='s4'){renderAnalysis();}
+  if(s==='s5'){renderLive();}
 }
 document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab'); if(b) go(b.dataset.s);});
 ['ext','vol','cpc','comp','atom','gd','sedo','maps'].forEach(function(f){
@@ -918,6 +1141,18 @@ document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.cl
   if(el) el.addEventListener('input',function(){
     const k=document.getElementById('aDomain').value;
     analysisOf(k)[f]=el.value; save(); renderAnalysisOut();
+  });
+});
+document.getElementById('liveGo').addEventListener('click',runLive);
+document.getElementById('liveStop').addEventListener('click',function(){ liveStop=true; });
+document.getElementById('oneGo').addEventListener('click',checkOne);
+document.getElementById('oneQ').addEventListener('keydown',function(e){ if(e.key==='Enter') checkOne(); });
+['resMaps','resYelp'].forEach(function(id){
+  document.getElementById(id).addEventListener('input',function(e){
+    const k=document.getElementById('pDomain').value;
+    state.res[k]=state.res[k]||{};
+    state.res[k][id==='resMaps'?'maps':'yelp']=e.target.value;
+    save(); renderProspects();
   });
 });
 document.getElementById('aDomain').addEventListener('change',function(e){
