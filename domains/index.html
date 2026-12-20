@@ -161,20 +161,28 @@ td .del{background:#ffe9f1;color:#a51e4c;border:0;border-radius:9px;padding:5px 
   <section class="screen on" id="s1">
     <div id="srcBanner"></div>
 
+    <div class="card" style="padding:12px">
+      <label class="f">ابحث في الدومينات المتاحة دلوقتي</label>
+      <div class="row" style="gap:8px;flex-wrap:nowrap">
+        <input type="text" id="q" placeholder="اسم الدومين أو النيتش أو المدينة…" style="font-size:14px;padding:11px 12px">
+        <button class="btn ghost sm" id="qClear" style="flex:0 0 auto">✕</button>
+      </div>
+      <p class="mini" id="countLine" style="margin:8px 0 0">—</p>
+    </div>
+
     <div class="card">
       <div class="row" style="justify-content:space-between">
         <div>
           <h2>فلترة الدومينات</h2>
-          <p class="sub" id="countLine">—</p>
+          <p class="sub">النيتش والولاية والسعر وطول الاسم</p>
         </div>
         <button class="btn ghost sm" id="refreshBtn">⟳ حدّث</button>
       </div>
       <div class="grid2" style="margin-bottom:8px">
-        <div><label class="f">بحث بالاسم</label><input type="text" id="q" placeholder="bright…"></div>
         <div><label class="f">النيتش</label><select id="fNiche"><option value="">كل النيتشات</option></select></div>
-      </div>
-      <div class="grid3" style="margin-bottom:8px">
         <div><label class="f">الولاية</label><select id="fState"><option value="">كل الولايات</option></select></div>
+      </div>
+      <div class="grid2" style="margin-bottom:8px">
         <div><label class="f">أقصى تقييم ($)</label><input type="number" id="fPrice" placeholder="10000" min="0" step="100"></div>
         <div><label class="f">طول الاسم</label><select id="fLen">
           <option value="">أي طول</option><option value="s">قصير (٨ حروف أو أقل)</option>
@@ -358,12 +366,13 @@ function srcBanner(){
 
 /* ============ screen 1 ============ */
 function niches(){return [...new Set(DATA.domains.map(d=>d.niche_ar).filter(Boolean))];}
-function states(){return [...new Set(DATA.domains.map(d=>d.state).filter(Boolean))].sort();}
+function states(){return Object.keys(US_STATES).sort();}
 
 function fillFilters(){
   const n=document.getElementById('fNiche'), s=document.getElementById('fState');
   n.innerHTML='<option value="">كل النيتشات</option>'+niches().map(x=>'<option>'+esc(x)+'</option>').join('');
-  s.innerHTML='<option value="">كل الولايات</option>'+states().map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');
+  const have=new Set(DATA.domains.map(d=>d.state).filter(Boolean));
+  s.innerHTML='<option value="">كل الولايات ('+arN(50)+')</option>'+states().map(x=>'<option value="'+esc(x)+'">'+esc(x)+' — '+esc(US_STATES[x])+(have.has(x)?'':' ·')+'</option>').join('');
 }
 function filtered(){
   const q=(document.getElementById('q').value||'').trim().toLowerCase();
@@ -372,7 +381,7 @@ function filtered(){
   const pr=parseFloat(document.getElementById('fPrice').value);
   const ln=document.getElementById('fLen').value;
   return DATA.domains.filter(d=>{
-    if(q && !(d.name+d.tld).toLowerCase().includes(q) && !(d.niche_ar||'').includes(q) && !(d.niche_en||'').toLowerCase().includes(q)) return false;
+    if(q && !(d.name+d.tld).toLowerCase().includes(q) && !(d.niche_ar||'').includes(q) && !(d.niche_en||'').toLowerCase().includes(q) && !(d.city||'').toLowerCase().includes(q) && !(d.state||'').toLowerCase().includes(q)) return false;
     if(ni && d.niche_ar!==ni) return false;
     if(st && d.state!==st) return false;
     if(!isNaN(pr)){ if(!has(d.valuation)||Number(d.valuation)>pr) return false; }
@@ -807,6 +816,7 @@ document.getElementById('planDomain').addEventListener('change',()=>{save();rend
   const el=document.getElementById(id);
   el.addEventListener('input',renderCards); el.addEventListener('change',renderCards);
 });
+document.getElementById('qClear').addEventListener('click',()=>{document.getElementById('q').value='';renderCards();});
 document.getElementById('resetF').addEventListener('click',()=>{
   ['q','fNiche','fState','fPrice','fLen'].forEach(id=>document.getElementById(id).value='');
   renderCards();
