@@ -1080,7 +1080,7 @@ function renderIdeas(){
         <span class="tag">${idea.rec?'اشتراك شهري':'بيع لمرة واحدة'}</span>
         <span class="tag g">≈ ${fmt1(a.h)} ساعة بناء</span>
         <span class="tag g">≈ ${fmt1(a.c)} ساعة/شهر متابعة</span>
-        <span class="tag">سعر مقبول ${fmt(band[0],m.cur)} – ${fmt(band[1],m.cur)}</span>
+        <span class="tag">سعر مقبول من ${fmt(band[0],m.cur)} لـ ${fmt(band[1],m.cur)}</span>
       </div>
       <div class="why">ليه العميل بيدفع: ${esc(p.w)}</div>
     </div>`;
@@ -1289,11 +1289,11 @@ function genVideo(){
   const f=(S.field||'شغلك').trim(), cur=m.cur;
   const price=fmt(num((S.build||{}).price),cur);
   const per=ARCH[idea.arch].rec?'في الشهر':'مرة واحدة';
-  return `[٠–٥ ثواني] لو إنت من ${f}، المشكلة اللي بتاكل منك فلوس مش اللي إنت فاكرها.
-[٥–١٢] ${p.t} — ${p.w}
-[١٢–٢٢] عملت ${idea.name}: ${idea.delivery}.
-[٢٢–٣٠] بـ ${price} ${per}، وبتوفر لك شغل متكرر كل يوم.
-[٣٠–٣٥] لو عايز تشوف نموذج، ابعتلي كلمة «تجربة» على واتساب.`;
+  return `[من ٠ لـ ٥ ثواني] لو إنت من ${f}، المشكلة اللي بتاكل منك فلوس مش اللي إنت فاكرها.
+[من ٥ لـ ١٢ ثانية] ${p.t} — ${p.w}
+[من ١٢ لـ ٢٢ ثانية] عملت ${idea.name}: ${idea.delivery}.
+[من ٢٢ لـ ٣٠ ثانية] بـ ${price} ${per}، وبتوفر لك شغل متكرر كل يوم.
+[من ٣٠ لـ ٣٥ ثانية] لو عايز تشوف نموذج، ابعتلي كلمة «تجربة» على واتساب.`;
 }
 function calcPlan(){
   const b=S.build||{}, m=market(), st=listStats();
@@ -1387,7 +1387,7 @@ function renderBuildOut(){
         <thead><tr><th>لو كلمت</th><th>عملاء</th><th>إيراد</th><th>صافي</th></tr></thead>
         <tbody>${scen}</tbody>
       </table>
-      <p class="sub" style="margin-top:10px">${r.profit>=0?'بالأرقام دي الشغل مربح.':'بالأرقام دي الشغل مش مربح: قلّل ساعاتك أو ارفع السعر أو اختار حل أخف.'} ${r.clients<1?'<b>قايمتك صغيرة:</b> '+r.reachable+' صف مش كفاية لعميل واحد. الهدف الواقعي ٥٠–١٠٠ صف لكل منطقة، والجدول فوق بيوريك الأرقام على أحجام أكبر.':''}</p>
+      <p class="sub" style="margin-top:10px">${r.profit>=0?'بالأرقام دي الشغل مربح.':'بالأرقام دي الشغل مش مربح: قلّل ساعاتك أو ارفع السعر أو اختار حل أخف.'} ${r.clients<1?'<b>قايمتك صغيرة:</b> '+r.reachable+' صف مش كفاية لعميل واحد. الهدف الواقعي من ٥٠ لـ ١٠٠ صف لكل منطقة، والجدول فوق بيوريك الأرقام على أحجام أكبر.':''}</p>
     </div>`;
   const th=$('#printHeadTitle'); if(th) th.textContent='خطة الفكرة ودراسة الجدوى';
   const ae=document.activeElement;
@@ -1482,14 +1482,14 @@ function planHtml(){
     <h3 class="ph">خطة التنفيذ</h3>
     <ol class="steps">
       <li><b>أسبوع ١ — تحقق:</b> كلم ${Math.min(20,st.reachable||20)} من القايمة واسألهم: «${esc(p.q)}». الهدف: ٣ يؤكدوا المشكلة.</li>
-      <li><b>أسبوع ١–٢ — نموذج:</b> اعمل نسخة واحدة في ≈ ${fmt1(r.hoursBuild)} ساعة، واعرضها على ٢ من اللي أكدوا مجانًا مقابل رأيهم وتقييم مكتوب.</li>
-      <li><b>أسبوع ٢–٤ — أول عميل دافع:</b> ابعت للباقي (${Math.max(0,(st.reachable||0)-20)} صف) بعرض واضح: ${esc(idea.delivery)} بـ ${fmt(r.price,cur)}. الهدف: ${Math.max(1,Math.round(r.clients))} عميل.</li>
+      <li><b>من أسبوع ١ لأسبوع ٢ — نموذج:</b> اعمل نسخة واحدة في ≈ ${fmt1(r.hoursBuild)} ساعة، واعرضها على ٢ من اللي أكدوا مجانًا مقابل رأيهم وتقييم مكتوب.</li>
+      <li><b>من أسبوع ٢ لأسبوع ٤ — أول عميل دافع:</b> ابعت للباقي (${Math.max(0,(st.reachable||0)-20)} صف) بعرض واضح: ${esc(idea.delivery)} بـ ${fmt(r.price,cur)}. الهدف: ${Math.max(1,Math.round(r.clients))} عميل.</li>
       <li><b>شهر ٢ — تحسين:</b> بعد أول ٣ عملاء ارفع السعر ٢٠٪ أو زوّد بند، وجمّع تقييمات ونتايج مكتوبة.</li>
       <li><b>شهر ٣ — توسّع:</b> قايمة أكبر (${r.leadsForTarget||'—'} صف للهدف) أو مجال/منطقة تانية بنفس الحل.</li>
     </ol>
   </div>
   <div class="result">
-    <h3 class="ph">سكريبت فيديو قصير (٣٠–٣٥ ثانية)</h3>
+    <h3 class="ph">سكريبت فيديو قصير (من ٣٠ لـ ٣٥ ثانية)</h3>
     <textarea id="videoText" style="min-height:170px;font-size:13px;line-height:1.9">${esc(S.video||genVideo())}</textarea>
     <div class="btns no-print">
       <button class="btn ghost mini" id="btnRegenVideo">ولّد تاني</button>
@@ -1536,8 +1536,8 @@ ${S.video||genVideo()}
 
 خطة التنفيذ:
 1) أسبوع ١: كلم ${Math.min(20,st.reachable||20)} واسأل سؤال التحقق.
-2) أسبوع ١–٢: نموذج واحد في ${fmt1(r.hoursBuild)} ساعة.
-3) أسبوع ٢–٤: عرض على الباقي، الهدف ${Math.max(1,Math.round(r.clients))} عميل.
+2) من أسبوع ١ لأسبوع ٢: نموذج واحد في ${fmt1(r.hoursBuild)} ساعة.
+3) من أسبوع ٢ لأسبوع ٤: عرض على الباقي، الهدف ${Math.max(1,Math.round(r.clients))} عميل.
 4) شهر ٢: ارفع السعر ٢٠٪ وجمّع نتايج.
 5) شهر ٣: قايمة أكبر أو مجال تاني.`;
 }
@@ -2032,11 +2032,11 @@ function buildFile(gen){
   if(gen==='reels'){
     const price=fmt(num((S.build||{}).price),m.cur);
     const rows=[
-      {t:'٠–٣ ثواني',line:esc(cfg.hook||''),vo:'بصوت واثق: '+esc(cfg.hook||''),shot:'كلوز أب على الوجه — حركة سريعة'},
-      {t:'٣–١٠',line:esc(p?p.t:''),vo:'اشرح المشكلة في جملة واحدة: '+esc(p?p.w:''),shot:'لقطة للمشكلة الحقيقية (موبايل، ورق، طابور)'},
-      {t:'١٠–٢٠',line:esc(idea.name||''),vo:'اعرض الحل: '+esc(idea.delivery||''),shot:'سكرين ريكوردينج أو لقطة للشاشة'},
-      {t:'٢٠–٢٧',line:price,vo:'السعر واضح: '+price,shot:'لقطة قريبة على السعر مكتوب على الشاشة'},
-      {t:'٢٧–٣٠',line:'ابعتلي «تجربة»',vo:'دعوة واضحة: ابعتلي كلمة تجربة على واتساب',shot:'لقطة للزر/الرسالة + الشعار'}
+      {t:'من ٠ لـ ٣ ثواني',line:esc(cfg.hook||''),vo:'بصوت واثق: '+esc(cfg.hook||''),shot:'كلوز أب على الوجه — حركة سريعة'},
+      {t:'من ٣ لـ ١٠ ثواني',line:esc(p?p.t:''),vo:'اشرح المشكلة في جملة واحدة: '+esc(p?p.w:''),shot:'لقطة للمشكلة الحقيقية (موبايل، ورق، طابور)'},
+      {t:'من ١٠ لـ ٢٠ ثانية',line:esc(idea.name||''),vo:'اعرض الحل: '+esc(idea.delivery||''),shot:'سكرين ريكوردينج أو لقطة للشاشة'},
+      {t:'من ٢٠ لـ ٢٧ ثانية',line:price,vo:'السعر واضح: '+price,shot:'لقطة قريبة على السعر مكتوب على الشاشة'},
+      {t:'من ٢٧ لـ ٣٠ ثانية',line:'ابعتلي «تجربة»',vo:'دعوة واضحة: ابعتلي كلمة تجربة على واتساب',shot:'لقطة للزر/الرسالة + الشعار'}
     ];
     return {name:'reels-'+slug(S.field)+'.html', html:fill(TPL_REELS,{COLOR:cfg.color||'#5b46e5',TITLE:'سكريبت ريلز — '+(S.field||''),
       FIELD:esc(S.field||''), SOLUTION:esc(idea.name||''), DURATION:'30', ROWS_JSON:JSON.stringify(rows)})};
@@ -2068,7 +2068,7 @@ const GCONF={
     {k:'items',l:'أصناف ابتدائية — سطر لكل صنف: اسم، كمية، حد أدنى',type:'textarea'}],
   booking:[{k:'title',l:'اسم الصفحة'},{k:'color',l:'اللون',type:'color'},
     {k:'services',l:'الخدمات — سطر لكل خدمة: اسم، سعر، مدة بالدقايق',type:'textarea'},
-    {k:'open',l:'بداية العمل (ساعة 0–23)',type:'number'},{k:'close',l:'نهاية العمل (ساعة 1–24)',type:'number'},
+    {k:'open',l:'بداية العمل (من 0 لـ 23)',type:'number'},{k:'close',l:'نهاية العمل (من 1 لـ 24)',type:'number'},
     {k:'wa',l:'رقم واتساب للاستلام (بصيغة دولية، مثال 201001234567)'}],
   menu:[{k:'title',l:'اسم اللستة'},{k:'color',l:'اللون',type:'color'},{k:'cur',l:'العملة'},
     {k:'menu',l:'الأصناف — سطر لكل صنف: القسم | الصنف | السعر | وصف',type:'textarea'}],
