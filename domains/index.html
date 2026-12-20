@@ -371,8 +371,9 @@ function states(){return Object.keys(US_STATES).sort();}
 function fillFilters(){
   const n=document.getElementById('fNiche'), s=document.getElementById('fState');
   n.innerHTML='<option value="">كل النيتشات</option>'+niches().map(x=>'<option>'+esc(x)+'</option>').join('');
-  const have=new Set(DATA.domains.map(d=>d.state).filter(Boolean));
-  s.innerHTML='<option value="">كل الولايات ('+arN(50)+')</option>'+states().map(x=>'<option value="'+esc(x)+'">'+esc(x)+' — '+esc(US_STATES[x])+(have.has(x)?'':' ·')+'</option>').join('');
+  const cnt={};
+  DATA.domains.forEach(d=>{ if(d.state) cnt[d.state]=(cnt[d.state]||0)+1; });
+  s.innerHTML='<option value="">كل الولايات ('+arN(50)+')</option>'+states().map(x=>'<option value="'+esc(x)+'">'+esc(x)+' — '+esc(US_STATES[x])+(cnt[x]?' ('+arN(cnt[x])+')':'')+'</option>').join('');
 }
 function filtered(){
   const q=(document.getElementById('q').value||'').trim().toLowerCase();
