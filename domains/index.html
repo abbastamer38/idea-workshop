@@ -811,7 +811,7 @@ function renderCards(){
     if(has(d.extensions_registered)&&Number(d.extensions_registered)>0) badges.push('<span class="b">'+arN(d.extensions_registered)+' امتداد</span>');
     let kv='';
     if(has(d.valuation)) kv+='<div class="kv"><span>تقييم تقديري</span><b>'+money(d.valuation)+'</b></div>';
-    if(has(d.reg_price)) kv+='<div class="kv"><span>سعر التسجيل (سنة)</span><b>'+money(d.reg_price)+'</b></div>';
+    if(has(d.reg_price)) kv+='<div class="kv"><span>سعر التسجيل العادي (سنة)</span><b>'+money(d.reg_price)+'</b></div>';
     return '<div class="dcard">'
       +'<div class="dn" dir="ltr" style="text-align:right">'+esc(d.name)+'<i>'+esc(d.tld)+'</i></div>'
       +(badges.length?'<div class="badges">'+badges.join('')+'</div>':'')
@@ -829,7 +829,7 @@ function renderCards(){
   document.getElementById('domTable').style.display=VIEW==='cards'?'none':'block';
 }
 function tableHTML(list){
-  return '<div class="tbl-wrap"><table><thead><tr><th>الدومين</th><th>النيتش</th><th>المدينة</th><th>أول تسجيل</th><th>امتدادات</th><th>تقييم</th><th>تسجيل/سنة</th><th></th></tr></thead><tbody>'
+  return '<div class="tbl-wrap"><table><thead><tr><th>الدومين</th><th>النيتش</th><th>المدينة</th><th>أول تسجيل</th><th>امتدادات</th><th>تقييم</th><th>تسجيل عادي/سنة</th><th></th></tr></thead><tbody>'
     +list.map(d=>'<tr><td class="mono" dir="ltr">'+esc(d.name)+esc(d.tld)+'</td><td>'+esc(d.niche_ar||d.niche_en||'')+'</td>'
       +'<td>'+esc([d.city,d.state].filter(has).join(' '))+'</td><td dir="ltr">'+esc(d.first_registered||'')+'</td>'
       +'<td>'+arN(has(d.extensions_registered)&&Number(d.extensions_registered)>0?d.extensions_registered:'')+'</td>'
