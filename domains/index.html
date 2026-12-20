@@ -237,7 +237,7 @@ td .del{background:#ffe9f1;color:#a51e4c;border:0;border-radius:9px;padding:5px 
   <!-- ===== SCREEN 3 ===== -->
   <section class="screen" id="s3">
     <div class="card">
-      <h2>خطة البيع — ٥ مراحل</h2>
+      <h2>خطة البيع — خمس مراحل</h2>
       <p class="sub">السعر والهدف بيتعدّلوا ويتحفظوا. السعر الافتراضي مبني على التقييم التقديري للدومين.</p>
       <label class="f">الدومين</label>
       <select id="planDomain"></select>
@@ -320,7 +320,10 @@ function toast(m){const t=document.getElementById('toast');t.textContent=m;t.cla
   clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200);}
 
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money=n=>'<span dir="ltr" class="money">$'+(Number(n)||0).toLocaleString('en-US')+'</span>';
+const has=v=>v!==null&&v!==undefined&&String(v).trim()!=='';
+const arN=v=>String(v==null?'':v).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const usd=n=>'$'+Number(n).toLocaleString('ar-EG');
+const money=n=>has(n)?'<span dir="ltr" class="money">'+usd(n)+'</span>':'';
 const key=d=>d.name+d.tld;
 
 /* ============ load day file ============ */
@@ -372,7 +375,7 @@ function filtered(){
     if(q && !(d.name+d.tld).toLowerCase().includes(q) && !(d.niche_ar||'').includes(q) && !(d.niche_en||'').toLowerCase().includes(q)) return false;
     if(ni && d.niche_ar!==ni) return false;
     if(st && d.state!==st) return false;
-    if(!isNaN(pr) && (Number(d.valuation)||0)>pr) return false;
+    if(!isNaN(pr)){ if(!has(d.valuation)||Number(d.valuation)>pr) return false; }
     const L=(d.name||'').length;
     if(ln==='s'&&L>8) return false;
     if(ln==='m'&&(L<9||L>14)) return false;
@@ -381,25 +384,37 @@ function filtered(){
   });
 }
 function compLine(d){
-  const c=(d.comps||[]).slice(0,3);
+  const c=(d.comps||[]).filter(x=>x&&(has(x.name)||has(x.price)));
   if(!c.length) return '';
-  return '<div class="comps"><b style="color:#4a5578">مبيعات مشابهة:</b><br>'+c.map(x=>'<span dir="ltr" style="display:inline-block">'+esc(x.name)+' — $'+Number(x.price||0).toLocaleString('en-US')+'</span> <span class="mini">('+esc(x.date||'')+')</span>').join('<br>')+'</div>';
+  return '<div class="comps"><b style="color:#4a5578">مبيعات مشابهة:</b><br>'+c.slice(0,3).map(x=>{
+    const bits=[];
+    if(has(x.name)) bits.push('<span dir="ltr" style="display:inline-block">'+esc(x.name)+'</span>');
+    if(has(x.price)) bits.push('<span dir="ltr">'+usd(x.price)+'</span>');
+    if(has(x.date)) bits.push('<span class="mini">('+esc(x.date)+')</span>');
+    return bits.join(' ');
+  }).join('<br>')+'</div>';
 }
 function renderCards(){
   const list=filtered();
-  document.getElementById('countLine').textContent=list.length+' دومين من '+DATA.domains.length;
+  document.getElementById('countLine').textContent=arN(list.length)+' دومين من '+arN(DATA.domains.length);
   const box=document.getElementById('domCards');
   if(!list.length){box.innerHTML='<div class="empty">مفيش دومين مطابق للفلاتر دي.</div>';document.getElementById('domTable').innerHTML='';return;}
   box.innerHTML=list.map(d=>{
     const k=key(d);
+    const badges=[];
+    const niche=d.niche_ar||d.niche_en;
+    if(has(niche)) badges.push('<span class="b v">'+esc(niche)+'</span>');
+    const place=[d.city,d.state].filter(has).join(' · ');
+    if(place) badges.push('<span class="b">'+esc(place)+'</span>');
+    if(has(d.first_registered)) badges.push('<span class="b a">مسجّل من '+arN(String(d.first_registered).slice(0,4))+'</span>');
+    if(has(d.extensions_registered)&&Number(d.extensions_registered)>0) badges.push('<span class="b">'+arN(d.extensions_registered)+' امتداد</span>');
+    let kv='';
+    if(has(d.valuation)) kv+='<div class="kv"><span>تقييم تقديري</span><b>'+money(d.valuation)+'</b></div>';
+    if(has(d.reg_price)) kv+='<div class="kv"><span>سعر التسجيل (سنة)</span><b>'+money(d.reg_price)+'</b></div>';
     return '<div class="dcard">'
       +'<div class="dn" dir="ltr" style="text-align:right">'+esc(d.name)+'<i>'+esc(d.tld)+'</i></div>'
-      +'<div class="badges"><span class="b v">'+esc(d.niche_ar||d.niche_en||'—')+'</span>'
-      +'<span class="b">'+esc(d.city||'')+(d.state?' · '+esc(d.state):'')+'</span>'
-      +(d.first_registered?'<span class="b a">مسجّل من '+esc(String(d.first_registered).slice(0,4))+'</span>':'')
-      +'<span class="b">'+esc(d.extensions_registered||0)+' امتداد</span></div>'
-      +'<div class="kv"><span>تقييم تقديري</span><b>'+money(d.valuation)+'</b></div>'
-      +'<div class="kv"><span>سعر التسجيل</span><b dir="ltr">$'+Number(d.reg_price||0).toFixed(0)+'/سنة</b></div>'
+      +(badges.length?'<div class="badges">'+badges.join('')+'</div>':'')
+      +kv
       +compLine(d)
       +'<div class="row" style="margin-top:auto">'
       +'<button class="btn sm" data-pros="'+esc(k)+'">العملاء المحتملون →</button>'
@@ -412,10 +427,11 @@ function renderCards(){
 }
 function tableHTML(list){
   return '<div class="tbl-wrap"><table><thead><tr><th>الدومين</th><th>النيتش</th><th>المدينة</th><th>أول تسجيل</th><th>امتدادات</th><th>تقييم</th><th>تسجيل/سنة</th><th></th></tr></thead><tbody>'
-    +list.map(d=>'<tr><td class="mono" dir="ltr">'+esc(d.name)+esc(d.tld)+'</td><td>'+esc(d.niche_ar||'')+'</td>'
-      +'<td>'+esc(d.city||'')+' '+esc(d.state||'')+'</td><td dir="ltr">'+esc(d.first_registered||'')+'</td>'
-      +'<td>'+esc(d.extensions_registered||0)+'</td><td>'+money(d.valuation)+'</td>'
-      +'<td dir="ltr">$'+Number(d.reg_price||0).toFixed(0)+'</td>'
+    +list.map(d=>'<tr><td class="mono" dir="ltr">'+esc(d.name)+esc(d.tld)+'</td><td>'+esc(d.niche_ar||d.niche_en||'')+'</td>'
+      +'<td>'+esc([d.city,d.state].filter(has).join(' '))+'</td><td dir="ltr">'+esc(d.first_registered||'')+'</td>'
+      +'<td>'+arN(has(d.extensions_registered)&&Number(d.extensions_registered)>0?d.extensions_registered:'')+'</td>'
+      +'<td>'+money(d.valuation)+'</td>'
+      +'<td dir="ltr">'+(has(d.reg_price)?usd(d.reg_price):'')+'</td>'
       +'<td><button class="btn sm" data-pros="'+esc(key(d))+'">العملاء</button></td></tr>').join('')
     +'</tbody></table></div>';
 }
@@ -451,11 +467,11 @@ function renderProspects(){
   const counts={ready:0,need:0,sent:0,replied:0,noreply:0};
   list.forEach(p=>{const s=statusOf(p); if(s.t==='جاهز')counts.ready++; else if(s.t==='محتاج إيميل')counts.need++; else if(s.t==='اتواصلت')counts.sent++; else if(s.t==='رد')counts.replied++; else counts.noreply++;});
   document.getElementById('pStats').innerHTML=
-    '<div class="stat"><b>'+list.length+'</b><span>الإجمالي</span></div>'
-    +'<div class="stat"><b style="color:#0a6b46">'+counts.ready+'</b><span>جاهز</span></div>'
-    +'<div class="stat"><b style="color:#a51e4c">'+counts.need+'</b><span>محتاج إيميل</span></div>'
-    +'<div class="stat"><b style="color:#8a5a00">'+counts.sent+'</b><span>اتواصلت</span></div>'
-    +'<div class="stat"><b style="color:#0a6b46">'+counts.replied+'</b><span>رد</span></div>';
+    '<div class="stat"><b>'+arN(list.length)+'</b><span>الإجمالي</span></div>'
+    +'<div class="stat"><b style="color:#0a6b46">'+arN(counts.ready)+'</b><span>جاهز</span></div>'
+    +'<div class="stat"><b style="color:#a51e4c">'+arN(counts.need)+'</b><span>محتاج إيميل</span></div>'
+    +'<div class="stat"><b style="color:#8a5a00">'+arN(counts.sent)+'</b><span>اتواصلت</span></div>'
+    +'<div class="stat"><b style="color:#0a6b46">'+arN(counts.replied)+'</b><span>رد</span></div>';
 
   const box=document.getElementById('pTable');
   if(!list.length){
@@ -466,7 +482,7 @@ function renderProspects(){
     +list.map((p,i)=>{
       const s=statusOf(p);
       return '<tr>'
-        +'<td>'+(i+1)+'</td>'
+        +'<td>'+arN(i+1)+'</td>'
         +'<td><input type="text" value="'+esc(p.name)+'" data-f="name" data-i="'+i+'" style="min-width:130px"></td>'
         +'<td dir="ltr" class="mono" style="white-space:nowrap">'+esc(p.phone||'—')+'</td>'
         +'<td dir="ltr" style="text-align:left;white-space:nowrap">'+esc(p.addr||'—')+'</td>'
@@ -621,21 +637,22 @@ function msgVars(){
   const p=list[idx]||{name:'{business}'};
   const plan=planOf(k);
   const price=document.getElementById('msgPrice').value||(plan[2]&&plan[2].price)||d.valuation||0;
-  return {
+  const base={
     business:p.name||'{business}',
     domain:(d.name||'')+(d.tld||''),
     niche:d.niche_ar||'',
     city:(d.city||'')+(d.state?'، '+d.state:''),
-    price:'$'+Number(price).toLocaleString('en-US'),
     from:document.getElementById('msgFrom').value||'[اسمك]'
   };
+  return {ar:Object.assign({},base,{price:'$'+Number(price).toLocaleString('ar-EG')}),
+          en:Object.assign({},base,{price:'$'+Number(price).toLocaleString('en-US'),from:base.from==='[اسمك]'?'[your name]':base.from})};
 }
 function fill(t,v){return String(t).replace(/\{business\}/g,v.business).replace(/\{domain\}/g,v.domain)
   .replace(/\{niche\}/g,v.niche).replace(/\{city\}/g,v.city).replace(/\{price\}/g,v.price).replace(/\{from\}/g,v.from);}
 function fillMsg(){
   const v=msgVars();
-  const ar=fill(tpl('ar',TPL_AR_DEFAULT),v), en=fill(tpl('en',TPL_EN_DEFAULT),v);
-  const fa=fill(tpl('fuar',FU_AR_DEFAULT),v), fe=fill(tpl('fuen',FU_EN_DEFAULT),v);
+  const ar=fill(tpl('ar',TPL_AR_DEFAULT),v.ar), en=fill(tpl('en',TPL_EN_DEFAULT),v.en);
+  const fa=fill(tpl('fuar',FU_AR_DEFAULT),v.ar), fe=fill(tpl('fuen',FU_EN_DEFAULT),v.en);
   document.getElementById('prevAr').textContent=ar;
   document.getElementById('prevEn').textContent=en;
   document.getElementById('prevFuAr').textContent=fa;
