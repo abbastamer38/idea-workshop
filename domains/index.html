@@ -352,6 +352,7 @@ td .del{background:#ffe9f1;color:#a51e4c;border:0;border-radius:9px;padding:5px 
         <div><label class="f">بحث شهري (Keyword Planner)</label><input type="number" id="aVol" min="0" step="10" placeholder="مثال 480"></div>
         <div><label class="f">سعر النقرة $ (CPC)</label><input type="number" id="aCpc" min="0" step="0.1" placeholder="مثال 2.4"></div>
         <div><label class="f">متوسط مبيعات مشابهة $ (NameBio)</label><input type="number" id="aComp" min="0" step="50" placeholder="مثال 1200"></div>
+        <div><label class="f">تقييم HumbleWorth $</label><input type="number" id="aHumble" min="0" step="50" placeholder="من التقييم الفوري"></div>
         <div><label class="f">تقييم Atom $</label><input type="number" id="aAtom" min="0" step="50" placeholder="—"></div>
         <div><label class="f">تقييم GoDaddy $</label><input type="number" id="aGd" min="0" step="50" placeholder="—"></div>
         <div><label class="f">تقييم Sedo $</label><input type="number" id="aSedo" min="0" step="50" placeholder="—"></div>
@@ -1145,7 +1146,7 @@ function exportAll(){
 
 /* ============ screen 4: domain analysis ============ */
 function analysisOf(k){
-  state.analysis[k]=state.analysis[k]||{ext:'',vol:'',cpc:'',comp:'',atom:'',gd:'',sedo:'',maps:''};
+  state.analysis[k]=state.analysis[k]||{ext:'',vol:'',cpc:'',comp:'',humble:'',atom:'',gd:'',sedo:'',maps:''};
   return state.analysis[k];
 }
 const numv=v=>{const n=parseFloat(v);return isNaN(n)?0:n;};
@@ -1154,9 +1155,9 @@ function analysisLinks(d){
   const L=[
     ['dotdb — امتدادات محجوزة','https://dotdb.com/search?keyword='+encodeURIComponent(label)],
     ['NameBio — مبيعات مشابهة','https://namebio.com/'+encodeURIComponent(label)],
-    ['GoDaddy — تقييم','https://www.godaddy.com/domain-value-appraisal?domain='+encodeURIComponent(dom)],
-    ['Sedo — تقييم','https://sedo.com/search/details/?domain='+encodeURIComponent(dom)],
-    ['Atom — تقييم','https://www.atom.com/'],
+    ['GoDaddy — صفحة التقييم (الزق الاسم)','https://www.godaddy.com/domain-value-appraisal'],
+    ['Sedo — عرض سعر من وسيط (بياخد الاسم)','https://sedo.com/brokerage?domain='+encodeURIComponent(dom)],
+    ['Atom — السوق (اكتب الاسم)','https://www.atom.com/'],
     ['Google Trends — بحث','https://trends.google.com/trends/explore?q='+encodeURIComponent(label)+'&geo=US'],
     ['Keyword Planner — بحث وCPC','https://ads.google.com/aw/keywordplanner/ideas/new']
   ];
@@ -1187,12 +1188,13 @@ function renderAnalysis(){
     +'<button class="btn ghost sm" id="btnTr">ترتيب Tranco</button>'
     +'<a class="btn ghost sm" style="text-decoration:none" href="https://www.google.com/search?q=site%3A'+encodeURIComponent(dom)+'" target="_blank" rel="noopener">صفحات جوجل المفهرسة ↗</a>'
     +'<a class="btn ghost sm" style="text-decoration:none" href="https://mxtoolbox.com/SuperTool.aspx?action=blacklist%3a'+encodeURIComponent(dom)+'" target="_blank" rel="noopener">فحص البلاك ليست ↗</a>'
-    +'<a class="btn ghost sm" style="text-decoration:none" href="https://humbleworth.com/" target="_blank" rel="noopener">HumbleWorth ↗</a>'
+    +'<a class="btn dark sm" style="text-decoration:none" href="https://humbleworth.com/valuation/single?domain='+encodeURIComponent(dom)+'" target="_blank" rel="noopener">تقييم فوري — HumbleWorth ↗</a>'
     +'<a class="btn ghost sm" style="text-decoration:none" href="https://www.nameworth.com/" target="_blank" rel="noopener">NameWorth ↗</a>'
     +'<a class="btn ghost sm" style="text-decoration:none" href="https://estibot.com/" target="_blank" rel="noopener">Estibot ↗</a>';
   document.getElementById('aFree').innerHTML=
     '<div class="kv"><span>Wayback</span><span id="aFreeWay" class="mini">دوس الزرار</span></div>'
-    +'<div class="kv"><span>Tranco</span><span id="aFreeTr" class="mini">دوس الزرار</span></div>';
+    +'<div class="kv"><span>Tranco</span><span id="aFreeTr" class="mini">دوس الزرار</span></div>'
+    +'<p class="note" style="margin:8px 0 0">HumbleWorth بيفتح تقييم الدومين ده على طول، من غير حساب ولا تسجيل — خد الرقم اللي يظهر والصقه في خانة «تقييم HumbleWorth» تحت. Estibot بيطلب تسجيل أو حد يومي للزوار. NameWorth كان واقف وقت التجربة (خطأ 522 من Cloudflare).</p>';
   const bw=document.getElementById('btnWay'), bt=document.getElementById('btnTr');
   if(bw) bw.onclick=function(){ waybackCheck(dom); };
   if(bt) bt.onclick=function(){ trancoCheck(dom); };
@@ -1200,7 +1202,7 @@ function renderAnalysis(){
   document.getElementById('aBuy').href=buy;
   document.getElementById('aBuyNote').innerHTML='السعر النهائي بيظهر في Dynadot نفسها. «غير مسجّل في السجل» معناها إن الاسم مش مسجّل، مش إنه بسعر عادي — الاسم اللي اتساب ورجع ممكن يكون Premium (سعر أعلى).';
   const a=analysisOf(sel.value);
-  ['ext','vol','cpc','comp','atom','gd','sedo','maps'].forEach(function(f){
+  ['ext','vol','cpc','comp','humble','atom','gd','sedo','maps'].forEach(function(f){
     const el=document.getElementById('a'+f.charAt(0).toUpperCase()+f.slice(1));
     if(el && document.activeElement!==el) el.value=a[f];
   });
@@ -1210,7 +1212,7 @@ function renderAnalysisOut(){
   const k=document.getElementById('aDomain').value;
   const d=domainByKey(k)||{};
   const a=analysisOf(k);
-  const apps=[numv(a.atom),numv(a.gd),numv(a.sedo)].filter(v=>v>0);
+  const apps=[numv(a.humble),numv(a.atom),numv(a.gd),numv(a.sedo)].filter(v=>v>0);
   const comp=numv(a.comp);
   let base=null, baseSrc='';
   if(apps.length){base=apps.reduce((x,y)=>x+y,0)/apps.length; baseSrc='متوسط تقييم المواقع ('+arN(apps.length)+' مصدر)';}
@@ -1523,7 +1525,7 @@ function go(s){
   if(s==='s5'){renderLive();}
 }
 document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab'); if(b) go(b.dataset.s);});
-['ext','vol','cpc','comp','atom','gd','sedo','maps'].forEach(function(f){
+['ext','vol','cpc','comp','humble','atom','gd','sedo','maps'].forEach(function(f){
   const el=document.getElementById('a'+f.charAt(0).toUpperCase()+f.slice(1));
   if(el) el.addEventListener('input',function(){
     const k=document.getElementById('aDomain').value;
@@ -1548,7 +1550,7 @@ document.getElementById('aDomain').addEventListener('change',function(e){
 });
 document.getElementById('aClear').addEventListener('click',function(){
   const k=document.getElementById('aDomain').value;
-  state.analysis[k]={ext:'',vol:'',cpc:'',comp:'',atom:'',gd:'',sedo:'',maps:''};
+  state.analysis[k]={ext:'',vol:'',cpc:'',comp:'',humble:'',atom:'',gd:'',sedo:'',maps:''};
   save(); renderAnalysis(); toast('اتمسح');
 });
 document.getElementById('aToPros').addEventListener('click',function(){
