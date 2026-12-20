@@ -373,7 +373,7 @@ function fillFilters(){
   n.innerHTML='<option value="">كل النيتشات</option>'+niches().map(x=>'<option>'+esc(x)+'</option>').join('');
   const cnt={};
   DATA.domains.forEach(d=>{ if(d.state) cnt[d.state]=(cnt[d.state]||0)+1; });
-  s.innerHTML='<option value="">كل الولايات ('+arN(50)+')</option>'+states().map(x=>'<option value="'+esc(x)+'">'+esc(x)+' — '+esc(US_STATES[x])+(cnt[x]?' ('+arN(cnt[x])+')':'')+'</option>').join('');
+  s.innerHTML='<option value="">كل الولايات — الخمسين</option>'+states().map(x=>'<option value="'+esc(x)+'">'+esc(x)+' — '+esc(US_STATES[x])+(cnt[x]?' ('+arN(cnt[x])+')':'')+'</option>').join('');
 }
 function filtered(){
   const q=(document.getElementById('q').value||'').trim().toLowerCase();
@@ -601,11 +601,11 @@ function assignEmails(){
 function defaultPlan(d){
   const v=Number(d&&d.valuation)||2000;
   return [
-    {name:'١. تجهيز الصفحة',price:0,target:'صفحة تعريف بالدومين + ٣ أسطر عن النيتش'},
-    {name:'٢. قائمة ٥٠ عميل',price:0,target:'٥٠ نشاط من Maps في المدينة'},
-    {name:'٣. أول تواصل',price:v,target:'١٠ رسائل → من ٢ لـ ٣ ردود'},
-    {name:'٤. عرض رسمي',price:Math.round(v*1.15/50)*50,target:'عرض مكتوب + مكالمة'},
-    {name:'٥. إغلاق/تقسيط',price:Math.round(v*1.3/50)*50,target:'دفعة أولى ٥٠٪ أو ٣ دفعات'}
+    {name:'أولًا: تجهيز الصفحة',price:0,target:'صفحة تعريف بالدومين + ٣ أسطر عن النيتش'},
+    {name:'ثانيًا: قائمة خمسين عميل',price:0,target:'خمسين نشاط من Maps في المدينة'},
+    {name:'ثالثًا: أول تواصل',price:v,target:'١٠ رسائل → من ٢ لـ ٣ ردود'},
+    {name:'رابعًا: عرض رسمي',price:Math.round(v*1.15/50)*50,target:'عرض مكتوب + مكالمة'},
+    {name:'خامسًا: إغلاق أو تقسيط',price:Math.round(v*1.3/50)*50,target:'دفعة أولى نص المبلغ أو ٣ دفعات'}
   ];
 }
 function planOf(k){const d=domainByKey(k); if(!state.plan[k]) state.plan[k]=defaultPlan(d); return state.plan[k];}
