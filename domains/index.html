@@ -228,6 +228,19 @@ td .del{background:#ffe9f1;color:#a51e4c;border:0;border-radius:9px;padding:5px 
     </div>
 
     <div class="card">
+      <h2>حجم السوق — من OpenStreetMap</h2>
+      <p class="sub">جوجل ماب مش بينشر عدد النتايج وYelp وجوجل بيمنعوا القراءة الآلية، فمفيش طريقة نعرف بيها عدد صفحاتهم. البديل المجاني اللي بيرجّع رقم حقيقي: نعدّ أنشطة النيتش في المدينة من خريطة OpenStreetMap المفتوحة، ونحوّل العدد لصفحات.</p>
+      <div class="grid2">
+        <div><label class="f">النيتش</label><input type="text" id="mkNiche" placeholder="عيادة أسنان"></div>
+        <div><label class="f">المدينة والولاية</label><input type="text" id="mkCity" placeholder="Austin, TX"></div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn" id="mkGo">احسب من OpenStreetMap</button>
+      </div>
+      <div id="mkOut" style="margin-top:10px"></div>
+    </div>
+
+    <div class="card">
       <h2>الزق نتايج البحث</h2>
       <p class="sub">من Google Maps أو Yelp: اختار النتايج ← انسخ ← الزق هنا. كل نشاط في سطر أو في بلوك منفصل. الأداة تطلع الاسم والتليفون والعنوان والموقع.</p>
       <textarea id="pasteBox" dir="auto" rows="6" placeholder="Austin Dental Studio&#10;(512) 555-0134&#10;1200 W 6th St, Austin, TX 78703&#10;austindentalstudio.com"></textarea>
@@ -426,10 +439,10 @@ const US_NICHES=[
  ['School','مدرسة'],['Clinic','عيادة'],['Dentist emergency','طوارئ أسنان'],['Handyman','صنايعي عام']
 ];
 let DATA=null, SRC='', VIEW='cards';
-let state={prospects:{},plan:{},tpl:{},ui:{},analysis:{},res:{},live:null};
+let state={prospects:{},plan:{},tpl:{},ui:{},analysis:{},res:{},live:null,market:{}};
 
 function loadState(){
-  try{const s=JSON.parse(localStorage.getItem(LS)||'{}'); state=Object.assign({prospects:{},plan:{},tpl:{},ui:{},analysis:{},res:{},live:null},s);}catch(e){}
+  try{const s=JSON.parse(localStorage.getItem(LS)||'{}'); state=Object.assign({prospects:{},plan:{},tpl:{},ui:{},analysis:{},res:{},live:null,market:{}},s);}catch(e){}
 }
 function save(){
   try{localStorage.setItem(LS,JSON.stringify(state)); flashSaved();}catch(e){toast('مقدرتش أحفظ في المتصفح');}
@@ -598,6 +611,14 @@ function renderProspects(){
   const locQ=((d&&d.city)||'')+((d&&d.state)?', '+d.state:'');
   document.getElementById('yelpBtn').href='https://www.yelp.com/search?find_desc='+encodeURIComponent(nicheQ)+'&find_loc='+encodeURIComponent(locQ);
   document.getElementById('mapsQ').innerHTML='كلمة البحث: <span dir="ltr" class="mono">'+esc(q.trim())+'</span>';
+  const mkN=document.getElementById('mkNiche'), mkC=document.getElementById('mkCity');
+  if(mkN&&!mkN.value) mkN.value=(d&&(d.niche_ar||d.niche_en))||'';
+  if(mkC&&!mkC.value) mkC.value=((d&&d.city)||'')+((d&&d.state)?', '+d.state:'');
+  const mkOut=document.getElementById('mkOut');
+  if(mkOut){
+    const mm=(state.market||{})[k];
+    mkOut.innerHTML=mm?('<div class="banner ok">آخر حساب لـ '+esc(mm.city)+': '+arN(mm.total)+' نشاط · '+arN(Math.ceil(mm.total/20))+' صفحة Maps · '+esc(mm.ts)+'</div>'):'';
+  }
   const res=state.res[k]||{};
   const rm=document.getElementById('resMaps'), ry=document.getElementById('resYelp');
   if(rm&&document.activeElement!==rm) rm.value=res.maps||'';
@@ -1125,6 +1146,115 @@ async function trancoCheck(dom){
   }catch(e){ if(el) el.innerHTML='<span class="b a">Tranco مردّش</span>'; }
 }
 
+
+/* ============ market size from OpenStreetMap ============ */
+const OSM_TAGS={
+ 'عيادة أسنان':['amenity=dentist'],'تقويم أسنان':['amenity=dentist'],'طوارئ أسنان':['amenity=dentist'],
+ 'أسنان':['amenity=dentist'],'عيادة':['amenity=clinic'],'طبيب أسنان':['amenity=dentist'],
+ 'سباكة':['craft=plumber'],'سباكة وكهرباء':['craft=plumber','craft=electrician'],
+ 'كهرباء':['craft=electrician'],'تكييف وتبريد':['craft=hvac'],'تكييف':['craft=hvac'],
+ 'أسطح':['craft=roofer'],'تنسيق حدائق':['craft=gardener','shop=garden_centre'],'عناية بالحشيش':['craft=gardener'],
+ 'صيانة سيارات':['shop=car_repair'],'غسيل سيارات':['amenity=car_wash'],'إطارات':['shop=tyres'],
+ 'شركة نقل':['office=moving_company'],'تخزين':['shop=storage_rental'],
+ 'وسيط عقاري':['office=estate_agent'],'عقارات':['office=estate_agent'],
+ 'مكتب محاماة':['office=lawyer'],'محاماة':['office=lawyer'],
+ 'محاسب':['office=accountant'],'إقرارات ضريبية':['office=tax_advisor'],
+ 'وسيط تأمين':['office=insurance'],'عيادة بيطرية':['amenity=veterinary'],'صيدلية':['amenity=pharmacy'],
+ 'بصريات':['shop=optician'],'حضانة أطفال':['amenity=childcare'],'مدرسة سواقة':['amenity=driving_school'],
+ 'جيم':['leisure=fitness_centre'],'صالون شعر':['shop=hairdresser'],'حلاق':['shop=hairdresser'],
+ 'مساج':['shop=massage'],'تاتو':['shop=tattoo'],'تصوير':['shop=photo'],
+ 'مطعم':['amenity=restaurant'],'كافيه':['amenity=cafe'],'مخبز':['shop=bakery'],'بار':['amenity=bar'],
+ 'مصنع بيرة':['craft=brewery'],'زهور':['shop=florist'],'زهور وهدايا':['shop=florist'],
+ 'مطبعة':['shop=copyshop'],'دعم فني':['shop=computer'],'أقفال':['shop=locksmith'],'خياط':['shop=tailor'],
+ 'دراي كلين':['shop=dry_cleaning'],'مغسلة':['shop=laundry'],'مقابر وخدمات جنائز':['shop=funeral_directors'],
+ 'كنيسة':['amenity=place_of_worship'],'مدرسة':['amenity=school'],'قاعة مناسبات':['amenity=events_venue'],
+ 'توظيف':['office=employment_agency'],'نقاشة ودهان':['craft=painter'],'مكافحة حشرات':['craft=pest_control']
+};
+const OVERPASS=[
+ 'https://overpass.openstreetmap.fr/api/interpreter',
+ 'https://overpass-api.de/api/interpreter',
+ 'https://overpass.kumi.systems/api/interpreter',
+ 'https://overpass.private.coffee/api/interpreter'
+];
+function osmTagsFor(niche){
+  if(!niche) return null;
+  const n=String(niche).trim();
+  if(OSM_TAGS[n]) return OSM_TAGS[n];
+  for(const k in OSM_TAGS){ if(n.indexOf(k)>=0||k.indexOf(n)>=0) return OSM_TAGS[k]; }
+  return null;
+}
+const geoCache={};
+async function geocodeCity(city){
+  const key=city.toLowerCase();
+  if(geoCache[key]) return geoCache[key];
+  const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(city),
+    {headers:{'Accept':'application/json'},cache:'no-store'});
+  if(!r.ok) throw new Error('geocode '+r.status);
+  const j=await r.json();
+  if(!j||!j.length) return null;
+  const b=j[0].boundingbox.map(Number);
+  const g={south:b[0],north:b[1],west:b[2],east:b[3],name:j[0].display_name};
+  geoCache[key]=g; return g;
+}
+async function overpassCount(tag,box){
+  const kv=tag.split('='), k=kv[0], v=kv[1];
+  const bb='('+box.south+','+box.west+','+box.north+','+box.east+')';
+  const q='[out:json][timeout:25];(node["'+k+'"="'+v+'"]'+bb+';way["'+k+'"="'+v+'"]'+bb+';relation["'+k+'"="'+v+'"]'+bb+';);out count;';
+  let lastErr='';
+  for(const ep of OVERPASS){
+    for(let a=0;a<2;a++){
+      try{
+        const r=await fetch(ep,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q),cache:'no-store'});
+        if(r.ok){
+          const txt=await r.text();
+          let j=null; try{ j=JSON.parse(txt); }catch(e){ lastErr='bad response'; }
+          if(j&&j.elements&&j.elements[0]&&j.elements[0].tags) return {total:Number(j.elements[0].tags.total)||0,ep:ep};
+        }else{ lastErr='HTTP '+r.status; }
+      }catch(e){ lastErr=String(e.message||e); }
+      await new Promise(function(res){ setTimeout(res,600); });
+    }
+  }
+  throw new Error(lastErr||'busy');
+}
+async function marketSize(){
+  const niche=document.getElementById('mkNiche').value.trim();
+  const city=document.getElementById('mkCity').value.trim();
+  const out=document.getElementById('mkOut');
+  if(!city){ out.innerHTML='<div class="banner">اكتب المدينة الأول.</div>'; return; }
+  const tags=osmTagsFor(niche);
+  if(!tags){
+    out.innerHTML='<div class="banner info">مفيش تصنيف موثوق للنيتش ده في OpenStreetMap، فالعدد مش متاح من الخريطة. افتح Maps وYelp من فوق وشوف بعينك، أو اكتب العدد في الخانة اليدوية.</div>';
+    return;
+  }
+  out.innerHTML='<span class="mini">بيدوّر على المدينة ويعدّ الأنشطة…</span>';
+  let box=null;
+  try{ box=await geocodeCity(city); }catch(e){ box=null; }
+  if(!box){ out.innerHTML='<div class="banner">مقدرتش ألاقي المدينة دي على الخريطة. جرّب «Austin, TX» أو «Austin, Texas, USA».</div>'; return; }
+  let total=0, usedEp='';
+  try{
+    for(const t of tags){ const r=await overpassCount(t,box); total+=r.total; usedEp=r.ep; }
+  }catch(e){
+    out.innerHTML='<div class="banner">خدمة الخريطة (Overpass) مشغولة دلوقتي ومردّتش. مفيش رقم — ومش هحط رقم من عندي. جرّب تاني بعد دقيقة.</div>';
+    return;
+  }
+  const mPages=Math.ceil(total/20), yPages=Math.ceil(total/10);
+  const verdict=total===0?'مفيش أنشطة متسجّلة بالتصنيف ده في المدينة — يا السوق فاضي يا التصنيف مش مستخدم فيها'
+    :mPages<10?'سوق ضعيف بحسب الخريطة (أقل من 10 صفحات Maps)'
+    :mPages<=20?'سوق متوسط بحسب الخريطة (من 10 لـ 20 صفحة Maps)'
+    :'سوق قوي بحسب الخريطة (أكتر من 20 صفحة Maps)';
+  const ts=new Date().toLocaleString('en-GB',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'});
+  out.innerHTML='<div class="stats" style="margin:0 0 8px">'
+    +'<div class="stat"><b>'+arN(total)+'</b><span>نشاط في OpenStreetMap</span></div>'
+    +'<div class="stat"><b>'+arN(mPages)+'</b><span>صفحات Maps (÷20)</span></div>'
+    +'<div class="stat"><b>'+arN(yPages)+'</b><span>صفحات Yelp (÷10)</span></div>'
+    +'</div>'
+    +'<div class="banner '+(total===0?'info':(mPages<10?'':'ok'))+'">'+esc(verdict)+'</div>'
+    +'<p class="note" style="margin:6px 0 0">المصدر: OpenStreetMap (تصنيف '+esc(tags.join(' + '))+') في نطاق '+esc(box.name)+' — وقت الحساب '+esc(ts)+'. التغطية بتختلف من مدينة لمدينة، فخد الرقم كمؤشر واستعين بفتح Maps وYelp جنبه.</p>';
+  state.market=state.market||{};
+  state.market[document.getElementById('pDomain').value]={niche:niche,city:city,total:total,ts:ts};
+  save();
+}
+
 /* ============ events ============ */
 function go(s){
   document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('on',x.id===s));
@@ -1143,6 +1273,7 @@ document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.cl
     analysisOf(k)[f]=el.value; save(); renderAnalysisOut();
   });
 });
+document.getElementById('mkGo').addEventListener('click',marketSize);
 document.getElementById('liveGo').addEventListener('click',runLive);
 document.getElementById('liveStop').addEventListener('click',function(){ liveStop=true; });
 document.getElementById('oneGo').addEventListener('click',checkOne);
